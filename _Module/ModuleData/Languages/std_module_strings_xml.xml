@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="English" />
+	</tags>
+	<strings>
+		<string id="CAI_q7RkT2z" text="Campaign AI Improvements" />
+		<string id="CAI_Vd4mX9e" text="Technical settings" />
+		<string id="CAI_bW8nJ5s" text="Logging for debugging" />
+		<string id="CAI_hY3cL6p" text="Logging for debugging (English only). [Default: disabled]" />
+		<string id="CAI_7b8UPq9" text="Goals" />
+		<string id="CAI_8EckDoS" text="Lords finish what they start" />
+		<string id="CAI_CvZ1Kji" text="Lords keep their target until it is reached, impossible or something clearly more important happens. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_Rk3vZ8q" text="Lords secure what they capture" />
+		<string id="CAI_n5TwY1d" text="After a siege the army fills up the garrison and stays for a day, unless help is needed nearby. Armies too weak to hold a place are less eager to besiege it. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_Hq4xW7m" text="Lords help besieged places" />
+		<string id="CAI_t9LbV2e" text="When a town or castle of their realm is besieged, lords count everybody who can be there in time. If that is enough to win, they all go. An army that besieges an enemy place turns back to save one of its own, and attackers avoid places that would get too much help. This also works against your sieges. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_IEIP9om" text="Realms fight one war at a time" />
+		<string id="CAI_E8H23br" text="A ruler with several enemies at his borders picks one main enemy and attacks him first. Against too many enemies his realm only defends itself and retakes places of its own culture. Lords whose home is threatened and unhappy lords do not join the armies of others. If you rule, your war strategy in the kingdom screen decides whom to attack. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_HyyQ0D7" text="Beaten lords recover first" />
+		<string id="CAI_WKnnetk" text="A lord with less than 40% of the men he can pay for stops raids, sieges, chases and patrols. He recruits, heals and buys food until he has 80% again, for 14 days at most. He still defends places of his realm. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_LkFZg6R" text="Lords free captives" />
+		<string id="CAI_mikVVAP" text="A lord who hears that his ruler, a relative or a friend was captured is twice as eager to chase the captor when he is close by. Armies prefer to besiege the town or castle where a lord of their realm is held, most of all their ruler. News takes time to travel. You count like every other captive. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_9lw0Tgg" text="Lords take revenge" />
+		<string id="CAI_rpdeUpW" text="A lord who was captured, or whose clan had a village raided, prefers to chase and besiege the clan that did it, for 21 days. This also works against you. A clan that has a blood feud with you does so as long as the feud lasts. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_Yx3Rj8C" text="Raids follow character and anger" />
+		<string id="CAI_p6KdU0h" text="Cruel lords raid more often, merciful lords seldom. Lords prefer rich villages and those of clans they hate or want revenge on, and leave very poor villages alone. This also works against you. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_Tq8Wz2F" text="Lords show their reasons" />
+		<string id="CAI_d4NsKx7" text="The tooltips of lords and armies of your realm and its allies show why they go somewhere, for example to free a captive or to take revenge, or what their next goal is. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_Zb6RgP1" text="Reason: {LORD} is held captive there." />
+		<string id="CAI_j9VtEa3" text="Reason: {LORD} is a captive of the chased party." />
+		<string id="CAI_Mw5Hc0Y" text="Reason: revenge on the clan {CLAN}." />
+		<string id="CAI_x2LfQo8" text="Reason: {REALM} is the main enemy of the realm." />
+		<string id="CAI_B7yUdS4" text="Reason: a place of their own clan is in danger." />
+		<string id="CAI_r1KnJi6" text="Reason: enough lords can be there in time to save this place." />
+		<string id="CAI_Gv3TmX9" text="Reason: bad relations with {LORD}." />
+		<string id="CAI_c8PzWe5" text="Reason: a cruel character." />
+		<string id="CAI_Ya0DhB2" text="Reason: a rich village." />
+		<string id="CAI_k6QsNu4" text="Reason: the party is weak and recovers first." />
+		<string id="CAI_F9oLxV7" text="Reason: this place was just taken and needs protection." />
+		<string id="CAI_e3CgRt1" text="Next goal: {PLACE}" />
+		<string id="CAI_eeH5dGu" text="Bellum Civile" />
+		<string id="CAI_Op0XCBA" text="Lords follow war aims" />
+		<string id="CAI_XmnLUXU" text="Only works with the mod Bellum Civile. Lords prefer the places that the aim of their war names, and armies those their leader's clan has a claim to. They are less eager to raid villages that already brought war score. A ruler also looks at the aim and the war score when he picks his main enemy. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_OODUCRN" text="Feuds and rebellions come first" />
+		<string id="CAI_P6rvxCJ" text="Only works with the mod Bellum Civile. In a private feud both sides fight for the disputed place and mostly leave the others alone. In a rebellion the realm fights the rebels first. A foreign realm that besieges it comes before both. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_5TEOnEq" text="Lords tire of war" />
+		<string id="CAI_uZjVqy6" text="Only works with the mod Bellum Civile. Lords whose clan has a war will under 25 begin fewer sieges and raids. While peace is being negotiated, nobody begins a siege or raid against that enemy. Lords still defend and help. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_BwVM6PS" text="Reason: this place is disputed in a private feud." />
+		<string id="CAI_3A62rCf" text="Reason: this place is an aim of the war." />
+		<string id="CAI_P7Bl5DB" text="Reason: their clan has a claim to this place." />
+		<string id="CAI_udwagox" text="Reason: the rebels are fought first." />
+		<string id="CAI_Bk3nQz7" text="Lords break into besieged places" />
+		<string id="CAI_u8RfWm2" text="When nobody can save a besieged town or castle from outside, lords of its realm may fight their way in, two parties at most: the owner's clan, close family and good friends. It depends on their bond, their courage and whether the place can still hold. They lose men on the way in and stay until the siege is over. The stock of a besieged place then feeds the parties inside, yours too. Only works with 'Lords help besieged places'. The patrol party of a besieged place may slip back in at night, yours too. Lords and companions of your clan never break in by themselves. [Default: enabled]" />
+		<string id="CAI_Nx5TjL4" text="Most men for a break-in" />
+		<string id="CAI_y2HsVc9" text="Lords with more men do not break into a besieged place. It limits you as well, with all men of your army together, even when lords do not break in. [Default: 200]" />
+		<string id="CAI_Wd6PaE1" text="Reason: nobody can save this place from outside, so they want to break in." />
+		<string id="CAI_g7ZtKo5" text="{LORD} has broken into {PLACE} and lost {MEN} men on the way in." />
+		<string id="CAI_Qe4LbX8" text="You have too many men to break in. At most {MEN} can get through." />
+		<string id="CAI_Rw7nF2k" text="Lords return with few men" />
+		<string id="CAI_g5MzT8v" text="A new lord party starts with 7 to 20 men in the closest place of its clan or realm, for example when a beaten lord returns. The men come from the garrison of his clan and from volunteers he pays for. Mercenaries bring their own troops. The parties at the start of a campaign stay the same. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_Hj4pC9s" text="Mercenaries hire their own troops" />
+		<string id="CAI_x3QbL6d" text="Mercenaries in the service of a realm can hire a few troops of their own kind when they enter a town, once a day at most and for the normal price. Parties of your own clan are not affected. [Default: enabled]" />
+	</strings>
+</base>

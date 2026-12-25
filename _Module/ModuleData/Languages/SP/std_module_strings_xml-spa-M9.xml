@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Español (LA)" />
+	</tags>
+	<strings>
+		<string id="CAI_q7RkT2z" text="Mejoras de la IA de campaña" />
+		<string id="CAI_Vd4mX9e" text="Configuraciones técnicas" />
+		<string id="CAI_bW8nJ5s" text="Registro para depuración" />
+		<string id="CAI_hY3cL6p" text="Registro para depuración (solo en inglés). [Predeterminado: desactivado]" />
+		<string id="CAI_7b8UPq9" text="Objetivos" />
+		<string id="CAI_8EckDoS" text="Los señores terminan lo que empiezan" />
+		<string id="CAI_CvZ1Kji" text="Los señores mantienen su objetivo hasta alcanzarlo, hasta que sea imposible o hasta que ocurra algo claramente más importante. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_Rk3vZ8q" text="Los señores aseguran lo que conquistan" />
+		<string id="CAI_n5TwY1d" text="Tras un asedio, el ejército completa la guarnición y se queda un día, salvo que se necesite ayuda cerca. Los ejércitos demasiado débiles para conservar un lugar tienen menos interés en asediarlo. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_Hq4xW7m" text="Los señores ayudan a los lugares asediados" />
+		<string id="CAI_t9LbV2e" text="Cuando asedian una ciudad o un castillo de su reino, los señores cuentan a todos los que pueden llegar a tiempo. Si eso basta para vencer, van todos. Un ejército que asedia un lugar enemigo regresa para salvar uno propio, y los atacantes evitan los lugares que recibirían demasiada ayuda. Esto también vale contra tus asedios. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_IEIP9om" text="Los reinos libran una guerra a la vez" />
+		<string id="CAI_E8H23br" text="Un gobernante con varios enemigos en sus fronteras elige un enemigo principal y lo ataca primero. Contra demasiados enemigos, su reino solo se defiende y recupera lugares de su propia cultura. Los señores cuyo hogar está amenazado y los señores descontentos no se unen a los ejércitos de otros. Si gobiernas tú, tu estrategia de guerra en la pantalla del reino decide a quién atacar. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_HyyQ0D7" text="Los señores derrotados se recuperan primero" />
+		<string id="CAI_WKnnetk" text="Un señor con menos del 40% de los hombres que puede pagar deja los saqueos, asedios, persecuciones y patrullas. Recluta, se cura y compra comida hasta volver a tener el 80%, durante 14 días como máximo. Sigue defendiendo los lugares de su reino. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_LkFZg6R" text="Los señores liberan a los cautivos" />
+		<string id="CAI_mikVVAP" text="Un señor que se entera de que su gobernante, un pariente o un amigo ha sido capturado está el doble de dispuesto a perseguir al captor cuando está cerca. Los ejércitos prefieren asediar la ciudad o el castillo donde está preso un señor de su reino, sobre todo su gobernante. Las noticias tardan en llegar. Tú cuentas como cualquier otro cautivo. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_9lw0Tgg" text="Los señores se vengan" />
+		<string id="CAI_rpdeUpW" text="Un señor que fue capturado, o a cuyo clan le saquearon una aldea, prefiere perseguir y asediar al clan responsable durante 21 días. Esto también funciona contra ti. Un clan que tiene un pleito de sangre contigo lo hace mientras dure el pleito. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_Yx3Rj8C" text="Los saqueos siguen el carácter y la ira" />
+		<string id="CAI_p6KdU0h" text="Los señores crueles saquean más a menudo, los misericordiosos rara vez. Los señores prefieren las aldeas ricas y las de los clanes que odian o de los que quieren vengarse, y dejan en paz las aldeas muy pobres. Esto también funciona contra ti. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_Tq8Wz2F" text="Los señores muestran sus motivos" />
+		<string id="CAI_d4NsKx7" text="Las descripciones emergentes de los señores y ejércitos de tu reino y de sus aliados muestran por qué van a algún lugar, por ejemplo para liberar a un cautivo o vengarse, o cuál es su próximo objetivo. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_Zb6RgP1" text="Motivo: {LORD} está en cautiverio allí." />
+		<string id="CAI_j9VtEa3" text="Motivo: {LORD} está en manos del grupo perseguido." />
+		<string id="CAI_Mw5Hc0Y" text="Motivo: venganza contra el clan {CLAN}." />
+		<string id="CAI_x2LfQo8" text="Motivo: enemigo principal del reino: {REALM}." />
+		<string id="CAI_B7yUdS4" text="Motivo: un lugar de su propio clan está en peligro." />
+		<string id="CAI_r1KnJi6" text="Motivo: suficientes señores pueden llegar a tiempo para salvar este lugar." />
+		<string id="CAI_Gv3TmX9" text="Motivo: mala relación con {LORD}." />
+		<string id="CAI_c8PzWe5" text="Motivo: un carácter cruel." />
+		<string id="CAI_Ya0DhB2" text="Motivo: una aldea rica." />
+		<string id="CAI_k6QsNu4" text="Motivo: el grupo está débil y primero se recupera." />
+		<string id="CAI_F9oLxV7" text="Motivo: este lugar acaba de ser tomado y necesita protección." />
+		<string id="CAI_e3CgRt1" text="Próximo objetivo: {PLACE}" />
+		<string id="CAI_eeH5dGu" text="Bellum Civile" />
+		<string id="CAI_Op0XCBA" text="Los señores siguen los objetivos de guerra" />
+		<string id="CAI_XmnLUXU" text="Solo funciona con el mod Bellum Civile. Los señores prefieren los lugares que nombra el objetivo de su guerra, y los ejércitos los que reclama el clan de su líder. Saquean con menos ganas las aldeas que ya dieron puntuación de guerra. Un gobernante también tiene en cuenta el objetivo y la puntuación de guerra al elegir a su enemigo principal. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_OODUCRN" text="Las disputas y las rebeliones van primero" />
+		<string id="CAI_P6rvxCJ" text="Solo funciona con el mod Bellum Civile. En una disputa privada, ambos bandos luchan por el lugar disputado y suelen dejar en paz los demás. En una rebelión, el reino combate primero a los rebeldes. Un reino extranjero que lo asedia va antes que ambos. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_5TEOnEq" text="Los señores se cansan de la guerra" />
+		<string id="CAI_uZjVqy6" text="Solo funciona con el mod Bellum Civile. Los señores cuyo clan tiene una voluntad de guerra inferior a 25 inician menos asedios y saqueos. Mientras se negocia la paz, nadie inicia un asedio ni un saqueo contra ese enemigo. Los señores siguen defendiendo y ayudando. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_BwVM6PS" text="Motivo: este lugar está en disputa en un conflicto privado." />
+		<string id="CAI_3A62rCf" text="Motivo: este lugar es un objetivo de la guerra." />
+		<string id="CAI_P7Bl5DB" text="Motivo: su clan reclama este lugar." />
+		<string id="CAI_udwagox" text="Motivo: primero se combate a los rebeldes." />
+		<string id="CAI_Bk3nQz7" text="Los señores irrumpen en los lugares asediados" />
+		<string id="CAI_u8RfWm2" text="Cuando nadie puede salvar desde fuera una ciudad o un castillo asediado, algunos señores de su reino pueden abrirse paso hasta dentro, dos grupos como máximo: el clan del dueño, la familia cercana y los buenos amigos. Depende de su vínculo, de su valor y de si el lugar aún puede resistir. Pierden hombres al entrar y se quedan hasta que acaba el asedio. Las reservas de un lugar asediado alimentan entonces a los grupos que hay dentro, también al tuyo. Solo funciona con «Los señores ayudan a los lugares asediados». La patrulla de un lugar asediado puede volver a entrar a escondidas de noche, también la tuya. Los señores y compañeros de tu clan nunca se abren paso por su cuenta. [Predeterminado: activado]" />
+		<string id="CAI_Nx5TjL4" text="Máximo de hombres para irrumpir" />
+		<string id="CAI_y2HsVc9" text="Los señores con más hombres no irrumpen en un lugar asediado. El límite también te afecta a ti, contando a todos los hombres de tu ejército, incluso cuando los señores no irrumpen. [Predeterminado: 200]" />
+		<string id="CAI_Wd6PaE1" text="Motivo: nadie puede salvar este lugar desde fuera, así que quieren irrumpir en él." />
+		<string id="CAI_g7ZtKo5" text="{LORD} ha irrumpido en {PLACE} y ha perdido {MEN} hombres por el camino." />
+		<string id="CAI_Qe4LbX8" text="Tienes demasiados hombres para irrumpir. Como máximo pueden pasar {MEN}." />
+		<string id="CAI_Rw7nF2k" text="Los señores vuelven con pocos hombres" />
+		<string id="CAI_g5MzT8v" text="Un nuevo grupo de un señor empieza con entre 7 y 20 hombres en el lugar más cercano de su clan o reino, por ejemplo cuando vuelve un señor derrotado. Los hombres vienen de la guarnición de su clan y de voluntarios a los que paga. Los mercenarios traen sus propias tropas. Los grupos del inicio de una campaña siguen igual. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_Hj4pC9s" text="Los mercenarios contratan sus propias tropas" />
+		<string id="CAI_x3QbL6d" text="Los mercenarios al servicio de un reino pueden contratar algunas tropas de su propio tipo al entrar en una ciudad, una vez al día como máximo y al precio normal. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+	</strings>
+</base>

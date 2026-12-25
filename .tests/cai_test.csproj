@@ -1,0 +1,19 @@
+<!-- Tests of the mod's rules outside the game: the real source files against stand-ins for the game types (GameStubs.cs).
+     Run from the mod folder: dotnet run (project .tests\cai_test.csproj). The mod's own build never compiles this folder: the SDK
+     skips folders that start with a dot. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>annotations</Nullable>
+    <NoWarn>CS0649;CS8632</NoWarn>
+    <Mod>..</Mod>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Mod)\Behaviors\*.cs" />
+    <Compile Include="$(Mod)\Models\*.cs" />
+    <Compile Include="$(Mod)\Diagnostics\*.cs" Exclude="$(Mod)\Diagnostics\CaiLog.cs" />
+    <Compile Include="$(Mod)\Core\*.cs" Exclude="$(Mod)\Core\ModSettings.cs;$(Mod)\Core\ModInfo.cs;$(Mod)\Core\Texts.cs;$(Mod)\Core\Notices.cs" />
+  </ItemGroup>
+</Project>

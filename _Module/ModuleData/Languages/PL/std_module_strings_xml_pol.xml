@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Polski" />
+	</tags>
+	<strings>
+		<string id="CAI_q7RkT2z" text="Ulepszenia AI kampanii" />
+		<string id="CAI_Vd4mX9e" text="Ustawienia techniczne" />
+		<string id="CAI_bW8nJ5s" text="Rejestrowanie do debugowania" />
+		<string id="CAI_hY3cL6p" text="Rejestrowanie do debugowania (tylko w języku angielskim). [Domyślnie: wyłączone]" />
+		<string id="CAI_7b8UPq9" text="Cele" />
+		<string id="CAI_8EckDoS" text="Lordowie kończą to, co zaczęli" />
+		<string id="CAI_CvZ1Kji" text="Lordowie trzymają się swojego celu, dopóki nie zostanie osiągnięty, nie stanie się niemożliwy lub nie wydarzy się coś wyraźnie ważniejszego. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_Rk3vZ8q" text="Lordowie zabezpieczają to, co zdobędą" />
+		<string id="CAI_n5TwY1d" text="Po oblężeniu armia uzupełnia garnizon i zostaje na jeden dzień, chyba że w pobliżu potrzebna jest pomoc. Armie zbyt słabe, by utrzymać dane miejsce, mniej chętnie je oblegają. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_Hq4xW7m" text="Lordowie pomagają oblężonym miejscom" />
+		<string id="CAI_t9LbV2e" text="Gdy trwa oblężenie miasta lub zamku ich królestwa, lordowie liczą wszystkich, którzy mogą zdążyć na czas. Jeśli to wystarczy do zwycięstwa, ruszają wszyscy. Armia oblegająca wrogie miejsce zawraca, by ocalić własne, a napastnicy unikają miejsc, które otrzymałyby zbyt dużą pomoc. Działa to także przeciwko twoim oblężeniom. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_IEIP9om" text="Królestwa prowadzą jedną wojnę naraz" />
+		<string id="CAI_E8H23br" text="Władca, który ma kilku wrogów na granicach, wybiera głównego wroga i atakuje go najpierw. Przeciw zbyt wielu wrogom jego królestwo tylko się broni i odbija miejsca własnej kultury. Lordowie, których dom jest zagrożony, oraz niezadowoleni lordowie nie dołączają do cudzych armii. Jeśli to ty rządzisz, o tym, kogo atakować, decyduje twoja strategia wojenna na ekranie królestwa. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_HyyQ0D7" text="Pobici lordowie najpierw odzyskują siły" />
+		<string id="CAI_WKnnetk" text="Lord, który ma mniej niż 40% ludzi, na jakich go stać, rezygnuje z najazdów, oblężeń, pościgów i patroli. Rekrutuje, leczy się i kupuje żywność, aż znów będzie miał 80%, najwyżej przez 14 dni. Nadal broni miejsc swojego królestwa. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_LkFZg6R" text="Lordowie uwalniają jeńców" />
+		<string id="CAI_mikVVAP" text="Lord, który dowie się, że jego władca, krewny lub przyjaciel trafił do niewoli, dwa razy chętniej ściga tego, kto go pojmał, gdy ten jest w pobliżu. Armie wolą oblegać miasto lub zamek, w którym więziony jest lord ich królestwa, a przede wszystkim ich władca. Wieści potrzebują czasu, by dotrzeć. Ty liczysz się tak jak każdy inny jeniec. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_9lw0Tgg" text="Lordowie się mszczą" />
+		<string id="CAI_rpdeUpW" text="Lord, który trafił do niewoli lub którego klanowi splądrowano wioskę, przez 21 dni woli ścigać i oblegać klan, który to zrobił. Działa to także przeciwko tobie. Klan, który toczy z tobą krwawy spór, robi to tak długo, jak trwa spór. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_Yx3Rj8C" text="Grabieże zależą od charakteru i gniewu" />
+		<string id="CAI_p6KdU0h" text="Okrutni lordowie plądrują częściej, miłosierni rzadko. Lordowie wolą bogate wioski oraz wioski klanów, których nienawidzą lub na których chcą się zemścić, a bardzo biedne zostawiają w spokoju. Działa to także przeciwko tobie. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_Tq8Wz2F" text="Lordowie pokazują swoje powody" />
+		<string id="CAI_d4NsKx7" text="Podpowiedzi lordów i armii twojego królestwa i jego sojuszników pokazują, dlaczego dokądś zmierzają, na przykład by uwolnić jeńca lub się zemścić, albo jaki jest ich następny cel. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_Zb6RgP1" text="Powód: {LORD} przebywa tam w niewoli." />
+		<string id="CAI_j9VtEa3" text="Powód: {LORD} jest w niewoli u ściganego oddziału." />
+		<string id="CAI_Mw5Hc0Y" text="Powód: zemsta na klanie {CLAN}." />
+		<string id="CAI_x2LfQo8" text="Powód: główny wróg królestwa: {REALM}." />
+		<string id="CAI_B7yUdS4" text="Powód: miejsce należące do własnego klanu jest w niebezpieczeństwie." />
+		<string id="CAI_r1KnJi6" text="Powód: dość lordów może zdążyć, by ocalić to miejsce." />
+		<string id="CAI_Gv3TmX9" text="Powód: złe relacje: {LORD}." />
+		<string id="CAI_c8PzWe5" text="Powód: okrutny charakter." />
+		<string id="CAI_Ya0DhB2" text="Powód: bogata wioska." />
+		<string id="CAI_k6QsNu4" text="Powód: oddział jest słaby i najpierw odzyskuje siły." />
+		<string id="CAI_F9oLxV7" text="Powód: to miejsce dopiero co zdobyto i wymaga ochrony." />
+		<string id="CAI_e3CgRt1" text="Następny cel: {PLACE}" />
+		<string id="CAI_eeH5dGu" text="Bellum Civile" />
+		<string id="CAI_Op0XCBA" text="Lordowie kierują się celami wojny" />
+		<string id="CAI_XmnLUXU" text="Działa tylko z modem Bellum Civile. Lordowie wolą miejsca wskazane przez cel wojny, a armie te, do których klan ich dowódcy ma roszczenia. Mniej chętnie łupią wioski, które już przyniosły punkty wojenne. Władca także bierze pod uwagę cel i punkty wojenne, gdy wybiera głównego wroga. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_OODUCRN" text="Waśnie i bunty mają pierwszeństwo" />
+		<string id="CAI_P6rvxCJ" text="Działa tylko z modem Bellum Civile. W prywatnej waśni obie strony walczą o sporne miejsce, a inne zwykle zostawiają w spokoju. Podczas buntu królestwo najpierw walczy z buntownikami. Obce królestwo, które je oblega, jest ważniejsze od obu. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_5TEOnEq" text="Lordowie męczą się wojną" />
+		<string id="CAI_uZjVqy6" text="Działa tylko z modem Bellum Civile. Lordowie, których klan ma wolę walki poniżej 25, rozpoczynają mniej oblężeń i najazdów. Dopóki trwają rozmowy pokojowe, nikt nie rozpoczyna oblężenia ani najazdu przeciwko temu wrogowi. Lordowie nadal bronią i pomagają. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_BwVM6PS" text="Powód: to miejsce jest przedmiotem prywatnej waśni." />
+		<string id="CAI_3A62rCf" text="Powód: to miejsce jest celem wojny." />
+		<string id="CAI_P7Bl5DB" text="Powód: ich klan ma roszczenia do tego miejsca." />
+		<string id="CAI_udwagox" text="Powód: najpierw walka z buntownikami." />
+		<string id="CAI_Bk3nQz7" text="Lordowie przebijają się do oblężonych miejsc" />
+		<string id="CAI_u8RfWm2" text="Gdy nikt nie może ocalić oblężonego miasta lub zamku z zewnątrz, lordowie tego królestwa mogą przebić się do środka, najwyżej dwa oddziały: klan właściciela, bliska rodzina i dobrzy przyjaciele. Zależy to od ich więzi, odwagi i od tego, czy miejsce może się jeszcze utrzymać. Tracą przy tym ludzi i zostają do końca oblężenia. Zapasy oblężonego miejsca żywią wtedy oddziały w środku, twój także. Działa tylko z opcją „Lordowie pomagają oblężonym miejscom”. Patrol oblężonego miejsca może nocą wślizgnąć się z powrotem do środka, twój także. Lordowie i towarzysze z twojego klanu nigdy nie przebijają się sami z siebie. [Domyślnie: włączone]" />
+		<string id="CAI_Nx5TjL4" text="Najwięcej ludzi do przebicia się" />
+		<string id="CAI_y2HsVc9" text="Lordowie z większą liczbą ludzi nie przebijają się do oblężonego miejsca. Limit dotyczy też ciebie, ze wszystkimi ludźmi twojej armii łącznie, nawet gdy lordowie się nie przebijają. [Domyślnie: 200]" />
+		<string id="CAI_Wd6PaE1" text="Powód: nikt nie może ocalić tego miejsca z zewnątrz, więc chcą się przebić do środka." />
+		<string id="CAI_g7ZtKo5" text="{LORD} przebija się do środka: {PLACE}. Straty po drodze: {MEN}." />
+		<string id="CAI_Qe4LbX8" text="Masz zbyt wielu ludzi, by się przebić. Przejść może najwyżej {MEN}." />
+		<string id="CAI_Rw7nF2k" text="Lordowie wracają z garstką ludzi" />
+		<string id="CAI_g5MzT8v" text="Nowy oddział lorda zaczyna z 7 do 20 ludźmi w najbliższym miejscu swojego klanu lub królestwa, na przykład gdy wraca pobity lord. Ludzie pochodzą z garnizonu jego klanu i spośród ochotników, którym płaci. Najemnicy przyprowadzają własne jednostki. Oddziały na początku kampanii pozostają bez zmian. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_Hj4pC9s" text="Najemnicy werbują własne jednostki" />
+		<string id="CAI_x3QbL6d" text="Najemnicy w służbie królestwa mogą po wejściu do miasta zwerbować kilka jednostek własnego rodzaju, najwyżej raz dziennie i po zwykłej cenie. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+	</strings>
+</base>

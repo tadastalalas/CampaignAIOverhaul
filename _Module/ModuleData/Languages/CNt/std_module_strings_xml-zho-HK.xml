@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="繁體中文" />
+	</tags>
+	<strings>
+		<string id="CAI_q7RkT2z" text="戰役AI改進" />
+		<string id="CAI_Vd4mX9e" text="技術設定" />
+		<string id="CAI_bW8nJ5s" text="除錯日誌" />
+		<string id="CAI_hY3cL6p" text="除錯日誌（僅限英文）。[ 預設：停用 ]" />
+		<string id="CAI_7b8UPq9" text="目標" />
+		<string id="CAI_8EckDoS" text="領主有始有終" />
+		<string id="CAI_CvZ1Kji" text="領主會堅持自己的目標，直到目標達成、無法實現，或發生明顯更重要的事情。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_Rk3vZ8q" text="領主會鞏固佔領的地方" />
+		<string id="CAI_n5TwY1d" text="攻城之後，軍團會補足駐軍並停留一天，除非附近需要支援。無力守住某地的軍團，圍攻該地的意願會降低。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_Hq4xW7m" text="領主會援救被圍攻的地方" />
+		<string id="CAI_t9LbV2e" text="當本國的城鎮或城堡被圍攻時，領主會計算所有能及時趕到的人。如果足以取勝，他們就會全部前往。正在圍攻敵方地點的軍團會回師援救己方的地點，進攻方也會避開援軍過多的地方。這也適用於你發起的圍攻。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_IEIP9om" text="王國一次只專注一場戰爭" />
+		<string id="CAI_E8H23br" text="邊境上有多個敵人的統治者會選定一個主要敵人並優先進攻。敵人過多時，王國只會防守，並收復屬於自身文化的地方。家園受到威脅的領主和心懷不滿的領主不會加入他人的軍團。如果由你統治，則由王國介面中的戰爭策略決定進攻誰。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_HyyQ0D7" text="戰敗的領主先休整" />
+		<string id="CAI_WKnnetk" text="兵力不足其所能供養人數40%的領主會停止劫掠、圍攻、追擊和巡邏。他會招募、療傷並購買食物，直到恢復到80%，最多14天。他仍會保衛本國的地方。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_LkFZg6R" text="領主會解救俘虜" />
+		<string id="CAI_mikVVAP" text="當領主得知自己的統治者、親屬或朋友被俘，而俘獲者就在附近時，他追擊俘獲者的意願會加倍。軍團會優先圍攻關押著本國領主的城鎮或城堡，尤其是關押著本國統治者的地方。消息傳播需要時間。你被俘時與其他俘虜同等對待。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_9lw0Tgg" text="領主會復仇" />
+		<string id="CAI_rpdeUpW" text="曾經被俘的領主，或家族村莊遭到劫掠的領主，會在21天內優先追擊和圍攻肇事的家族。這對你同樣有效。與你結下血仇的家族，在血仇化解之前會一直如此。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_Yx3Rj8C" text="劫掠取決於性格與憤怒" />
+		<string id="CAI_p6KdU0h" text="殘忍的領主更常劫掠村莊，仁慈的領主很少這樣做。領主會優先劫掠富裕的村莊，以及他們憎恨或想要報復的家族的村莊，並放過非常貧窮的村莊。這對你同樣有效。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_Tq8Wz2F" text="領主顯示其行動原因" />
+		<string id="CAI_d4NsKx7" text="你的王國及其盟友的領主和軍團的提示框會顯示他們前往某地的原因，例如解救俘虜或復仇，或者他們的下一個目標。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_Zb6RgP1" text="原因：{LORD}被囚禁在那裡。" />
+		<string id="CAI_j9VtEa3" text="原因：{LORD}是被追擊部隊的俘虜。" />
+		<string id="CAI_Mw5Hc0Y" text="原因：向{CLAN}家族復仇。" />
+		<string id="CAI_x2LfQo8" text="原因：{REALM}是王國的主要敵人。" />
+		<string id="CAI_B7yUdS4" text="原因：自己家族的領地處於危險之中。" />
+		<string id="CAI_r1KnJi6" text="原因：有足夠的領主能及時趕到，拯救此地。" />
+		<string id="CAI_Gv3TmX9" text="原因：與{LORD}關係惡劣。" />
+		<string id="CAI_c8PzWe5" text="原因：性格殘忍。" />
+		<string id="CAI_Ya0DhB2" text="原因：富裕的村莊。" />
+		<string id="CAI_k6QsNu4" text="原因：部隊虛弱，先行休整。" />
+		<string id="CAI_F9oLxV7" text="原因：此地剛被攻佔，需要保護。" />
+		<string id="CAI_e3CgRt1" text="下一個目標：{PLACE}" />
+		<string id="CAI_eeH5dGu" text="Bellum Civile" />
+		<string id="CAI_Op0XCBA" text="領主遵循戰爭目標" />
+		<string id="CAI_XmnLUXU" text="僅在使用模組Bellum Civile時有效。領主優先選擇戰爭目標所指定的地點，軍團優先選擇其統帥家族擁有宣稱的地點。他們不太願意劫掠已經帶來戰爭分數的村莊。統治者選擇主要敵人時也會考慮戰爭目標和戰爭分數。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_OODUCRN" text="世仇與叛亂優先" />
+		<string id="CAI_P6rvxCJ" text="僅在使用模組Bellum Civile時有效。在私人紛爭中，雙方爭奪有爭議的地點，大多不理會其他地點。發生叛亂時，王國先對付叛軍。圍攻王國的外國勢力比兩者都優先。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_5TEOnEq" text="領主會厭倦戰爭" />
+		<string id="CAI_uZjVqy6" text="僅在使用模組Bellum Civile時有效。家族戰爭意願低於25的領主較少發動圍攻和劫掠。和談期間，沒有人會對該敵人發動新的圍攻或劫掠。領主仍會防守和援助。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_BwVM6PS" text="原因：這是私人紛爭中有爭議的地點。" />
+		<string id="CAI_3A62rCf" text="原因：這是戰爭目標之一。" />
+		<string id="CAI_P7Bl5DB" text="原因：他們的家族對這裡擁有宣稱。" />
+		<string id="CAI_udwagox" text="原因：先對付叛軍。" />
+		<string id="CAI_Bk3nQz7" text="領主會突入被圍攻的地方" />
+		<string id="CAI_u8RfWm2" text="當沒有人能從外面解救被圍攻的城鎮或城堡時，同一王國的領主可能會殺進去，最多兩支部隊：所有者的家族、近親和好友。這取決於他們的關係、勇氣以及那裡是否還守得住。他們在突入時會損失士兵，並一直留到圍攻結束。被圍攻的地方會用庫存供養裡面的部隊，也包括你的部隊。僅在啟用「領主會援救被圍攻的地方」時有效。被圍攻的地方的巡邏隊可能會在夜裡溜回去，你的也一樣。你家族的領主和同伴絕不會自行殺進去。 [ 預設：啟用 ]" />
+		<string id="CAI_Nx5TjL4" text="突入的最多人數" />
+		<string id="CAI_y2HsVc9" text="人數更多的領主不會突入被圍攻的地方。這也限制你，按你整支軍團的總人數計算，即使領主不突入時也一樣。 [ 預設：200 ]" />
+		<string id="CAI_Wd6PaE1" text="原因：沒有人能從外面解救這裡，所以他們想突入。" />
+		<string id="CAI_g7ZtKo5" text="{LORD}已突入{PLACE}，途中損失了{MEN}人。" />
+		<string id="CAI_Qe4LbX8" text="你的人太多，無法突入。最多只有{MEN}人能通過。" />
+		<string id="CAI_Rw7nF2k" text="領主歸來時兵力很少" />
+		<string id="CAI_g5MzT8v" text="新的領主部隊會在其家族或王國最近的地方以7到20人起步，例如戰敗的領主歸來時。這些人來自其家族的駐軍，以及他付錢招募的志願兵。傭兵會帶來自己的兵種。戰役開始時的部隊保持不變。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_Hj4pC9s" text="傭兵招募自己的兵種" />
+		<string id="CAI_x3QbL6d" text="為王國效力的傭兵進入城鎮時，可以按正常價格招募少量自己的兵種，每天最多一次。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+	</strings>
+</base>

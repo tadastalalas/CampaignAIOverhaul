@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Italiano" />
+	</tags>
+	<strings>
+		<string id="CAI_q7RkT2z" text="Miglioramenti dell'IA della campagna" />
+		<string id="CAI_Vd4mX9e" text="Impostazioni tecniche" />
+		<string id="CAI_bW8nJ5s" text="Registrazione per il debug" />
+		<string id="CAI_hY3cL6p" text="Registrazione per il debug (solo in inglese). [Predefinito: disabilitato]" />
+		<string id="CAI_7b8UPq9" text="Obiettivi" />
+		<string id="CAI_8EckDoS" text="I signori portano a termine ciò che iniziano" />
+		<string id="CAI_CvZ1Kji" text="I signori mantengono il loro obiettivo finché non è raggiunto, diventa impossibile o accade qualcosa di chiaramente più importante. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_Rk3vZ8q" text="I signori mettono al sicuro ciò che conquistano" />
+		<string id="CAI_n5TwY1d" text="Dopo un assedio l'armata completa la guarnigione e resta per un giorno, a meno che non serva aiuto nelle vicinanze. Le armate troppo deboli per tenere un luogo sono meno propense ad assediarlo. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_Hq4xW7m" text="I signori soccorrono i luoghi assediati" />
+		<string id="CAI_t9LbV2e" text="Quando una città o un castello del loro regno è assediato, i signori contano tutti quelli che possono arrivare in tempo. Se basta per vincere, ci vanno tutti. Un'armata che assedia un luogo nemico torna indietro per salvarne uno proprio, e gli attaccanti evitano i luoghi che riceverebbero troppo aiuto. Vale anche contro i tuoi assedi. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_IEIP9om" text="I regni combattono una guerra alla volta" />
+		<string id="CAI_E8H23br" text="Un sovrano con più nemici ai confini sceglie un nemico principale e lo attacca per primo. Contro troppi nemici il suo regno si limita a difendersi e a riprendere i luoghi della propria cultura. I signori la cui casa è minacciata e i signori scontenti non si uniscono alle armate altrui. Se governi tu, è la tua strategia di guerra nella schermata del regno a decidere chi attaccare. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_HyyQ0D7" text="I signori sconfitti si riprendono prima" />
+		<string id="CAI_WKnnetk" text="Un signore con meno del 40% degli uomini che può pagare smette di fare razzie, assedi, inseguimenti e pattugliamenti. Recluta, si cura e compra cibo finché non ne ha di nuovo l'80%, per 14 giorni al massimo. Difende comunque i luoghi del suo regno. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_LkFZg6R" text="I signori liberano i prigionieri" />
+		<string id="CAI_mikVVAP" text="Un signore che viene a sapere che il suo sovrano, un parente o un amico è stato catturato è due volte più propenso a inseguire chi lo tiene prigioniero, quando è nelle vicinanze. Le armate preferiscono assediare la città o il castello in cui è detenuto un signore del loro regno, soprattutto il loro sovrano. Le notizie impiegano tempo ad arrivare. Tu conti come ogni altro prigioniero. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_9lw0Tgg" text="I signori si vendicano" />
+		<string id="CAI_rpdeUpW" text="Un signore che è stato catturato, o il cui clan ha subito il saccheggio di un villaggio, preferisce inseguire e assediare il clan responsabile per 21 giorni. Vale anche contro di te. Un clan che ha una faida di sangue con te si comporta così finché dura la faida. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_Yx3Rj8C" text="I saccheggi seguono carattere e rabbia" />
+		<string id="CAI_p6KdU0h" text="I signori crudeli saccheggiano più spesso, quelli misericordiosi di rado. I signori preferiscono i villaggi ricchi e quelli dei clan che odiano o su cui vogliono vendicarsi, e lasciano in pace i villaggi molto poveri. Vale anche contro di te. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_Tq8Wz2F" text="I signori mostrano i loro motivi" />
+		<string id="CAI_d4NsKx7" text="I suggerimenti dei signori e degli eserciti del tuo regno e dei suoi alleati mostrano perché vanno da qualche parte, per esempio per liberare un prigioniero o vendicarsi, oppure qual è il loro prossimo obiettivo. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_Zb6RgP1" text="Motivo: {LORD} è in prigionia lì." />
+		<string id="CAI_j9VtEa3" text="Motivo: {LORD} è nelle mani del gruppo inseguito." />
+		<string id="CAI_Mw5Hc0Y" text="Motivo: vendetta contro il clan {CLAN}." />
+		<string id="CAI_x2LfQo8" text="Motivo: nemico principale del regno: {REALM}." />
+		<string id="CAI_B7yUdS4" text="Motivo: un luogo del proprio clan è in pericolo." />
+		<string id="CAI_r1KnJi6" text="Motivo: abbastanza signori possono arrivare in tempo per salvare questo luogo." />
+		<string id="CAI_Gv3TmX9" text="Motivo: cattivi rapporti con {LORD}." />
+		<string id="CAI_c8PzWe5" text="Motivo: un carattere crudele." />
+		<string id="CAI_Ya0DhB2" text="Motivo: un villaggio ricco." />
+		<string id="CAI_k6QsNu4" text="Motivo: il gruppo è debole e prima si riprende." />
+		<string id="CAI_F9oLxV7" text="Motivo: questo luogo è stato appena conquistato e va protetto." />
+		<string id="CAI_e3CgRt1" text="Prossimo obiettivo: {PLACE}" />
+		<string id="CAI_eeH5dGu" text="Bellum Civile" />
+		<string id="CAI_Op0XCBA" text="I signori seguono gli obiettivi di guerra" />
+		<string id="CAI_XmnLUXU" text="Funziona solo con la mod Bellum Civile. I signori preferiscono i luoghi indicati dall'obiettivo della loro guerra, e gli eserciti quelli che il clan del loro comandante rivendica. Saccheggiano meno volentieri i villaggi che hanno già portato punteggio di guerra. Anche un sovrano considera l'obiettivo e il punteggio di guerra quando sceglie il nemico principale. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_OODUCRN" text="Faide e ribellioni hanno la precedenza" />
+		<string id="CAI_P6rvxCJ" text="Funziona solo con la mod Bellum Civile. In una faida privata entrambe le parti combattono per il luogo conteso e di solito lasciano in pace gli altri. In una ribellione il regno combatte prima i ribelli. Un regno straniero che lo assedia viene prima di entrambi. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_5TEOnEq" text="I signori si stancano della guerra" />
+		<string id="CAI_uZjVqy6" text="Funziona solo con la mod Bellum Civile. I signori il cui clan ha una volontà di guerra inferiore a 25 iniziano meno assedi e saccheggi. Mentre si negozia la pace, nessuno inizia un assedio o un saccheggio contro quel nemico. I signori continuano a difendere e ad aiutare. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_BwVM6PS" text="Motivo: questo luogo è conteso in una faida privata." />
+		<string id="CAI_3A62rCf" text="Motivo: questo luogo è un obiettivo della guerra." />
+		<string id="CAI_P7Bl5DB" text="Motivo: il loro clan rivendica questo luogo." />
+		<string id="CAI_udwagox" text="Motivo: i ribelli vengono combattuti per primi." />
+		<string id="CAI_Bk3nQz7" text="I signori fanno irruzione nei luoghi assediati" />
+		<string id="CAI_u8RfWm2" text="Quando nessuno può salvare dall'esterno una città o un castello assediato, alcuni signori del regno possono aprirsi un varco ed entrare, al massimo due gruppi: il clan del proprietario, i parenti stretti e i buoni amici. Dipende dal loro legame, dal loro coraggio e dalla possibilità che il luogo resista ancora. Entrando perdono uomini e restano fino alla fine dell'assedio. Le scorte di un luogo assediato nutrono allora i gruppi all'interno, anche il tuo. Funziona solo con «I signori soccorrono i luoghi assediati». La pattuglia di un luogo assediato può rientrare di nascosto di notte, anche la tua. I signori e i compagni del tuo clan non si aprono mai un varco da soli. [Predefinito: abilitato]" />
+		<string id="CAI_Nx5TjL4" text="Numero massimo di uomini per un'irruzione" />
+		<string id="CAI_y2HsVc9" text="I signori con più uomini non fanno irruzione in un luogo assediato. Il limite vale anche per te, contando tutti gli uomini della tua armata, anche quando i signori non fanno irruzione. [Predefinito: 200]" />
+		<string id="CAI_Wd6PaE1" text="Motivo: nessuno può salvare questo luogo dall'esterno, quindi vogliono fare irruzione." />
+		<string id="CAI_g7ZtKo5" text="{LORD} ha fatto irruzione a {PLACE} e ha perso {MEN} uomini lungo la strada." />
+		<string id="CAI_Qe4LbX8" text="Hai troppi uomini per fare irruzione. Al massimo {MEN} possono passare." />
+		<string id="CAI_Rw7nF2k" text="I signori tornano con pochi uomini" />
+		<string id="CAI_g5MzT8v" text="Un nuovo gruppo di un signore comincia con 7-20 uomini nel luogo più vicino del suo clan o regno, per esempio quando torna un signore sconfitto. Gli uomini vengono dalla guarnigione del suo clan e dai volontari che paga. I mercenari portano le proprie truppe. I gruppi all'inizio di una campagna restano uguali. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_Hj4pC9s" text="I mercenari assoldano le proprie truppe" />
+		<string id="CAI_x3QbL6d" text="I mercenari al servizio di un regno possono assoldare alcune truppe del proprio tipo quando entrano in una città, al massimo una volta al giorno e al prezzo normale. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+	</strings>
+</base>

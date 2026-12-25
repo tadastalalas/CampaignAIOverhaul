@@ -1,0 +1,102 @@
+﻿using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.CampaignSystem.Settlements;
+
+namespace CampaignAIImprovements.Core;
+
+// Finds the reason behind the order of a lord, from the same facts that change his scores. Only reads: looking at a lord must never
+// change what he does.
+internal static class Reasons
+{
+    // Your realm and its allies. Nobody tells you what the others are up to.
+    internal static bool IsToldToPlayer(MobileParty party) =>
+        Hero.MainHero?.MapFaction is Kingdom ours && party.MapFaction is Kingdom theirs && (theirs == ours || ours.IsAllyWith(theirs));
+
+    // The game shows what he does this moment. When that is not his order, a reason for the order would be a wrong one.
+    internal static bool FollowsHisOrder(MobileParty lord)
+    {
+        if (MobileParty.IsFleeBehavior(lord.ShortTermBehavior) || MobileParty.IsFleeBehavior(lord.DefaultBehavior)) return false;
+        if (lord.MapEvent != null && (lord.TargetSettlement == null || lord.MapEvent.MapEventSettlement != lord.TargetSettlement)) return false;
+        return lord.ShortTermBehavior != AiBehavior.EngageParty || (lord.DefaultBehavior == AiBehavior.GoAroundParty && lord.TargetParty == lord.ShortTermTargetParty);
+    }
+
+    internal static LordReason Of(MobileParty lord, LordPlan plan)
+    {
+        LordOrder order = LordOrder.Of(lord);
+        if (plan.IsSecuring && (order.Serves(plan.Goal!.Order) || lord.CurrentSettlement == plan.Goal.Order.Target)) return new LordReason(ReasonKind.Securing);
+        if (order.Kind == GoalKind.Chase) return lord.TargetParty is { } enemy && AreAtWar(lord, enemy.MapFaction) ? Motives.ChaseReason(lord, enemy) : default;
+        if (order.Target is not { } place) return default;
+        return order.Kind switch
+        {
+            GoalKind.Siege when AreAtWar(lord, place.MapFaction) => OfSiege(lord, place),
+            GoalKind.Raid when AreAtWar(lord, place.MapFaction) => OfRaid(lord, place),
+            GoalKind.Defend => OfDefense(lord, place),
+            GoalKind.Visit when plan.IsRecovering => new LordReason(ReasonKind.Recovering),
+            _ => default,
+        };
+    }
+
+    private static LordReason OfSiege(MobileParty lord, Settlement place)
+    {
+        LordReason personal = Motives.SiegeReason(lord, place);
+        return personal.Kind != ReasonKind.None ? personal : OfPolitics(lord, place, isSiege: true);
+    }
+
+    // The strongest one of those that raised the score of this village.
+    private static LordReason OfRaid(MobileParty lord, Settlement village)
+    {
+        if (ModSettings.RaidsFollowCharacter)
+        {
+            Hero hero = lord.LeaderHero;
+            RaidWish wish = Raids.WishOf(hero, village);
+            float best = Balance.Reasons.RaidFactor;
+            LordReason reason = default;
+            if (wish.Anger > best)
+            {
+                best = wish.Anger;
+                reason = Grudges.IsAgainst(hero, village.OwnerClan) ? new LordReason(ReasonKind.Revenge, village.OwnerClan) : new LordReason(ReasonKind.BadRelations, village.OwnerClan?.Leader);
+            }
+
+            if (wish.Character > best)
+            {
+                best = wish.Character;
+                reason = new LordReason(ReasonKind.CruelCharacter);
+            }
+
+            if (wish.Wealth > best) reason = new LordReason(ReasonKind.RichVillage);
+            if (reason.Kind != ReasonKind.None) return reason;
+        }
+
+        return OfPolitics(lord, village, isSiege: false);
+    }
+
+    private static LordReason OfPolitics(MobileParty lord, Settlement target, bool isSiege) => PoliticalAims.KindOf(lord, target, isSiege) switch
+    {
+        PoliticalKind.DisputedPlace => new LordReason(ReasonKind.DisputedPlace),
+        PoliticalKind.WarAim => new LordReason(ReasonKind.WarAim),
+        PoliticalKind.Claim => new LordReason(ReasonKind.ClanClaim),
+        _ => OfWarPlan(lord, target, isSiege),
+    };
+
+    private static LordReason OfWarPlan(MobileParty lord, Settlement target, bool isSiege)
+    {
+        if (!ModSettings.OneWarAtATime || lord.MapFaction is not Kingdom realm || !WarPlans.IsAgainstMainEnemy(realm, target, isSiege)) return default;
+        bool isRebel = target.MapFaction is Kingdom enemy && PoliticalAims.IsRebel(realm, enemy);
+        return new LordReason(isRebel ? ReasonKind.AgainstRebels : ReasonKind.MainEnemy, target.MapFaction);
+    }
+
+    private static LordReason OfDefense(MobileParty lord, Settlement place)
+    {
+        if (!place.IsUnderSiege && !place.IsUnderRaid) return default;
+        if (BreakIns.IsOnHisWay(lord, place)) return new LordReason(ReasonKind.BreaksIn);
+        if (place.OwnerClan == lord.LeaderHero.Clan) return new LordReason(ReasonKind.OwnPlaceInDanger);
+        if (PoliticalAims.IsDisputedAndOurs(lord.MapFaction, place)) return new LordReason(ReasonKind.DisputedPlace);
+        // The strength the game uses for his score (AiMilitaryBehavior).
+        return ModSettings.HelpBesieged && place is { IsFortification: true, IsUnderSiege: true } && Reliefs.CallsFor(lord, place, lord.GetTotalLandStrengthWithFollowers(), out _, isGlance: true)
+            ? new LordReason(ReasonKind.EnoughHelp)
+            : default;
+    }
+
+    // Bellum Civile lets armies follow a friendly one with the order for a chase.
+    private static bool AreAtWar(MobileParty lord, IFaction? other) => other != null && lord.MapFaction.IsAtWarWith(other);
+}

@@ -1,0 +1,99 @@
+[center][size=4]Campaign AI that finally plays like it's a [color=#93c47d]real strategy game[/color].[/size]
+[size=4]Lords [color=#93c47d]think before they march[/color], [color=#93c47d]stick to their plans[/color] and [color=#93c47d]fight wars to win them[/color].[/size]
+[size=3]They come to save a besieged castle, free their captured friends, remember who burned their village - and go home to recover when they are beaten.[/size]
+
+[color=#93c47d][size=3]Supported game versions: 1.5.7.[/size][/color][/center]
+
+[color=#ffff00][size=4]What's new in v1.5.7.0[/size][/color]
+[color=#ffd966]First release.[/color]
+
+[color=#ffff00][size=4]Features[/size][/color]
+[color=#ffd966]Lords finish what they start - no more turning around halfway. A lord keeps his target until he reaches it, it becomes impossible, or something clearly more important happens. Armies go to the target they were gathered for.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#93c47d]Lords secure what they capture - after a siege the army fills up the garrison and stays for a day, unless help is needed nearby. Armies too weak to hold a place are less eager to besiege it.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#ffd966]Lords help besieged places - they count everybody who can be there in time. If that is enough to win, they all go. An army that besieges an enemy place can turn back to save one of its own. Enemy lords also come against your sieges.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#93c47d]Lords break into besieged places - when nobody can save a town or castle from outside, up to two parties fight their way in: the owner's clan, close family or good friends. They lose men on the way and stay until the siege is over.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#ffd966]Patrol parties try every night to slip back into their besieged home, yours too. A besieged place feeds the parties inside from its stock when their own food runs out, yours too. Both belong to the break-in setting.[/color]
+[color=#93c47d]Break-ins are only for small parties. The limit counts for you as well, with your whole army.[/color]
+[color=#ffd966]Realms fight one war at a time - a ruler with several enemies at his borders picks one main enemy. Against too many enemies a realm only defends itself and retakes places of its own culture. If you rule, your war strategy in the kingdom screen decides whom to attack.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#93c47d]Beaten lords recover first - they recruit, heal and buy food before they raid, besiege, chase or patrol again. They still defend.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#ffd966]Lords return with few men - a beaten lord no longer appears in the fields with a full party. He starts in a town, castle or village with 7 to 20 men from his garrison, paid volunteers and his household.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#93c47d]Mercenaries hire their own troops - in the service of a realm they can hire a few troops of their own kind in towns, for gold.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#ffd966]Lords free captives - when their ruler, a relative or a friend is captured, lords nearby chase the captor, and armies prefer the place where he is held. News takes time to travel. This also counts when you are captured.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#93c47d]Lords take revenge - for 21 days they prefer to chase and besiege the clan that captured them or looted their village. A clan with a blood feud against you does so as long as the feud lasts.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#ffd966]Raids follow character and anger - cruel lords raid more often, merciful lords seldom. They prefer rich villages and clans they hate, and leave very poor villages alone.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#93c47d]Lords show their reasons - the tooltips of lords and armies of your realm and its allies tell why they go somewhere, or what their next goal is.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#ffd966]The mod never gives orders to the parties of your own clan.[/color]
+[color=#93c47d]Works with or without Mod Configuration Menu.[/color]
+[color=#ffd966]Translations for 12 languages.[/color]
+
+[color=#ffff00][size=4]With Bellum Civile[/size][/color]
+If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], lords respect its politics and fight for them. Without it nothing changes.
+[color=#ffd966]Lords follow war aims - they prefer the places their war is about and those their own clan claims. They raid villages less that already brought war score.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#93c47d]Feuds and rebellions come first - both sides of a private feud fight for the disputed place, and a realm with a rebellion fights the rebels first. A foreign realm that besieges it comes before both.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#ffd966]Lords tire of war - clans that are tired of a war besiege and raid less. Nobody starts a siege or raid while peace is being negotiated.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#93c47d]Hostages of a treaty are not treated as captives, armies with a royal order are left alone, and client kingdoms follow the war aim of their suzerain.[/color]
+
+[center][color=#6fa8dc][size=4]Additional languages included (using copilot ai translation)[/size][/color]
+Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe[/center]
+
+[color=#ffff00][size=4]Settings[/size][/color]
+[color=#6fa8dc]Goals[/color]
+[color=#ffd966]Lords finish what they start[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Lords secure what they capture[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Lords help besieged places[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Lords break into besieged places[/color] - default [color=#6aa84f]on[/color] (only works together with "Lords help besieged places")
+[color=#ffd966]Most men for a break-in[/color] - 50 to 1000, default [color=#93c47d]200[/color] (limits you as well, even when lords do not break in)
+[color=#ffd966]Realms fight one war at a time[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Beaten lords recover first[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Lords return with few men[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Mercenaries hire their own troops[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Lords free captives[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Lords take revenge[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Raids follow character and anger[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Lords show their reasons[/color] - default [color=#6aa84f]on[/color]
+[color=#6fa8dc]Bellum Civile[/color]
+[color=#ffd966]Lords follow war aims[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Feuds and rebellions come first[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Lords tire of war[/color] - default [color=#6aa84f]on[/color]
+[color=#6fa8dc]Technical settings[/color]
+[color=#ffd966]Logging for debugging[/color] - default [color=#e06666]off[/color]
+
+[color=#6fa8dc]With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once.
+[color=#6fa8dc]Without Mod Configuration Menu:[/color] open [color=#ffd966]Modules[/color]\[color=#f1c232]CampaignAIImprovements[/color]\[color=#ffd966]ModConfiguration.xml[/color] in any text editor. The file is read every time a campaign is started or loaded. If it is deleted or broken, the mod creates a new one with the default values.
+
+[color=#ffff00][size=4]Game versions[/size][/color]
+[color=#93c47d]1.5.7[/color]. War Sails is optional.
+
+[color=#ffff00][size=4]Compatibility[/size][/color]
+Can be added/removed [color=#93c47d]anytime[/color].
+Does [color=#93c47d]not add data[/color] to save game files.
+A few small Harmony patches (the reasons in the tooltips, the limit for break-ins in the siege menu, and how new lord parties start); everything else uses the game's own calculations and campaign events.
+Works with War Sails: lords finish their crossings and can break through a blockade with their ships.
+Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], see above.
+Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url]: suppliers who carry food try every night to slip into their besieged town or castle.
+Other mods that change what lords decide on the campaign map may pull them in another direction.
+
+[color=#ffff00][size=4]Requirements[/size][/color]
+[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] - [color=#e06666]required[/color].
+[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] - [color=#6aa84f]optional[/color], for changing the settings in game.
+
+[color=#ffff00][size=4]Installation[/size][/color]
+Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
+Advisable to use [color=#ffd966]7zip[/color] to extract archive.
+Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
+Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] (if you use it) and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url] (if you use it) must be above it.
+
+[color=#ffff00][size=4]Found a problem?[/size][/color]
+Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]
+Turn on [color=#ffd966]Logging for debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]CampaignAIImprovements[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
+
+[color=#a4c2f4]General Credits:[/color]
+[url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url] who made extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
+[url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
+Mount & Blade Modding community [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
+
+[color=#a4c2f4]Source On GitHub: [/color][url=https://github.com/tadastalalas/CampaignAIImprovements]https://github.com/tadastalalas/CampaignAIImprovements[/url]
+[color=#a4c2f4]Issues, Suggestions & Other Miscellaneous: [/color][url=https://discord.gg/NwS7yQgxvu]https://discord.gg/NwS7yQgxvu[/url]
+[color=#a4c2f4]Comprehensive Bannerlord Modding Guide: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11354]Vanilla Plus Proper Modding Notes[/url]
+[color=#a4c2f4]Other Mods: [/color][url=https://www.nexusmods.com/profile/TadasTheLithuanian/mods]TadasTheLithuanian Nexus Profile[/url]
+[color=#a4c2f4]Support Me On: [/color][url=https://ko-fi.com/tadasthelithuanian]https://ko-fi.com/tadasthelithuanian[/url][color=#a4c2f4] or [/color][url=https://paypal.me/tadastalalas]https://paypal.me/tadastalalas[/url]

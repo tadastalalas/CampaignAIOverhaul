@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Português (BR)" />
+	</tags>
+	<strings>
+		<string id="CAI_q7RkT2z" text="Melhorias da IA de campanha" />
+		<string id="CAI_Vd4mX9e" text="Configurações técnicas" />
+		<string id="CAI_bW8nJ5s" text="Registro para depuração" />
+		<string id="CAI_hY3cL6p" text="Registro para depuração (somente em inglês). [Padrão: desabilitado]" />
+		<string id="CAI_7b8UPq9" text="Objetivos" />
+		<string id="CAI_8EckDoS" text="Os lordes terminam o que começam" />
+		<string id="CAI_CvZ1Kji" text="Os lordes mantêm seu alvo até que ele seja alcançado, se torne impossível ou algo claramente mais importante aconteça. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_Rk3vZ8q" text="Os lordes protegem o que conquistam" />
+		<string id="CAI_n5TwY1d" text="Após um cerco, o exército completa a guarnição e permanece por um dia, a menos que precisem de ajuda por perto. Exércitos fracos demais para manter um lugar têm menos vontade de sitiá-lo. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_Hq4xW7m" text="Os lordes ajudam lugares sitiados" />
+		<string id="CAI_t9LbV2e" text="Quando uma cidade ou castelo do seu reino é sitiado, os lordes contam todos que podem chegar a tempo. Se isso bastar para vencer, todos vão. Um exército que sitia um lugar inimigo volta para salvar um dos seus, e os atacantes evitam lugares que receberiam ajuda demais. Isso também vale contra os seus cercos. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_IEIP9om" text="Os reinos travam uma guerra de cada vez" />
+		<string id="CAI_E8H23br" text="Um governante com vários inimigos nas fronteiras escolhe um inimigo principal e o ataca primeiro. Contra inimigos demais, o reino apenas se defende e retoma lugares da sua própria cultura. Lordes cujo lar está ameaçado e lordes insatisfeitos não se juntam aos exércitos de outros. Se você governa, a sua estratégia de guerra na tela do reino decide quem atacar. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_HyyQ0D7" text="Lordes derrotados se recuperam primeiro" />
+		<string id="CAI_WKnnetk" text="Um lorde com menos de 40% dos homens que pode pagar deixa de fazer saques, cercos, perseguições e patrulhas. Ele recruta, se cura e compra comida até ter 80% novamente, por no máximo 14 dias. Ele ainda defende os lugares do seu reino. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_LkFZg6R" text="Lordes libertam prisioneiros" />
+		<string id="CAI_mikVVAP" text="Um lorde que fica sabendo que o seu governante, um parente ou um amigo foi capturado fica duas vezes mais disposto a perseguir o captor quando ele está por perto. Os exércitos preferem sitiar a cidade ou o castelo onde um lorde do seu reino está preso, principalmente o seu governante. As notícias levam tempo para chegar. Você conta como qualquer outro prisioneiro. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_9lw0Tgg" text="Lordes se vingam" />
+		<string id="CAI_rpdeUpW" text="Um lorde que foi capturado, ou cujo clã teve uma aldeia saqueada, prefere perseguir e sitiar o clã responsável durante 21 dias. Isso também vale contra você. Um clã em disputa sangrenta com você faz isso enquanto a disputa durar. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_Yx3Rj8C" text="Saques seguem o caráter e a raiva" />
+		<string id="CAI_p6KdU0h" text="Lordes cruéis saqueiam com mais frequência, lordes misericordiosos raramente. Os lordes preferem aldeias ricas e as dos clãs que odeiam ou dos quais querem se vingar, e deixam em paz as aldeias muito pobres. Isso também vale contra você. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_Tq8Wz2F" text="Lordes mostram seus motivos" />
+		<string id="CAI_d4NsKx7" text="As dicas de tela dos lordes e exércitos do seu reino e dos aliados dele mostram por que eles vão a algum lugar, por exemplo para libertar um prisioneiro ou se vingar, ou qual é o próximo objetivo. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_Zb6RgP1" text="Motivo: {LORD} está em cativeiro lá." />
+		<string id="CAI_j9VtEa3" text="Motivo: {LORD} é prisioneiro do grupo perseguido." />
+		<string id="CAI_Mw5Hc0Y" text="Motivo: vingança contra o clã {CLAN}." />
+		<string id="CAI_x2LfQo8" text="Motivo: {REALM} é o principal inimigo do reino." />
+		<string id="CAI_B7yUdS4" text="Motivo: um lugar do próprio clã está em perigo." />
+		<string id="CAI_r1KnJi6" text="Motivo: lordes suficientes podem chegar a tempo de salvar este lugar." />
+		<string id="CAI_Gv3TmX9" text="Motivo: má relação com {LORD}." />
+		<string id="CAI_c8PzWe5" text="Motivo: caráter cruel." />
+		<string id="CAI_Ya0DhB2" text="Motivo: uma aldeia rica." />
+		<string id="CAI_k6QsNu4" text="Motivo: o grupo está fraco e se recupera primeiro." />
+		<string id="CAI_F9oLxV7" text="Motivo: este lugar acabou de ser tomado e precisa de proteção." />
+		<string id="CAI_e3CgRt1" text="Próximo objetivo: {PLACE}" />
+		<string id="CAI_eeH5dGu" text="Bellum Civile" />
+		<string id="CAI_Op0XCBA" text="Os lordes seguem os objetivos de guerra" />
+		<string id="CAI_XmnLUXU" text="Só funciona com o mod Bellum Civile. Os lordes preferem os lugares citados no objetivo da guerra, e os exércitos aqueles que o clã do líder reivindica. Eles têm menos vontade de saquear aldeias que já renderam pontuação de guerra. O governante também considera o objetivo e a pontuação de guerra ao escolher o inimigo principal. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_OODUCRN" text="Rixas e rebeliões vêm primeiro" />
+		<string id="CAI_P6rvxCJ" text="Só funciona com o mod Bellum Civile. Em uma rixa privada, os dois lados lutam pelo lugar disputado e em geral deixam os outros em paz. Em uma rebelião, o reino combate primeiro os rebeldes. Um reino estrangeiro que o sitia vem antes dos dois. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_5TEOnEq" text="Os lordes se cansam da guerra" />
+		<string id="CAI_uZjVqy6" text="Só funciona com o mod Bellum Civile. Lordes cujo clã tem vontade de guerra abaixo de 25 iniciam menos cercos e saques. Enquanto a paz é negociada, ninguém inicia um cerco ou saque contra esse inimigo. Os lordes continuam defendendo e ajudando. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_BwVM6PS" text="Motivo: este lugar é disputado em uma rixa privada." />
+		<string id="CAI_3A62rCf" text="Motivo: este lugar é um objetivo da guerra." />
+		<string id="CAI_P7Bl5DB" text="Motivo: o clã deles reivindica este lugar." />
+		<string id="CAI_udwagox" text="Motivo: os rebeldes são combatidos primeiro." />
+		<string id="CAI_Bk3nQz7" text="Os lordes forçam a entrada em lugares sitiados" />
+		<string id="CAI_u8RfWm2" text="Quando ninguém consegue salvar de fora uma cidade ou castelo sitiado, lordes do mesmo reino podem abrir caminho para dentro, no máximo dois grupos: o clã do dono, parentes próximos e bons amigos. Depende do laço entre eles, da coragem e de o lugar ainda poder resistir. Eles perdem homens na entrada e ficam até o fim do cerco. O estoque de um lugar sitiado passa a alimentar os grupos lá dentro, o seu também. Só funciona com “Os lordes ajudam lugares sitiados”. A patrulha de um lugar sitiado pode voltar para dentro às escondidas à noite, a sua também. Lordes e companheiros do seu clã nunca abrem caminho por conta própria. [Padrão: habilitado]" />
+		<string id="CAI_Nx5TjL4" text="Máximo de homens para forçar a entrada" />
+		<string id="CAI_y2HsVc9" text="Lordes com mais homens não forçam a entrada em um lugar sitiado. O limite também vale para você, com todos os homens do seu exército somados, mesmo quando os lordes não forçam a entrada. [Padrão: 200]" />
+		<string id="CAI_Wd6PaE1" text="Motivo: ninguém consegue salvar este lugar de fora, por isso querem forçar a entrada." />
+		<string id="CAI_g7ZtKo5" text="{LORD} forçou a entrada em {PLACE} e perdeu {MEN} homens no caminho." />
+		<string id="CAI_Qe4LbX8" text="Você tem homens demais para forçar a entrada. No máximo {MEN} conseguem passar." />
+		<string id="CAI_Rw7nF2k" text="Lordes voltam com poucos homens" />
+		<string id="CAI_g5MzT8v" text="Um novo grupo de lorde começa com 7 a 20 homens no lugar mais próximo do seu clã ou reino, por exemplo quando um lorde derrotado volta. Os homens vêm da guarnição do seu clã e de voluntários que ele paga. Mercenários trazem suas próprias tropas. Os grupos do início de uma campanha continuam iguais. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_Hj4pC9s" text="Mercenários contratam suas próprias tropas" />
+		<string id="CAI_x3QbL6d" text="Mercenários a serviço de um reino podem contratar algumas tropas do seu próprio tipo ao entrar em uma cidade, no máximo uma vez por dia e pelo preço normal. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+	</strings>
+</base>

@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Deutsch" />
+	</tags>
+	<strings>
+		<string id="CAI_q7RkT2z" text="Verbesserungen der Kampagnen-KI" />
+		<string id="CAI_Vd4mX9e" text="Technische Einstellungen" />
+		<string id="CAI_bW8nJ5s" text="Protokollierung für Debugging" />
+		<string id="CAI_hY3cL6p" text="Protokollierung für Debugging (nur Englisch). [Standard: deaktiviert]" />
+		<string id="CAI_7b8UPq9" text="Ziele" />
+		<string id="CAI_8EckDoS" text="Lords bringen zu Ende, was sie beginnen" />
+		<string id="CAI_CvZ1Kji" text="Lords behalten ihr Ziel, bis es erreicht oder unmöglich ist oder etwas deutlich Wichtigeres geschieht. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_Rk3vZ8q" text="Lords sichern, was sie erobern" />
+		<string id="CAI_n5TwY1d" text="Nach einer Belagerung füllt die Armee die Garnison auf und bleibt einen Tag, außer in der Nähe wird Hilfe gebraucht. Armeen, die einen Ort nicht halten könnten, belagern ihn weniger gern. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_Hq4xW7m" text="Lords helfen belagerten Orten" />
+		<string id="CAI_t9LbV2e" text="Wird eine Stadt oder Burg ihres Reiches belagert, zählen die Lords alle, die rechtzeitig dort sein können. Reicht das für den Sieg, ziehen alle los. Eine Armee, die einen feindlichen Ort belagert, kehrt um, um einen eigenen zu retten, und Angreifer meiden Orte, die zu viel Hilfe bekämen. Das gilt auch gegen deine Belagerungen. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_IEIP9om" text="Reiche führen einen Krieg nach dem anderen" />
+		<string id="CAI_E8H23br" text="Ein Herrscher mit mehreren Feinden an seinen Grenzen wählt einen Hauptfeind und greift ihn zuerst an. Gegen zu viele Feinde verteidigt sich sein Reich nur und erobert Orte der eigenen Kultur zurück. Lords, deren Heimat bedroht ist, und unzufriedene Lords schließen sich den Armeen anderer nicht an. Wenn du herrschst, bestimmt deine Kriegsstrategie im Königreichsmenü, wer angegriffen wird. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_HyyQ0D7" text="Geschlagene Lords erholen sich zuerst" />
+		<string id="CAI_WKnnetk" text="Ein Lord mit weniger als 40 % der Männer, die er bezahlen kann, verzichtet auf Plünderungen, Belagerungen, Verfolgungen und Patrouillen. Er rekrutiert, heilt sich und kauft Nahrung, bis er wieder 80 % hat, höchstens 14 Tage lang. Orte seines Reiches verteidigt er weiterhin. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_LkFZg6R" text="Lords befreien Gefangene" />
+		<string id="CAI_mikVVAP" text="Ein Lord, der erfährt, dass sein Herrscher, ein Verwandter oder ein Freund gefangen wurde, verfolgt den Entführer doppelt so gern, wenn dieser in der Nähe ist. Armeen belagern bevorzugt die Stadt oder Burg, in der ein Lord ihres Reiches festgehalten wird, vor allem ihr Herrscher. Nachrichten brauchen Zeit. Du zählst wie jeder andere Gefangene. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_9lw0Tgg" text="Lords nehmen Rache" />
+		<string id="CAI_rpdeUpW" text="Ein Lord, der gefangen wurde oder dessen Clan ein Dorf durch Plünderung verloren hat, verfolgt und belagert 21 Tage lang bevorzugt den Clan, der es getan hat. Das gilt auch gegen dich. Ein Clan, der eine Blutfehde mit dir hat, tut dies, solange die Fehde dauert. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_Yx3Rj8C" text="Plünderungen folgen Charakter und Zorn" />
+		<string id="CAI_p6KdU0h" text="Grausame Lords plündern öfter, barmherzige selten. Lords bevorzugen reiche Dörfer und die Dörfer von Clans, die sie hassen oder an denen sie sich rächen wollen, und lassen sehr arme Dörfer in Ruhe. Das gilt auch gegen dich. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_Tq8Wz2F" text="Lords zeigen ihre Gründe" />
+		<string id="CAI_d4NsKx7" text="Die Tooltips von Lords und Armeen deines Reichs und seiner Verbündeten zeigen, warum sie irgendwohin ziehen, zum Beispiel um einen Gefangenen zu befreien oder sich zu rächen, oder was ihr nächstes Ziel ist. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_Zb6RgP1" text="Grund: {LORD} wird dort gefangen gehalten." />
+		<string id="CAI_j9VtEa3" text="Grund: {LORD} ist in der Gewalt des verfolgten Trupps." />
+		<string id="CAI_Mw5Hc0Y" text="Grund: Rache am Clan {CLAN}." />
+		<string id="CAI_x2LfQo8" text="Grund: Hauptfeind des Reichs: {REALM}." />
+		<string id="CAI_B7yUdS4" text="Grund: Ein Ort des eigenen Clans ist in Gefahr." />
+		<string id="CAI_r1KnJi6" text="Grund: Genug Lords können rechtzeitig da sein, um diesen Ort zu retten." />
+		<string id="CAI_Gv3TmX9" text="Grund: schlechte Beziehung zu {LORD}." />
+		<string id="CAI_c8PzWe5" text="Grund: ein grausamer Charakter." />
+		<string id="CAI_Ya0DhB2" text="Grund: ein reiches Dorf." />
+		<string id="CAI_k6QsNu4" text="Grund: Der Trupp ist schwach und erholt sich zuerst." />
+		<string id="CAI_F9oLxV7" text="Grund: Dieser Ort wurde gerade erobert und braucht Schutz." />
+		<string id="CAI_e3CgRt1" text="Nächstes Ziel: {PLACE}" />
+		<string id="CAI_eeH5dGu" text="Bellum Civile" />
+		<string id="CAI_Op0XCBA" text="Lords folgen den Kriegszielen" />
+		<string id="CAI_XmnLUXU" text="Funktioniert nur mit der Mod Bellum Civile. Lords bevorzugen Orte, die das Ziel ihres Krieges nennt, und Armeen solche, auf die der Clan ihres Anführers Anspruch hat. Dörfer, die schon Kriegspunkte gebracht haben, plündern sie weniger gern. Auch ein Herrscher achtet auf Kriegsziel und Kriegspunkte, wenn er seinen Hauptfeind wählt. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_OODUCRN" text="Fehden und Rebellionen gehen vor" />
+		<string id="CAI_P6rvxCJ" text="Funktioniert nur mit der Mod Bellum Civile. In einer Privatfehde kämpfen beide Seiten um den umstrittenen Ort und lassen die anderen meist in Ruhe. In einer Rebellion bekämpft das Reich zuerst die Rebellen. Ein fremdes Reich, das es belagert, geht beidem vor. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_5TEOnEq" text="Lords werden kriegsmüde" />
+		<string id="CAI_uZjVqy6" text="Funktioniert nur mit der Mod Bellum Civile. Lords, deren Clan einen Kriegswillen unter 25 hat, beginnen weniger Belagerungen und Plünderungen. Solange über Frieden verhandelt wird, beginnt niemand eine Belagerung oder Plünderung gegen diesen Feind. Lords verteidigen und helfen weiterhin. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_BwVM6PS" text="Grund: Dieser Ort ist in einer Privatfehde umstritten." />
+		<string id="CAI_3A62rCf" text="Grund: Dieser Ort ist ein Kriegsziel." />
+		<string id="CAI_P7Bl5DB" text="Grund: Der eigene Clan hat Anspruch auf diesen Ort." />
+		<string id="CAI_udwagox" text="Grund: Die Rebellen werden zuerst bekämpft." />
+		<string id="CAI_Bk3nQz7" text="Lords brechen in belagerte Orte durch" />
+		<string id="CAI_u8RfWm2" text="Wenn niemand eine belagerte Stadt oder Burg von außen retten kann, schlagen sich vielleicht Lords des Reiches hinein durch, höchstens zwei Trupps: der Clan des Besitzers, enge Verwandte und gute Freunde. Es hängt von ihrer Bindung ab, von ihrem Mut und davon, ob der Ort noch zu halten ist. Sie verlieren dabei Männer und bleiben bis zum Ende der Belagerung. Die Vorräte eines belagerten Ortes ernähren dann die Trupps darin, auch deinen. Wirkt nur mit „Lords helfen belagerten Orten“. Die Patrouille eines belagerten Ortes schleicht sich nachts vielleicht wieder hinein, auch deine. Lords und Gefährten deines Clans schlagen sich nie von selbst durch. [Standard: aktiviert]" />
+		<string id="CAI_Nx5TjL4" text="Höchstzahl an Männern für einen Durchbruch" />
+		<string id="CAI_y2HsVc9" text="Lords mit mehr Männern brechen nicht in einen belagerten Ort durch. Die Grenze gilt auch für dich, mit allen Männern deiner Armee zusammen, selbst wenn Lords nicht durchbrechen. [Standard: 200]" />
+		<string id="CAI_Wd6PaE1" text="Grund: Niemand kann diesen Ort von außen retten, deshalb wollen sie sich hineinschlagen." />
+		<string id="CAI_g7ZtKo5" text="{LORD} hat sich nach {PLACE} durchgeschlagen und dabei {MEN} Männer verloren." />
+		<string id="CAI_Qe4LbX8" text="Du hast zu viele Männer für einen Durchbruch. Höchstens {MEN} kommen durch." />
+		<string id="CAI_Rw7nF2k" text="Lords kehren mit wenigen Männern zurück" />
+		<string id="CAI_g5MzT8v" text="Ein neuer Trupp eines Lords beginnt mit 7 bis 20 Männern am nächsten Ort seines Clans oder Reiches, zum Beispiel wenn ein geschlagener Lord zurückkehrt. Die Männer kommen aus der Garnison seines Clans und sind Freiwillige, die er bezahlt. Söldner bringen ihre eigenen Truppen mit. Die Trupps zu Beginn einer Kampagne bleiben gleich. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_Hj4pC9s" text="Söldner werben ihre eigenen Truppen an" />
+		<string id="CAI_x3QbL6d" text="Söldner im Dienst eines Reiches können beim Betreten einer Stadt einige Truppen ihrer eigenen Art anwerben, höchstens einmal am Tag und zum normalen Preis. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+	</strings>
+</base>

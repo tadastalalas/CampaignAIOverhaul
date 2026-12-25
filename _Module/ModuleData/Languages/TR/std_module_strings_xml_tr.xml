@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Türkçe" />
+	</tags>
+	<strings>
+		<string id="CAI_q7RkT2z" text="Sefer Yapay Zekası İyileştirmeleri" />
+		<string id="CAI_Vd4mX9e" text="Teknik ayarlar" />
+		<string id="CAI_bW8nJ5s" text="Hata ayıklama için günlük kaydı" />
+		<string id="CAI_hY3cL6p" text="Hata ayıklama için günlük kaydı (yalnızca İngilizce). [Varsayılan: devre dışı]" />
+		<string id="CAI_7b8UPq9" text="Hedefler" />
+		<string id="CAI_8EckDoS" text="Lordlar başladıkları işi bitirir" />
+		<string id="CAI_CvZ1Kji" text="Lordlar, hedefe ulaşılana, hedef imkânsız hâle gelene veya açıkça daha önemli bir şey olana kadar hedeflerini değiştirmez. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_Rk3vZ8q" text="Lordlar ele geçirdikleri yeri güvenceye alır" />
+		<string id="CAI_n5TwY1d" text="Kuşatmadan sonra ordu garnizonu tamamlar ve yakında yardıma ihtiyaç yoksa bir gün kalır. Bir yeri elde tutamayacak kadar zayıf ordular orayı kuşatmaya daha az isteklidir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_Hq4xW7m" text="Lordlar kuşatılan yerlere yardım eder" />
+		<string id="CAI_t9LbV2e" text="Krallıklarının bir kasabası veya kalesi kuşatıldığında lordlar zamanında yetişebilecek herkesi hesaba katar. Bu, kazanmaya yetiyorsa hepsi gider. Düşmana ait bir yeri kuşatan ordu, kendi yerlerinden birini kurtarmak için geri döner ve saldıranlar çok fazla yardım alacak yerlerden kaçınır. Bu, sizin kuşatmalarınıza karşı da geçerlidir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_IEIP9om" text="Krallıklar her seferinde tek bir savaşa odaklanır" />
+		<string id="CAI_E8H23br" text="Sınırlarında birden fazla düşmanı olan hükümdar, bir ana düşman seçer ve önce ona saldırır. Çok fazla düşmana karşı krallığı yalnızca kendini savunur ve kendi kültüründen yerleri geri alır. Yurdu tehdit altında olan lordlar ve hoşnutsuz lordlar başkalarının ordularına katılmaz. Siz yönetiyorsanız kime saldırılacağına krallık ekranındaki savaş stratejiniz karar verir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_HyyQ0D7" text="Yenilen lordlar önce toparlanır" />
+		<string id="CAI_WKnnetk" text="Ücretini ödeyebildiği asker sayısının %40'ından azına sahip bir lord yağmayı, kuşatmayı, takibi ve devriyeyi bırakır. Yeniden %80'e ulaşana kadar en fazla 14 gün boyunca asker toplar, iyileşir ve yiyecek alır. Krallığının yerlerini savunmaya devam eder. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_LkFZg6R" text="Lordlar tutsakları kurtarır" />
+		<string id="CAI_mikVVAP" text="Hükümdarının, bir akrabasının veya bir dostunun tutsak düştüğünü duyan bir lord, onu tutsak alan kişi yakındaysa onu takip etmeye iki kat daha istekli olur. Ordular, krallıklarından bir lordun, özellikle de hükümdarlarının tutulduğu şehri veya kaleyi kuşatmayı tercih eder. Haberlerin yayılması zaman alır. Siz de diğer tutsaklar gibi sayılırsınız. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_9lw0Tgg" text="Lordlar intikam alır" />
+		<string id="CAI_rpdeUpW" text="Tutsak düşmüş veya klanının bir köyü yağmalanmış bir lord, 21 gün boyunca bunu yapan klanı takip etmeyi ve kuşatmayı tercih eder. Bu size karşı da geçerlidir. Sizinle kan davası olan bir klan, dava sürdüğü sürece böyle davranır. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_Yx3Rj8C" text="Yağmalar karaktere ve öfkeye bağlıdır" />
+		<string id="CAI_p6KdU0h" text="Zalim lordlar daha sık yağmalar, merhametli lordlar nadiren. Lordlar zengin köyleri ve nefret ettikleri ya da intikam almak istedikleri klanların köylerini tercih eder, çok yoksul köylere dokunmaz. Bu size karşı da geçerlidir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_Tq8Wz2F" text="Lordlar nedenlerini gösterir" />
+		<string id="CAI_d4NsKx7" text="Krallığınızın ve müttefiklerinin lordlarının ve ordularının bilgi kutuları, bir yere neden gittiklerini, örneğin bir esiri kurtarmak veya intikam almak için, ya da sıradaki hedeflerini gösterir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_Zb6RgP1" text="Neden: {LORD} orada esir tutuluyor." />
+		<string id="CAI_j9VtEa3" text="Neden: {LORD} takip edilen birliğin elinde esir." />
+		<string id="CAI_Mw5Hc0Y" text="Neden: {CLAN} klanından intikam." />
+		<string id="CAI_x2LfQo8" text="Neden: Krallığın baş düşmanı: {REALM}." />
+		<string id="CAI_B7yUdS4" text="Neden: Kendi klanlarına ait bir yer tehlikede." />
+		<string id="CAI_r1KnJi6" text="Neden: Burayı kurtarmak için yeterince lord zamanında yetişebilir." />
+		<string id="CAI_Gv3TmX9" text="Neden: {LORD} ile kötü ilişkiler." />
+		<string id="CAI_c8PzWe5" text="Neden: Zalim bir karakter." />
+		<string id="CAI_Ya0DhB2" text="Neden: Zengin bir köy." />
+		<string id="CAI_k6QsNu4" text="Neden: Birlik zayıf ve önce toparlanıyor." />
+		<string id="CAI_F9oLxV7" text="Neden: Burası yeni ele geçirildi ve korunması gerekiyor." />
+		<string id="CAI_e3CgRt1" text="Sıradaki hedef: {PLACE}" />
+		<string id="CAI_eeH5dGu" text="Bellum Civile" />
+		<string id="CAI_Op0XCBA" text="Lordlar savaş hedeflerini izler" />
+		<string id="CAI_XmnLUXU" text="Yalnızca Bellum Civile moduyla çalışır. Lordlar savaşlarının hedefinde adı geçen yerleri, ordular ise liderlerinin klanının hak iddia ettiği yerleri tercih eder. Daha önce savaş puanı getirmiş köyleri yağmalamaya daha az heveslidirler. Hükümdar da baş düşmanını seçerken savaş hedefine ve savaş puanına bakar. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_OODUCRN" text="Husumetler ve isyanlar önce gelir" />
+		<string id="CAI_P6rvxCJ" text="Yalnızca Bellum Civile moduyla çalışır. Özel bir husumette iki taraf da ihtilaflı yer için savaşır ve diğer yerlere çoğunlukla dokunmaz. Bir isyanda krallık önce isyancılarla savaşır. Krallığı kuşatan yabancı bir krallık ikisinden de önce gelir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_5TEOnEq" text="Lordlar savaştan yorulur" />
+		<string id="CAI_uZjVqy6" text="Yalnızca Bellum Civile moduyla çalışır. Klanının savaş isteği 25'in altında olan lordlar daha az kuşatma ve yağma başlatır. Barış görüşmeleri sürerken kimse o düşmana karşı kuşatma veya yağma başlatmaz. Lordlar savunmaya ve yardım etmeye devam eder. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_BwVM6PS" text="Neden: Bu yer özel bir husumette ihtilaflı." />
+		<string id="CAI_3A62rCf" text="Neden: Bu yer savaşın hedeflerinden biri." />
+		<string id="CAI_P7Bl5DB" text="Neden: Klanları bu yerde hak iddia ediyor." />
+		<string id="CAI_udwagox" text="Neden: Önce isyancılarla savaşılıyor." />
+		<string id="CAI_Bk3nQz7" text="Lordlar kuşatılan yerlere yarıp girer" />
+		<string id="CAI_u8RfWm2" text="Kuşatılan bir şehri veya kaleyi dışarıdan kimse kurtaramıyorsa, aynı krallığın lordları kuşatmayı yarıp içeri girebilir; en fazla iki birlik: sahibinin klanı, yakın akrabaları ve iyi dostları. Bu, aralarındaki bağa, cesaretlerine ve yerin hâlâ dayanıp dayanamayacağına bağlıdır. İçeri girerken adam kaybederler ve kuşatma bitene kadar kalırlar. Kuşatılan yerin erzağı o zaman içerideki birlikleri de besler, seninkini de. Yalnızca “Lordlar kuşatılan yerlere yardım eder” ile çalışır. Kuşatılan yerin devriye birliği gece gizlice içeri dönebilir, seninki de. Klanının lordları ve yoldaşları asla kendiliğinden içeri girmeye çalışmaz. [Varsayılan: etkin]" />
+		<string id="CAI_Nx5TjL4" text="Yarıp girmek için en fazla adam" />
+		<string id="CAI_y2HsVc9" text="Daha fazla adamı olan lordlar kuşatılan bir yere yarıp girmez. Sınır, ordundaki bütün adamlar birlikte sayılarak senin için de geçerlidir; lordlar yarıp girmese bile. [Varsayılan: 200]" />
+		<string id="CAI_Wd6PaE1" text="Neden: bu yeri dışarıdan kimse kurtaramıyor, bu yüzden yarıp girmek istiyorlar." />
+		<string id="CAI_g7ZtKo5" text="{LORD} kuşatmayı yarıp içeri girdi: {PLACE}. Yolda kaybedilen adam: {MEN}." />
+		<string id="CAI_Qe4LbX8" text="Yarıp girmek için çok fazla adamın var. En fazla {MEN} kişi geçebilir." />
+		<string id="CAI_Rw7nF2k" text="Lordlar az askerle döner" />
+		<string id="CAI_g5MzT8v" text="Yeni bir lord birliği, klanının veya krallığının en yakın yerinde 7 ila 20 askerle başlar, örneğin yenilen bir lord döndüğünde. Askerler klanının garnizonundan ve ücretini ödediği gönüllülerden gelir. Paralı askerler kendi birliklerini getirir. Seferin başındaki birlikler aynı kalır. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_Hj4pC9s" text="Paralı askerler kendi birliklerini toplar" />
+		<string id="CAI_x3QbL6d" text="Bir krallığın hizmetindeki paralı askerler bir şehre girdiklerinde kendi türlerinden birkaç asker tutabilir, günde en fazla bir kez ve normal fiyata. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+	</strings>
+</base>

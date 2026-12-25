@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModConfiguration>
+    <Goals>
+        <KeepGoals>true</KeepGoals>
+        <SecureCastles>true</SecureCastles>
+        <HelpBesieged>true</HelpBesieged>
+        <BreakIn>true</BreakIn>
+        <BreakInMaxMen>200</BreakInMaxMen>
+        <OneWarAtATime>true</OneWarAtATime>
+        <RecoverFirst>true</RecoverFirst>
+        <ReturnWithFewMen>true</ReturnWithFewMen>
+        <HireOwnTroops>true</HireOwnTroops>
+        <FreeCaptives>true</FreeCaptives>
+        <TakeRevenge>true</TakeRevenge>
+        <RaidsFollowCharacter>true</RaidsFollowCharacter>
+        <ShowReasons>true</ShowReasons>
+    </Goals>
+    <BellumCivile>
+        <FollowWarAims>true</FollowWarAims>
+        <FeudsAndRebellions>true</FeudsAndRebellions>
+        <WarWill>true</WarWill>
+    </BellumCivile>
+    <TechnicalSettings>
+        <LoggingEnabled>false</LoggingEnabled>
+    </TechnicalSettings>
+</ModConfiguration>

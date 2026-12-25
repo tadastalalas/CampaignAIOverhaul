@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Français" />
+	</tags>
+	<strings>
+		<string id="CAI_q7RkT2z" text="Améliorations de l'IA de campagne" />
+		<string id="CAI_Vd4mX9e" text="Paramètres techniques" />
+		<string id="CAI_bW8nJ5s" text="Journalisation pour le débogage" />
+		<string id="CAI_hY3cL6p" text="Journalisation pour le débogage (anglais uniquement). [Par défaut : désactivé]" />
+		<string id="CAI_7b8UPq9" text="Objectifs" />
+		<string id="CAI_8EckDoS" text="Les seigneurs finissent ce qu'ils commencent" />
+		<string id="CAI_CvZ1Kji" text="Les seigneurs gardent leur cible jusqu'à ce qu'elle soit atteinte, devienne impossible ou que quelque chose de nettement plus important se produise. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_Rk3vZ8q" text="Les seigneurs sécurisent ce qu'ils prennent" />
+		<string id="CAI_n5TwY1d" text="Après un siège, l'armée complète la garnison et reste une journée, sauf si on a besoin d'aide à proximité. Les armées trop faibles pour tenir un lieu sont moins enclines à l'assiéger. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_Hq4xW7m" text="Les seigneurs secourent les lieux assiégés" />
+		<string id="CAI_t9LbV2e" text="Quand une ville ou un château de leur royaume est assiégé, les seigneurs comptent tous ceux qui peuvent arriver à temps. Si cela suffit pour vaincre, ils y vont tous. Une armée qui assiège un lieu ennemi fait demi-tour pour sauver l'un des siens, et les attaquants évitent les lieux qui recevraient trop d'aide. Cela vaut aussi contre vos sièges. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_IEIP9om" text="Les royaumes mènent une guerre à la fois" />
+		<string id="CAI_E8H23br" text="Un souverain qui a plusieurs ennemis à ses frontières choisit un ennemi principal et l'attaque en premier. Face à trop d'ennemis, son royaume ne fait que se défendre et reprendre les lieux de sa propre culture. Les seigneurs dont le foyer est menacé et les seigneurs mécontents ne rejoignent pas les armées des autres. Si vous régnez, votre stratégie de guerre dans l'écran du royaume décide qui attaquer. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_HyyQ0D7" text="Les seigneurs vaincus se rétablissent d'abord" />
+		<string id="CAI_WKnnetk" text="Un seigneur qui a moins de 40 % des hommes qu'il peut payer cesse les pillages, les sièges, les poursuites et les patrouilles. Il recrute, se soigne et achète de la nourriture jusqu'à en avoir de nouveau 80 %, pendant 14 jours au plus. Il défend toujours les lieux de son royaume. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_LkFZg6R" text="Les seigneurs libèrent les captifs" />
+		<string id="CAI_mikVVAP" text="Un seigneur qui apprend que son souverain, un parent ou un ami a été capturé est deux fois plus enclin à poursuivre le ravisseur lorsque celui-ci est proche. Les armées préfèrent assiéger la ville ou le château où un seigneur de leur royaume est détenu, surtout s'il s'agit de leur souverain. Les nouvelles mettent du temps à circuler. Vous comptez comme n'importe quel autre captif. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_9lw0Tgg" text="Les seigneurs se vengent" />
+		<string id="CAI_rpdeUpW" text="Un seigneur qui a été capturé, ou dont le clan a eu un village pillé, préfère poursuivre et assiéger le clan responsable pendant 21 jours. Cela vaut aussi contre vous. Un clan qui a une querelle sanglante avec vous agit ainsi tant que la querelle dure. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_Yx3Rj8C" text="Les pillages suivent le caractère et la colère" />
+		<string id="CAI_p6KdU0h" text="Les seigneurs cruels pillent plus souvent, les miséricordieux rarement. Les seigneurs préfèrent les villages riches et ceux des clans qu'ils détestent ou dont ils veulent se venger, et laissent tranquilles les villages très pauvres. Cela vaut aussi contre vous. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_Tq8Wz2F" text="Les seigneurs montrent leurs raisons" />
+		<string id="CAI_d4NsKx7" text="Les infobulles des seigneurs et des armées de votre royaume et de ses alliés montrent pourquoi ils se rendent quelque part, par exemple pour libérer un captif ou se venger, ou quel est leur prochain objectif. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_Zb6RgP1" text="Raison : {LORD} y est en captivité." />
+		<string id="CAI_j9VtEa3" text="Raison : {LORD} est aux mains du groupe poursuivi." />
+		<string id="CAI_Mw5Hc0Y" text="Raison : vengeance contre le clan {CLAN}." />
+		<string id="CAI_x2LfQo8" text="Raison : ennemi principal du royaume : {REALM}." />
+		<string id="CAI_B7yUdS4" text="Raison : un lieu de leur propre clan est en danger." />
+		<string id="CAI_r1KnJi6" text="Raison : assez de seigneurs peuvent arriver à temps pour sauver ce lieu." />
+		<string id="CAI_Gv3TmX9" text="Raison : mauvaises relations avec {LORD}." />
+		<string id="CAI_c8PzWe5" text="Raison : un caractère cruel." />
+		<string id="CAI_Ya0DhB2" text="Raison : un village riche." />
+		<string id="CAI_k6QsNu4" text="Raison : le groupe est affaibli et récupère d'abord." />
+		<string id="CAI_F9oLxV7" text="Raison : ce lieu vient d'être pris et doit être protégé." />
+		<string id="CAI_e3CgRt1" text="Prochain objectif : {PLACE}" />
+		<string id="CAI_eeH5dGu" text="Bellum Civile" />
+		<string id="CAI_Op0XCBA" text="Les seigneurs suivent les buts de guerre" />
+		<string id="CAI_XmnLUXU" text="Ne fonctionne qu'avec le mod Bellum Civile. Les seigneurs préfèrent les lieux désignés par le but de leur guerre, et les armées ceux que le clan de leur chef revendique. Ils pillent moins volontiers les villages qui ont déjà rapporté du score de guerre. Un souverain tient aussi compte du but et du score de guerre pour choisir son ennemi principal. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_OODUCRN" text="Les querelles et les rébellions d'abord" />
+		<string id="CAI_P6rvxCJ" text="Ne fonctionne qu'avec le mod Bellum Civile. Dans une querelle privée, les deux camps se battent pour le lieu disputé et laissent le plus souvent les autres tranquilles. Lors d'une rébellion, le royaume combat d'abord les rebelles. Un royaume étranger qui l'assiège passe avant les deux. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_5TEOnEq" text="Les seigneurs se lassent de la guerre" />
+		<string id="CAI_uZjVqy6" text="Ne fonctionne qu'avec le mod Bellum Civile. Les seigneurs dont le clan a une volonté de guerre inférieure à 25 commencent moins de sièges et de pillages. Tant que la paix est négociée, personne ne commence de siège ni de pillage contre cet ennemi. Les seigneurs continuent de défendre et d'aider. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_BwVM6PS" text="Raison : ce lieu est disputé dans une querelle privée." />
+		<string id="CAI_3A62rCf" text="Raison : ce lieu est un but de la guerre." />
+		<string id="CAI_P7Bl5DB" text="Raison : leur clan revendique ce lieu." />
+		<string id="CAI_udwagox" text="Raison : les rebelles sont combattus en premier." />
+		<string id="CAI_Bk3nQz7" text="Les seigneurs forcent l'entrée des lieux assiégés" />
+		<string id="CAI_u8RfWm2" text="Quand personne ne peut sauver de l'extérieur une ville ou un château assiégé, des seigneurs du royaume peuvent s'y frayer un chemin, deux groupes au plus : le clan du propriétaire, la famille proche et les bons amis. Cela dépend de leurs liens, de leur courage et des chances que le lieu tienne encore. Ils perdent des hommes en entrant et restent jusqu'à la fin du siège. Les réserves d'un lieu assiégé nourrissent alors les groupes à l'intérieur, le vôtre aussi. Ne fonctionne qu'avec « Les seigneurs secourent les lieux assiégés ». La patrouille d'un lieu assiégé peut y rentrer discrètement la nuit, la vôtre aussi. Les seigneurs et compagnons de votre clan ne forcent jamais le passage d'eux-mêmes. [Par défaut : activé]" />
+		<string id="CAI_Nx5TjL4" text="Nombre maximal d'hommes pour forcer l'entrée" />
+		<string id="CAI_y2HsVc9" text="Les seigneurs qui ont plus d'hommes ne forcent pas l'entrée d'un lieu assiégé. Cette limite vaut aussi pour vous, avec tous les hommes de votre armée réunis, même quand les seigneurs ne forcent pas l'entrée. [Par défaut : 200]" />
+		<string id="CAI_Wd6PaE1" text="Raison : personne ne peut sauver ce lieu de l'extérieur, ils veulent donc forcer l'entrée." />
+		<string id="CAI_g7ZtKo5" text="{LORD} a forcé l'entrée de {PLACE} et perdu {MEN} hommes en chemin." />
+		<string id="CAI_Qe4LbX8" text="Vous avez trop d'hommes pour forcer l'entrée. {MEN} au plus peuvent passer." />
+		<string id="CAI_Rw7nF2k" text="Les seigneurs reviennent avec peu d'hommes" />
+		<string id="CAI_g5MzT8v" text="Un nouveau groupe de seigneur commence avec 7 à 20 hommes dans le lieu le plus proche de son clan ou de son royaume, par exemple quand un seigneur vaincu revient. Les hommes viennent de la garnison de son clan et de volontaires qu'il paie. Les mercenaires amènent leurs propres troupes. Les groupes du début d'une campagne restent les mêmes. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_Hj4pC9s" text="Les mercenaires engagent leurs propres troupes" />
+		<string id="CAI_x3QbL6d" text="Les mercenaires au service d'un royaume peuvent engager quelques troupes de leur propre type en entrant dans une ville, une fois par jour au plus et au prix normal. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+	</strings>
+</base>
