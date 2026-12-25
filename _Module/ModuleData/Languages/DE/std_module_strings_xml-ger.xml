@@ -61,5 +61,8 @@
 		<string id="CAI_g5MzT8v" text="Ein neuer Trupp eines Lords beginnt mit 7 bis 20 Männern am nächsten Ort seines Clans oder Reiches, zum Beispiel wenn ein geschlagener Lord zurückkehrt. Die Männer kommen aus der Garnison seines Clans und sind Freiwillige, die er bezahlt. Söldner bringen ihre eigenen Truppen mit. Die Trupps zu Beginn einer Kampagne bleiben gleich. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
 		<string id="CAI_Hj4pC9s" text="Söldner werben ihre eigenen Truppen an" />
 		<string id="CAI_x3QbL6d" text="Söldner im Dienst eines Reiches können beim Betreten einer Stadt einige Truppen ihrer eigenen Art anwerben, höchstens einmal am Tag und zum normalen Preis. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_Lm9sYc4" text="Andere Mods dürfen Lords beeinflussen" />
+		<string id="CAI_a7VrJt3" text="Andere Mods können einen Ort für Lords mehr oder weniger reizvoll machen oder sie von einer neuen Belagerung oder Plünderung abhalten. Die Lords entscheiden weiterhin selbst. Nur wichtig, wenn du eine Mod benutzt, die das tut. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_Kd2hNw8" text="Grund: {TEXT}" />
 	</strings>
 </base>

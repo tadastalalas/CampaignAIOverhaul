@@ -44,6 +44,10 @@ internal static class WarPlans
     internal static bool IsAgainstMainEnemy(Kingdom realm, Settlement target, bool isSiege) =>
         Plans.TryGetValue(realm, out WarPlan plan) && target.MapFaction == plan.MainEnemy && ScoreFactor(realm, plan, target, isSiege) > 1f;
 
+    // For other mods. Also only looks at the plan there is, which may be some hours old: that war can be over by now.
+    internal static IFaction? MainEnemyOf(Kingdom realm) =>
+        ModSettings.OneWarAtATime && Plans.TryGetValue(realm, out WarPlan plan) && plan.MainEnemy is { } enemy && realm.IsAtWarWith(enemy) ? enemy : null;
+
     internal static WarPlan PlanOf(Kingdom realm)
     {
         if (!Plans.TryGetValue(realm, out WarPlan plan)) Plans[realm] = plan = new WarPlan();

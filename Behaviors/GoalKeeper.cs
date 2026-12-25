@@ -113,6 +113,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
             _log.EndDay(_plans.Count, ModSettings.KeepGoals);
             EndRecoveryDay();
             _chases.EndDay();
+            InfluenceLog.EndDay();
         }
         catch (Exception ex)
         {
@@ -139,6 +140,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
         StayInNewCastle(party, plan, now);
         if (!options.DoNotChangeBehavior) RuleOutForbidden(party, options);
         Recover(party, plan, options, now);
+        ApplyInfluences(party, plan, options);
         ConsiderPersonalEnemies(party, options);
         GoOnGathering(party);
         if (AnswersCall(party, plan, options))

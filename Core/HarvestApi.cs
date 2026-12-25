@@ -1,14 +1,15 @@
 ﻿using System;
 using System.Reflection;
 using CampaignAIImprovements.Diagnostics;
+using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.CampaignSystem.Siege;
 
 namespace CampaignAIImprovements.Core;
 
-// What we ask the mod Harvest and Production, when it is there. It has no API for this, so its public methods are looked up by name.
-// The findings about it are in Docs\HarvestAndProduction_1.7.4.md of the workspace. Without it everything here says no or 0.
+// What we ask the mod Harvest and Production, when it is there. It has no API for this, so its methods are looked up by name.
+// The findings about it are in Docs\HarvestAndProduction.md of the workspace. Without it everything here says no or 0.
 internal static class HarvestApi
 {
     private const string RationsType = "HarvestAndProduction.Behaviors.LordCastleResupplyBehavior";
@@ -16,6 +17,7 @@ internal static class HarvestApi
     private const string MarketMethod = "EstimateMarketFoodReserves";
     private const string StarveOutType = "HarvestAndProduction.Patches.SiegeStarveOutPatch";
     private const string StarveOutMethod = "Postfix";
+    private const string BreachMethod = "EstimateDaysToNextBreach";
     private const string CastleSuppliersType = "HarvestAndProduction.PartyComponents.CastleForagerPartyComponent";
     private const string TownSuppliersType = "HarvestAndProduction.PartyComponents.TownSupplyLinePartyComponent";
 
@@ -24,6 +26,7 @@ internal static class HarvestApi
     private static bool _isPresent;
     private static Func<Settlement, float>? _marketFood;
     private static StormCheck? _stormCheck;
+    private static Func<BesiegerCamp, Settlement, float>? _breachDays;
     private static Type? _castleSuppliers;
     private static Type? _townSuppliers;
 
@@ -39,9 +42,10 @@ internal static class HarvestApi
             _isPresent = true;
             _marketFood = Find<Func<Settlement, float>>(mod, MarketType, MarketMethod);
             _stormCheck = Find<StormCheck>(mod, StarveOutType, StarveOutMethod);
+            _breachDays = Find<Func<BesiegerCamp, Settlement, float>>(mod, StarveOutType, BreachMethod);
             _castleSuppliers = mod.GetType(CastleSuppliersType, throwOnError: false);
             _townSuppliers = mod.GetType(TownSuppliersType, throwOnError: false);
-            if (_marketFood == null || _stormCheck == null || _castleSuppliers == null || _townSuppliers == null) CaiLog.Warn($"Harvest and Production has changed. Found: food on markets {_marketFood != null}, starving places out {_stormCheck != null}, suppliers of castles {_castleSuppliers != null}, of towns {_townSuppliers != null}. The rest works without it.");
+            if (_marketFood == null || _stormCheck == null || _breachDays == null || _castleSuppliers == null || _townSuppliers == null) CaiLog.Warn($"Harvest and Production has changed. Found: food on markets {_marketFood != null}, waiting besiegers {_stormCheck != null}, days until a wall falls {_breachDays != null} (new in v1.7.5), suppliers of castles {_castleSuppliers != null}, of towns {_townSuppliers != null}. The rest works without it.");
             return;
         }
     }
@@ -51,6 +55,7 @@ internal static class HarvestApi
         _isPresent = false;
         _marketFood = null;
         _stormCheck = null;
+        _breachDays = null;
         _castleSuppliers = null;
         _townSuppliers = null;
     }
@@ -78,28 +83,30 @@ internal static class HarvestApi
         }
     }
 
-    // Its patch turns the game's "storm now" into "wait" as long as hunger does the work. Here it is asked what it would do.
-    internal static bool IsStarvedOut(BesiegerCamp camp)
+    // Its patch turns the game's "storm now" into "wait": for hunger, for siege engines or for the next wall to fall. Here it is asked what
+    // it would do. Once a wall is down they may storm at once, so the wait counts only until then. 0 = they do not wait.
+    internal static float HoursOfWait(BesiegerCamp camp, Settlement place, float atMost)
     {
-        if (_stormCheck == null) return false;
+        if (_stormCheck == null) return 0f;
         try
         {
             bool isReady = true;
             _stormCheck(camp, ref isReady);
-            return !isReady;
+            if (isReady) return 0f;
+            return _breachDays == null ? atMost : Math.Min(atMost, _breachDays(camp, place) * CampaignTime.HoursInDay);
         }
         catch (Exception ex)
         {
             _stormCheck = null;
-            CaiLog.Error("Harvest and Production could not say whether besiegers starve a place out. That no longer counts in this session.", ex);
-            return false;
+            CaiLog.Error("Harvest and Production could not say whether besiegers wait. That no longer counts in this session.", ex);
+            return 0f;
         }
     }
 
     private static T? Find<T>(Assembly mod, string type, string name) where T : Delegate
     {
         ParameterInfo[] asked = typeof(T).GetMethod("Invoke")!.GetParameters();
-        MethodInfo? method = mod.GetType(type, throwOnError: false)?.GetMethod(name, Array.ConvertAll(asked, parameter => parameter.ParameterType));
-        return method is { IsStatic: true } ? Delegate.CreateDelegate(typeof(T), method, throwOnBindFailure: false) as T : null;
+        MethodInfo? method = mod.GetType(type, throwOnError: false)?.GetMethod(name, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic, null, Array.ConvertAll(asked, parameter => parameter.ParameterType), null);
+        return method != null ? Delegate.CreateDelegate(typeof(T), method, throwOnBindFailure: false) as T : null;
     }
 }

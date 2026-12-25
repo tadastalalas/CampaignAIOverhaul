@@ -73,6 +73,10 @@ internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool ShowReasons { get; set; } = ModConfiguration.ShowReasonsDefault;
 
+    [SettingPropertyBool(Texts.Ids.OtherModsInfluence, Order = 13, RequireRestart = false, HintText = Texts.Ids.OtherModsInfluenceHint)]
+    [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
+    public bool OtherModsInfluence { get; set; } = ModConfiguration.OtherModsInfluenceDefault;
+
     [SettingPropertyBool(Texts.Ids.FollowWarAims, Order = 0, RequireRestart = false, HintText = Texts.Ids.FollowWarAimsHint)]
     [SettingPropertyGroup(Texts.Ids.GroupBellumCivile, GroupOrder = 1)]
     public bool FollowWarAims { get; set; } = ModConfiguration.FollowWarAimsDefault;

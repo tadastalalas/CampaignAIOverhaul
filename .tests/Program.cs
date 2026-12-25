@@ -462,6 +462,7 @@ internal static partial class Program
         RunPart7();
         RunPart8();
         RunPart9();
+        RunPart10();
 
         _current = "random world";
         Fuzz();
@@ -655,6 +656,7 @@ internal static partial class Program
         ResetPart7();
         ResetPart8();
         ResetPart9();
+        ResetPart10();
         _keeper = new GoalKeeper(_sieges);
         ModSettings.KeepGoals = true;
         ModSettings.LoggingEnabled = true;

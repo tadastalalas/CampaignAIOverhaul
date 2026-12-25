@@ -61,5 +61,8 @@
 		<string id="CAI_g5MzT8v" text="Un nouveau groupe de seigneur commence avec 7 à 20 hommes dans le lieu le plus proche de son clan ou de son royaume, par exemple quand un seigneur vaincu revient. Les hommes viennent de la garnison de son clan et de volontaires qu'il paie. Les mercenaires amènent leurs propres troupes. Les groupes du début d'une campagne restent les mêmes. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
 		<string id="CAI_Hj4pC9s" text="Les mercenaires engagent leurs propres troupes" />
 		<string id="CAI_x3QbL6d" text="Les mercenaires au service d'un royaume peuvent engager quelques troupes de leur propre type en entrant dans une ville, une fois par jour au plus et au prix normal. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_Lm9sYc4" text="Les autres mods peuvent influencer les seigneurs" />
+		<string id="CAI_a7VrJt3" text="D'autres mods peuvent rendre un lieu plus ou moins attrayant pour les seigneurs, ou les empêcher de commencer un nouveau siège ou pillage. Les seigneurs décident toujours eux-mêmes. N'a d'effet que si vous utilisez un mod qui le fait. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_Kd2hNw8" text="Raison : {TEXT}" />
 	</strings>
 </base>

@@ -18,6 +18,7 @@ public class ModConfiguration
     public const bool TakeRevengeDefault = true;
     public const bool RaidsFollowCharacterDefault = true;
     public const bool ShowReasonsDefault = true;
+    public const bool OtherModsInfluenceDefault = true;
     public const bool FollowWarAimsDefault = true;
     public const bool FeudsAndRebellionsDefault = true;
     public const bool WarWillDefault = true;
@@ -45,6 +46,7 @@ public class ModConfiguration
         public bool TakeRevenge { get; set; } = TakeRevengeDefault;
         public bool RaidsFollowCharacter { get; set; } = RaidsFollowCharacterDefault;
         public bool ShowReasons { get; set; } = ShowReasonsDefault;
+        public bool OtherModsInfluence { get; set; } = OtherModsInfluenceDefault;
     }
 
     // Only works with the mod Bellum Civile.

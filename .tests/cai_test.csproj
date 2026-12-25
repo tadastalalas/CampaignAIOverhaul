@@ -11,7 +11,9 @@
     <Mod>..</Mod>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="ApiProbe\**" />
     <Compile Include="$(Mod)\Behaviors\*.cs" />
+    <Compile Include="$(Mod)\CampaignAIIntegration.cs" />
     <Compile Include="$(Mod)\Models\*.cs" />
     <Compile Include="$(Mod)\Diagnostics\*.cs" Exclude="$(Mod)\Diagnostics\CaiLog.cs" />
     <Compile Include="$(Mod)\Core\*.cs" Exclude="$(Mod)\Core\ModSettings.cs;$(Mod)\Core\ModInfo.cs;$(Mod)\Core\Texts.cs;$(Mod)\Core\Notices.cs" />

@@ -20,5 +20,6 @@ internal enum ReasonKind
     RichVillage,
     Recovering,
     Securing,
+    OtherMod, // another mod sends him there
     NextGoal, // no reason, but where he goes after this
 }

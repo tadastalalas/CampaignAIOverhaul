@@ -46,6 +46,8 @@ internal static class ModSettings
 
     internal static bool ShowReasons => _useMcm ? McmShowReasons() : _xml.Goals.ShowReasons;
 
+    internal static bool OtherModsInfluence => _useMcm ? McmOtherModsInfluence() : _xml.Goals.OtherModsInfluence;
+
     internal static bool FollowWarAims => _useMcm ? McmFollowWarAims() : _xml.BellumCivile.FollowWarAims;
 
     internal static bool FeudsAndRebellions => _useMcm ? McmFeudsAndRebellions() : _xml.BellumCivile.FeudsAndRebellions;
@@ -132,6 +134,9 @@ internal static class ModSettings
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmShowReasons() => MCMSettings.Instance?.ShowReasons ?? ModConfiguration.ShowReasonsDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool McmOtherModsInfluence() => MCMSettings.Instance?.OtherModsInfluence ?? ModConfiguration.OtherModsInfluenceDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmFollowWarAims() => MCMSettings.Instance?.FollowWarAims ?? ModConfiguration.FollowWarAimsDefault;

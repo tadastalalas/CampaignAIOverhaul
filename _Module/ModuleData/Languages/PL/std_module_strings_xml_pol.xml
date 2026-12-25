@@ -61,5 +61,8 @@
 		<string id="CAI_g5MzT8v" text="Nowy oddział lorda zaczyna z 7 do 20 ludźmi w najbliższym miejscu swojego klanu lub królestwa, na przykład gdy wraca pobity lord. Ludzie pochodzą z garnizonu jego klanu i spośród ochotników, którym płaci. Najemnicy przyprowadzają własne jednostki. Oddziały na początku kampanii pozostają bez zmian. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
 		<string id="CAI_Hj4pC9s" text="Najemnicy werbują własne jednostki" />
 		<string id="CAI_x3QbL6d" text="Najemnicy w służbie królestwa mogą po wejściu do miasta zwerbować kilka jednostek własnego rodzaju, najwyżej raz dziennie i po zwykłej cenie. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_Lm9sYc4" text="Inne mody mogą wpływać na lordów" />
+		<string id="CAI_a7VrJt3" text="Inne mody mogą sprawić, że jakieś miejsce będzie dla lordów bardziej lub mniej atrakcyjne, albo powstrzymać ich przed nowym oblężeniem lub grabieżą. Lordowie nadal decydują sami. Ma znaczenie tylko wtedy, gdy używasz moda, który to robi. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_Kd2hNw8" text="Powód: {TEXT}" />
 	</strings>
 </base>

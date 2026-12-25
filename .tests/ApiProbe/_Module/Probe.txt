@@ -1,0 +1,11 @@
+# What the test mod asks for. Read at every campaign start. Take the # away in front of a line to use it. English names.
+
+# Visits to this town x2, with a reason in the tooltip:
+#visit=Epicrotea
+
+# The lords of this realm begin no sieges (full or short name, or "all"). The game only offers sieges of places next to
+# land of their own, so take a realm with an enemy at its border, or all:
+#peaceful=all
+
+# Fails every time it is asked. One error line in the log of Campaign AI Improvements, everything else goes on:
+#fail=yes

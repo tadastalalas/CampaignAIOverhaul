@@ -38,7 +38,7 @@ internal static class Reliefs
     // lord = null: the place as nobody in particular sees it (for the log). Only for places under siege.
     internal static ReliefOutlook OutlookFor(Settlement place, MobileParty? lord, float ownStrength, bool isGlance = false)
     {
-        float hoursLeft = HoursLeft(place.SiegeEvent), hoursOnTheWay = hoursLeft + Balance.Relief.SlackHours;
+        float hoursLeft = HoursLeft(place.SiegeEvent, isGlance), hoursOnTheWay = hoursLeft + Balance.Relief.SlackHours;
         float inside = 0f, insideUnseen = 0f, onTheirWay = 0f, tooLate = 0f, couldCome = 0f;
         int lordsInside = 0, lordsOnTheirWay = 0, lordsTooLate = 0, lordsWhoCouldCome = 0;
         bool isInTime = false;
@@ -178,22 +178,39 @@ internal static class Reliefs
         DistanceHelper.FindClosestDistanceFromMobilePartyToSettlement(party, place, party.NavigationCapability) / Campaign.Current.EstimatedAverageLordPartySpeed;
 
     // How long the place will hold at least. Late in a siege nobody knows, then only those close by count, unless the besiegers wait.
-    internal static float HoursLeft(SiegeEvent siege)
+    internal static float HoursLeft(SiegeEvent siege, bool isGlance = false)
     {
         float hours = Math.Max(Balance.Relief.LateHours, Balance.Relief.SiegeHours - siege.SiegeStartTime.ElapsedHoursUntilNow);
-        return hours < Balance.Relief.WaitingHours && AreBesiegersWaiting(siege) ? Balance.Relief.WaitingHours : hours;
+        return hours < Balance.Relief.WaitingHours ? Math.Max(hours, HoursOfWait(siege, isGlance)) : hours;
     }
 
-    // They do not storm for a while: they starve the place out (Harvest and Production), or its walls will still be too strong for them.
+    // They do not storm for a while: its walls will still be too strong for them, or Harvest and Production makes them wait. 0 = nobody knows.
     // Not by BesiegerCamp.IsReadyToBesiege: the game rolls the dice there, every time somebody asks. Nobody knows what the player will do.
-    internal static bool AreBesiegersWaiting(SiegeEvent siege) =>
-        siege.BesiegerCamp.LeaderParty is { IsMainParty: false }
-        && (HarvestApi.IsStarvedOut(siege.BesiegerCamp) || SiegeOdds.In(Balance.Relief.WaitingHours, siege.BesiegedSettlement) >= 1f);
+    internal static float HoursOfWait(SiegeEvent siege, bool isGlance = false)
+    {
+        if (siege.BesiegerCamp.LeaderParty is not { IsMainParty: false }) return 0f;
+        Settlement place = siege.BesiegedSettlement;
+        if (SiegeOdds.In(Balance.Relief.WaitingHours, place) >= 1f) return Balance.Relief.WaitingHours;
+
+        // Once an hour: the other mod searches the map around the camp every time.
+        Muster muster = MusterOf(place, isGlance ? Glances : Musters);
+        long hour = (long)CampaignTime.Now.ToHours;
+        if (muster.WaitHour == hour && muster.Siege == siege) return muster.Wait;
+        muster.WaitHour = hour;
+        muster.Siege = siege;
+        return muster.Wait = HarvestApi.HoursOfWait(siege.BesiegerCamp, place, Balance.Relief.WaitingHours);
+    }
+
+    private static Muster MusterOf(Settlement place, Dictionary<Settlement, Muster> musters)
+    {
+        if (!musters.TryGetValue(place, out Muster muster)) musters[place] = muster = new Muster();
+        return muster;
+    }
 
     // Of all lords. Those who march with an army are left out, they have no way of their own.
     private static List<(MobileParty Party, float Hours)> WaysTo(Settlement place, Dictionary<Settlement, Muster> musters)
     {
-        if (!musters.TryGetValue(place, out Muster muster)) musters[place] = muster = new Muster();
+        Muster muster = MusterOf(place, musters);
         long hour = (long)CampaignTime.Now.ToHours;
         if (muster.Hour == hour && muster.Side == place.MapFaction) return muster.Ways;
 
@@ -235,5 +252,10 @@ internal static class Reliefs
         internal readonly List<(MobileParty Party, float Hours)> Ways = new();
         internal long Hour = -1;
         internal IFaction? Side;
+
+        // How long the besiegers wait, asked in this hour of this siege.
+        internal float Wait;
+        internal long WaitHour = -1;
+        internal SiegeEvent? Siege;
     }
 }

@@ -82,8 +82,8 @@ internal static class Balance
         // Later in a siege only those count who need at most this long.
         internal const float LateHours = 12f;
 
-        // Unless the besiegers wait: they starve the place out, or its walls will still be too strong for them after this time. Then it holds
-        // at least this long.
+        // Unless the besiegers wait: its walls will still be too strong for them after this time, or Harvest and Production makes them wait.
+        // Then it holds this long, or until the next wall falls.
         internal const float WaitingHours = 36f;
 
         // Lords already on their way still count when they are this much too late: most places hold longer, and armies are up to half a day
@@ -374,6 +374,19 @@ internal static class Balance
     {
         // Character, anger or wealth must raise the wish to raid by more than this.
         internal const float RaidFactor = 1.1f;
+    }
+
+    // Opinions of other mods about the target of a lord.
+    internal static class Influence
+    {
+        // One mod, and all mods multiplied.
+        internal const float MinPerMod = 0.5f;
+        internal const float MaxPerMod = 2f;
+        internal const float MinTogether = 0.25f;
+        internal const float MaxTogether = 3f;
+
+        // The tooltip names the reason of a mod that raises the target by at least this much.
+        internal const float ReasonFactor = 1.1f;
     }
 
     // Bellum Civile.

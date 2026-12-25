@@ -61,5 +61,8 @@
 		<string id="CAI_g5MzT8v" text="A new lord party starts with 7 to 20 men in the closest place of its clan or realm, for example when a beaten lord returns. The men come from the garrison of his clan and from volunteers he pays for. Mercenaries bring their own troops. The parties at the start of a campaign stay the same. Parties of your own clan are not affected. [Default: enabled]" />
 		<string id="CAI_Hj4pC9s" text="Mercenaries hire their own troops" />
 		<string id="CAI_x3QbL6d" text="Mercenaries in the service of a realm can hire a few troops of their own kind when they enter a town, once a day at most and for the normal price. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_Lm9sYc4" text="Other mods may influence lords" />
+		<string id="CAI_a7VrJt3" text="Other mods can make a place more or less attractive to lords, or keep them from a new siege or raid. The lords still decide for themselves. Only matters when you use a mod that does this. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_Kd2hNw8" text="Reason: {TEXT}" />
 	</strings>
 </base>

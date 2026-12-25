@@ -72,7 +72,12 @@ namespace TaleWorlds.CampaignSystem.CharacterDevelopment
 
 namespace TaleWorlds.Localization
 {
-    public class TextObject { }
+    public class TextObject
+    {
+        private readonly string _value;
+        public TextObject(string value = "") => _value = value;
+        public override string ToString() => _value;
+    }
 }
 
 namespace TaleWorlds.CampaignSystem.Map
@@ -936,10 +941,18 @@ namespace CampaignAIImprovements.Core
         internal static bool TakeRevenge = true;
         internal static bool RaidsFollowCharacter = true;
         internal static bool ShowReasons = true;
+        internal static bool OtherModsInfluence = true;
         internal static bool FollowWarAims = true;
         internal static bool FeudsAndRebellions = true;
         internal static bool WarWill = true;
         internal static bool LoggingEnabled = true;
+    }
+
+    // The name of the reason instead of its sentence.
+    internal static class Texts
+    {
+        internal static TaleWorlds.Localization.TextObject ForReason(in LordReason reason) =>
+            reason.Kind == ReasonKind.None ? null : new TaleWorlds.Localization.TextObject(reason.Text == null ? $"{reason.Kind}" : $"{reason.Kind} {reason.Text}");
     }
 
     internal static class Notices

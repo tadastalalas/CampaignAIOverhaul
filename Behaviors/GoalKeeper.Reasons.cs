@@ -13,14 +13,36 @@ internal sealed partial class GoalKeeper
     internal LordReason ReasonOf(MobileParty party)
     {
         MobileParty lord = party.AttachedTo ?? party;
-        if (_isBroken || !_plans.TryGetValue(lord, out LordPlan plan) || plan.IsDirectedByOthers) return default;
-        if (!LordParties.DecidesForHimself(lord) || !Reasons.IsToldToPlayer(lord) || !Reasons.FollowsHisOrder(lord)) return default;
+        return Reasons.IsToldToPlayer(lord) ? FindReason(lord) : default;
+    }
+
+    // Of every realm, for the API.
+    internal LordReason FindReason(MobileParty lord)
+    {
+        if (SteeredPlanOf(lord) is not { } plan || !Reasons.FollowsHisOrder(lord)) return default;
 
         LordReason reason = Reasons.Of(lord, plan);
-        if (reason.Kind != ReasonKind.None || plan.Goal == null) return reason;
+        if (reason.Kind != ReasonKind.None) return reason;
+
+        LordOrder order = LordOrder.Of(lord);
+        if (order.Target is { } place && InfluenceRules.CanBeInfluenced(order.Kind) && Influences.ReasonFor(lord, place, order.Kind) is { } text) return new LordReason(ReasonKind.OtherMod, text);
+        if (plan.Goal == null) return default;
 
         // On an errand, or his army still gathers.
         LordOrder goal = plan.Goal.Order;
-        return LordOrder.Of(lord).Serves(goal) || IsDone(lord, goal) ? default : new LordReason(ReasonKind.NextGoal, goal.Target);
+        return order.Serves(goal) || IsDone(lord, goal) ? default : new LordReason(ReasonKind.NextGoal, goal.Target);
     }
+
+    // For the API: what he is after, also while he runs an errand or goes ashore. Without a goal it is his present order. default = nothing.
+    internal LordOrder GoalOf(MobileParty lord)
+    {
+        if (SteeredPlanOf(lord) is not { } plan) return default;
+        if (plan.Goal is { } goal && !IsDone(lord, goal.Order)) return goal.Order;
+        LordOrder order = LordOrder.Of(lord);
+        return order.Kind == GoalKind.Chase || (order.IsGoal && !IsDone(lord, order)) ? order : default;
+    }
+
+    // Null: he has not decided yet, or somebody else decides for him.
+    private LordPlan? SteeredPlanOf(MobileParty lord) =>
+        !_isBroken && _plans.TryGetValue(lord, out LordPlan plan) && !plan.IsDirectedByOthers && LordParties.DecidesForHimself(lord) ? plan : null;
 }

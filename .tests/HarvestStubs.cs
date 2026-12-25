@@ -21,7 +21,15 @@ namespace HarvestAndProduction.Patches
     public static class SiegeStarveOutPatch
     {
         internal static bool Waits;
-        public static void Postfix(BesiegerCamp __instance, ref bool __result) => __result &= !Waits;
+        internal static float BreachDays = float.MaxValue;
+        internal static int Asked;
+        public static void Postfix(BesiegerCamp __instance, ref bool __result)
+        {
+            Asked++;
+            __result &= !Waits;
+        }
+
+        private static float EstimateDaysToNextBreach(BesiegerCamp camp, Settlement settlement) => BreachDays;
     }
 }
 

@@ -61,5 +61,8 @@
 		<string id="CAI_g5MzT8v" text="Um novo grupo de lorde começa com 7 a 20 homens no lugar mais próximo do seu clã ou reino, por exemplo quando um lorde derrotado volta. Os homens vêm da guarnição do seu clã e de voluntários que ele paga. Mercenários trazem suas próprias tropas. Os grupos do início de uma campanha continuam iguais. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
 		<string id="CAI_Hj4pC9s" text="Mercenários contratam suas próprias tropas" />
 		<string id="CAI_x3QbL6d" text="Mercenários a serviço de um reino podem contratar algumas tropas do seu próprio tipo ao entrar em uma cidade, no máximo uma vez por dia e pelo preço normal. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_Lm9sYc4" text="Outros mods podem influenciar os lordes" />
+		<string id="CAI_a7VrJt3" text="Outros mods podem tornar um lugar mais ou menos atraente para os lordes, ou impedi-los de iniciar um novo cerco ou saque. Os lordes continuam decidindo por si mesmos. Só importa se você usa um mod que faz isso. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_Kd2hNw8" text="Motivo: {TEXT}" />
 	</strings>
 </base>

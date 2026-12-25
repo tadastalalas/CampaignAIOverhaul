@@ -61,5 +61,8 @@
 		<string id="CAI_g5MzT8v" text="Yeni bir lord birliği, klanının veya krallığının en yakın yerinde 7 ila 20 askerle başlar, örneğin yenilen bir lord döndüğünde. Askerler klanının garnizonundan ve ücretini ödediği gönüllülerden gelir. Paralı askerler kendi birliklerini getirir. Seferin başındaki birlikler aynı kalır. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
 		<string id="CAI_Hj4pC9s" text="Paralı askerler kendi birliklerini toplar" />
 		<string id="CAI_x3QbL6d" text="Bir krallığın hizmetindeki paralı askerler bir şehre girdiklerinde kendi türlerinden birkaç asker tutabilir, günde en fazla bir kez ve normal fiyata. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_Lm9sYc4" text="Diğer modlar lordları etkileyebilir" />
+		<string id="CAI_a7VrJt3" text="Diğer modlar bir yeri lordlar için daha çok veya daha az çekici yapabilir ya da onları yeni bir kuşatma veya yağmadan alıkoyabilir. Lordlar yine kendileri karar verir. Yalnızca bunu yapan bir mod kullanıyorsanız önemlidir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_Kd2hNw8" text="Neden: {TEXT}" />
 	</strings>
 </base>

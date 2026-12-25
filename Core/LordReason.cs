@@ -16,9 +16,12 @@ internal readonly struct LordReason
 
     internal LordReason(ReasonKind kind, Settlement? place) : this(kind) => Place = place;
 
+    internal LordReason(ReasonKind kind, string text) : this(kind) => Text = text;
+
     internal ReasonKind Kind { get; }
     internal Hero? Hero { get; }
     internal Clan? Clan { get; }
     internal IFaction? Realm { get; }
     internal Settlement? Place { get; }
+    internal string? Text { get; } // the words of another mod
 }

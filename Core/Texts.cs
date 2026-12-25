@@ -30,6 +30,7 @@ internal static class Texts
         ReasonKind.RichVillage => new TextObject(Ids.ReasonRichVillage),
         ReasonKind.Recovering => new TextObject(Ids.ReasonRecovering),
         ReasonKind.Securing => new TextObject(Ids.ReasonSecuring),
+        ReasonKind.OtherMod => new TextObject(Ids.ReasonOtherMod).SetTextVariable(TextToken, reason.Text),
         ReasonKind.NextGoal => new TextObject(Ids.NextGoal).SetTextVariable(PlaceToken, reason.Place?.Name),
         _ => null,
     };
@@ -38,6 +39,7 @@ internal static class Texts
     private const string ClanToken = "CLAN";
     private const string RealmToken = "REALM";
     private const string PlaceToken = "PLACE";
+    private const string TextToken = "TEXT";
     #endregion
 
     #region Break-ins
@@ -83,6 +85,8 @@ internal static class Texts
         public const string RaidsFollowCharacterHint = "{=CAI_p6KdU0h}Cruel lords raid more often, merciful lords seldom. Lords prefer rich villages and those of clans they hate or want revenge on, and leave very poor villages alone. This also works against you. Parties of your own clan are not affected. [Default: enabled]";
         public const string ShowReasons = "{=CAI_Tq8Wz2F}Lords show their reasons";
         public const string ShowReasonsHint = "{=CAI_d4NsKx7}The tooltips of lords and armies of your realm and its allies show why they go somewhere, for example to free a captive or to take revenge, or what their next goal is. Parties of your own clan are not affected. [Default: enabled]";
+        public const string OtherModsInfluence = "{=CAI_Lm9sYc4}Other mods may influence lords";
+        public const string OtherModsInfluenceHint = "{=CAI_a7VrJt3}Other mods can make a place more or less attractive to lords, or keep them from a new siege or raid. The lords still decide for themselves. Only matters when you use a mod that does this. Parties of your own clan are not affected. [Default: enabled]";
         public const string GroupBellumCivile = "{=CAI_eeH5dGu}Bellum Civile";
         public const string FollowWarAims = "{=CAI_Op0XCBA}Lords follow war aims";
         public const string FollowWarAimsHint = "{=CAI_XmnLUXU}Only works with the mod Bellum Civile. Lords prefer the places that the aim of their war names, and armies those their leader's clan has a claim to. They are less eager to raid villages that already brought war score. A ruler also looks at the aim and the war score when he picks his main enemy. Parties of your own clan are not affected. [Default: enabled]";
@@ -110,6 +114,7 @@ internal static class Texts
         public const string ReasonClanClaim = "{=CAI_P7Bl5DB}Reason: their clan has a claim to this place.";
         public const string ReasonAgainstRebels = "{=CAI_udwagox}Reason: the rebels are fought first.";
         public const string ReasonBreaksIn = "{=CAI_Wd6PaE1}Reason: nobody can save this place from outside, so they want to break in.";
+        public const string ReasonOtherMod = "{=CAI_Kd2hNw8}Reason: {TEXT}";
         #endregion
 
         #region Break-ins

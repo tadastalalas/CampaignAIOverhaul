@@ -60,7 +60,7 @@ internal sealed class NightRunner : CampaignEventReceiver
         party.PatrolPartyComponent.IsNaval ? "a coastal patrol" : party.IsDisbanding ? "about to disband" : null;
 
     // The mod of the suppliers needs a garrison to give the men back to. In castles it unloads the food only for the clan that sent them.
-    // Castles also send suppliers out during a siege. These stop before they buy anything: let in, they would only lose men and be sent out again.
+    // Those who had just left when the siege began carry no food yet: let in, they would only lose men.
     private static string? SuppliersObstacle(MobileParty party, Settlement home)
     {
         if (party.DefaultBehavior != AiBehavior.PatrolAroundPoint || party.TargetSettlement != home) return "not waiting around it";

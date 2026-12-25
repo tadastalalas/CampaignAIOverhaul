@@ -61,5 +61,8 @@
 		<string id="CAI_g5MzT8v" text="Un nuevo grupo de un señor empieza con entre 7 y 20 hombres en el lugar más cercano de su clan o reino, por ejemplo cuando vuelve un señor derrotado. Los hombres vienen de la guarnición de su clan y de voluntarios a los que paga. Los mercenarios traen sus propias tropas. Los grupos del inicio de una campaña siguen igual. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
 		<string id="CAI_Hj4pC9s" text="Los mercenarios contratan sus propias tropas" />
 		<string id="CAI_x3QbL6d" text="Los mercenarios al servicio de un reino pueden contratar algunas tropas de su propio tipo al entrar en una ciudad, una vez al día como máximo y al precio normal. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_Lm9sYc4" text="Otros mods pueden influir en los señores" />
+		<string id="CAI_a7VrJt3" text="Otros mods pueden hacer que un lugar sea más o menos atractivo para los señores, o impedirles iniciar un nuevo asedio o saqueo. Los señores siguen decidiendo por sí mismos. Solo importa si usas un mod que lo haga. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_Kd2hNw8" text="Motivo: {TEXT}" />
 	</strings>
 </base>

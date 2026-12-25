@@ -4,6 +4,13 @@
 
 [color=#93c47d][size=3]Supported game versions: 1.5.7.[/size][/color][/center]
 
+[color=#ffff00][size=4]Why this mod exists[/size][/color]
+Bannerlord has great mods for diplomacy, economy, romance and politics. They give lords real reasons to act: feuds, claims, hunger, friendship and grudges. But the game's own campaign AI was never made for all that, so lords often march as if none of it had happened. Those mods deserve lords who can keep up with them.
+
+[color=#93c47d]This mod is the bridge.[/color] It doesn't replace those mods and doesn't want to be the only one you use. It gives lords a mind, so that what happens in your other mods shows on the map: in who marches, where, and why.
+
+Mods that change relations, families or wars already count by themselves, because lords look at the game's own data. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url] are connected directly, see below.
+
 [color=#ffff00][size=4]What's new in v1.5.7.0[/size][/color]
 [color=#ffd966]First release.[/color]
 
@@ -22,9 +29,10 @@
 [color=#93c47d]Lords take revenge - for 21 days they prefer to chase and besiege the clan that captured them or looted their village. A clan with a blood feud against you does so as long as the feud lasts.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
 [color=#ffd966]Raids follow character and anger - cruel lords raid more often, merciful lords seldom. They prefer rich villages and clans they hate, and leave very poor villages alone.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
 [color=#93c47d]Lords show their reasons - the tooltips of lords and armies of your realm and its allies tell why they go somewhere, or what their next goal is.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]The mod never gives orders to the parties of your own clan.[/color]
-[color=#93c47d]Works with or without Mod Configuration Menu.[/color]
-[color=#ffd966]Translations for 12 languages.[/color]
+[color=#ffd966]Other mods may influence lords - a mod that uses the API of this one can make a place more or less attractive to lords. They still decide for themselves.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#93c47d]The mod never gives orders to the parties of your own clan.[/color]
+[color=#ffd966]Works with or without Mod Configuration Menu.[/color]
+[color=#93c47d]Translations for 12 languages.[/color]
 
 [color=#ffff00][size=4]With Bellum Civile[/size][/color]
 If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], lords respect its politics and fight for them. Without it nothing changes.
@@ -32,6 +40,18 @@ If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/106
 [color=#93c47d]Feuds and rebellions come first - both sides of a private feud fight for the disputed place, and a realm with a rebellion fights the rebels first. A foreign realm that besieges it comes before both.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
 [color=#ffd966]Lords tire of war - clans that are tired of a war besiege and raid less. Nobody starts a siege or raid while peace is being negotiated.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
 [color=#93c47d]Hostages of a treaty are not treated as captives, armies with a royal order are left alone, and client kingdoms follow the war aim of their suzerain.[/color]
+
+[color=#ffff00][size=4]With Harvest And Production[/size][/color]
+If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], both mods work together. Up to date with [color=#93c47d]v1.7.6[/color]. The load order between them does not matter.
+[color=#ffd966]Longer sieges - in that mod AI besiegers often wait until the food runs out or the next wall falls. Lords know this: those who are further away still come to help, but not when a wall is about to fall.[/color]
+[color=#93c47d]Hunger counts - before lords break in, they look at the food in the stock and on the town's market. A starving place is not safe just because its walls are strong.[/color]
+[color=#ffd966]Suppliers slip in - when their town or castle is besieged, suppliers who carry food try every night to get in. From the third night of the siege on they always make it. They lose some men and food on the way. This belongs to the setting "Lords break into besieged places".[/color]
+[color=#93c47d]Food for the parties inside - that mod feeds them in besieged towns, this mod in besieged castles.[/color]
+[color=#6fa8dc]Good to know:[/color] that mod makes garrisons shrink when a place has too little food. So the garrison a lord leaves in a captured castle can get smaller until food arrives.
+
+[color=#ffff00][size=4]For mod authors[/size][/color]
+Do you make mods too? I'd love for ours to get along. If something happens in your mod that lords should care about, come say hi on [url=https://discord.gg/NwS7yQgxvu]Discord[/url] and we'll figure out together how to make them react to it. If your mod already has an API, even better.
+This mod has one too, so yours can talk to the lords: see what a lord is up to and why, make a place more or less attractive to him, and show your reason in his tooltip. You don't need my DLL for it, and your mod keeps working without mine. The guide with code to copy is [url=https://github.com/tadastalalas/CampaignAIImprovements/blob/1.5.7/Docs/Api.md]on GitHub[/url]. If something is missing, just tell me.
 
 [center][color=#6fa8dc][size=4]Additional languages included (using copilot ai translation)[/size][/color]
 Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe[/center]
@@ -51,6 +71,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 [color=#ffd966]Lords take revenge[/color] - default [color=#6aa84f]on[/color]
 [color=#ffd966]Raids follow character and anger[/color] - default [color=#6aa84f]on[/color]
 [color=#ffd966]Lords show their reasons[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Other mods may influence lords[/color] - default [color=#6aa84f]on[/color] (only matters when you use a mod that does this)
 [color=#6fa8dc]Bellum Civile[/color]
 [color=#ffd966]Lords follow war aims[/color] - default [color=#6aa84f]on[/color]
 [color=#ffd966]Feuds and rebellions come first[/color] - default [color=#6aa84f]on[/color]
@@ -69,8 +90,7 @@ Can be added/removed [color=#93c47d]anytime[/color].
 Does [color=#93c47d]not add data[/color] to save game files.
 A few small Harmony patches (the reasons in the tooltips, the limit for break-ins in the siege menu, and how new lord parties start); everything else uses the game's own calculations and campaign events.
 Works with War Sails: lords finish their crossings and can break through a blockade with their ships.
-Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], see above.
-Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url]: suppliers who carry food try every night to slip into their besieged town or castle.
+Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], see their sections above.
 Other mods that change what lords decide on the campaign map may pull them in another direction.
 
 [color=#ffff00][size=4]Requirements[/size][/color]
@@ -88,6 +108,8 @@ Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2
 Turn on [color=#ffd966]Logging for debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]CampaignAIImprovements[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
 
 [color=#a4c2f4]General Credits:[/color]
+[url=https://next.nexusmods.com/profile/Vonbalt]Vonbalt[/url] for creating [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url].
+[url=https://next.nexusmods.com/profile/budmao]budmao[/url] for creating [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url].
 [url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url] who made extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
 [url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
 Mount & Blade Modding community [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].

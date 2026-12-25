@@ -7,7 +7,6 @@ internal static class ModInfo
 {
     internal const string ModuleId = "CampaignAIImprovements";
 
-    // Never the ModuleId itself: the module loader patches under that one.
     internal const string HarmonyId = ModuleId + ".Harmony";
     internal const string ConfigurationFileName = "ModConfiguration.xml";
     internal const string LogFolderName = "logs";

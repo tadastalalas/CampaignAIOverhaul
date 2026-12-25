@@ -28,6 +28,7 @@ public class SubModule : MBSubModuleBase
         Raids.Clear();
         Politics.Clear();
         Returns.Clear();
+        Influences.ForgetErrors();
         BellumApi.Connect();
         HarvestApi.Connect();
         SiegeLog sieges = new();

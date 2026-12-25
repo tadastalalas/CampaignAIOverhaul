@@ -87,7 +87,7 @@ internal static class BreakIns
             HealthyMen = lord.MemberRoster.TotalRegulars - lord.MemberRoster.TotalWoundedRegulars,
             RideHours = ride,
             ArrivalHour = arrival,
-            HoldsUntilHour = arrival > Balance.BreakIn.MaxHours && Reliefs.AreBesiegersWaiting(siege) ? age + Balance.Relief.WaitingHours : 0f,
+            HoldsUntilHour = arrival > Balance.BreakIn.MaxHours ? age + Reliefs.HoursOfWait(siege) : 0f,
             IsReliefPossible = Reliefs.CanBeSaved(lord, place),
             OddsWith = SiegeOdds.For(place, with, besiegers),
             OddsWithout = SiegeOdds.For(place, without, besiegers),

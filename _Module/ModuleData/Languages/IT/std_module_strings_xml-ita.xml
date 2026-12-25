@@ -61,5 +61,8 @@
 		<string id="CAI_g5MzT8v" text="Un nuovo gruppo di un signore comincia con 7-20 uomini nel luogo più vicino del suo clan o regno, per esempio quando torna un signore sconfitto. Gli uomini vengono dalla guarnigione del suo clan e dai volontari che paga. I mercenari portano le proprie truppe. I gruppi all'inizio di una campagna restano uguali. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
 		<string id="CAI_Hj4pC9s" text="I mercenari assoldano le proprie truppe" />
 		<string id="CAI_x3QbL6d" text="I mercenari al servizio di un regno possono assoldare alcune truppe del proprio tipo quando entrano in una città, al massimo una volta al giorno e al prezzo normale. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_Lm9sYc4" text="Altre mod possono influenzare i signori" />
+		<string id="CAI_a7VrJt3" text="Altre mod possono rendere un luogo più o meno attraente per i signori, o impedire loro di iniziare un nuovo assedio o saccheggio. I signori decidono comunque da soli. Conta solo se usi una mod che lo fa. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_Kd2hNw8" text="Motivo: {TEXT}" />
 	</strings>
 </base>

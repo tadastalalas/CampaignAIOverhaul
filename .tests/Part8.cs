@@ -487,10 +487,24 @@ internal static partial class Program
             Wait(45);
             Near(12f, Reliefs.HoursLeft(siege), "late");
             HarvestApi.Connect();
+            Wait(1);
+            SiegeStarveOutPatch.Asked = 0;
             Near(36f, Reliefs.HoursLeft(siege), "late, they starve it out");
+            Near(36f, Reliefs.HoursLeft(siege), "the same for the next lord");
+            Equal(1, SiegeStarveOutPatch.Asked, "asked once an hour");
             MobileParty.MainParty = besieger;
             Near(12f, Reliefs.HoursLeft(siege), "nobody knows what the player will do");
             MobileParty.MainParty = null;
+            Wait(1);
+            SiegeStarveOutPatch.BreachDays = 1f;
+            Near(24f, Reliefs.HoursLeft(siege), "they wait for the next wall to fall");
+            Wait(1);
+            SiegeStarveOutPatch.BreachDays = 0.1f;
+            Near(12f, Reliefs.HoursLeft(siege), "a wall is about to fall");
+            Wait(1);
+            SiegeStarveOutPatch.BreachDays = 5f;
+            Near(36f, Reliefs.HoursLeft(siege), "a wall falls in some days");
+            Wait(1);
             SiegeStarveOutPatch.Waits = false;
             Near(12f, Reliefs.HoursLeft(siege), "they no longer wait");
             place.Parties[0].MemberRoster.AddToCounts(CharacterObject.Recruit, 100); // 200 x 3.18 x 0.9 / 400
@@ -720,6 +734,8 @@ internal static partial class Program
         ModSettings.BreakInMaxMen = 200;
         BreakIns.Clear();
         HarvestApi.Clear();
+        SiegeStarveOutPatch.Waits = false;
+        SiegeStarveOutPatch.BreachDays = float.MaxValue;
         Campaign.Current.IsNight = false;
         Notices.Shown.Clear();
         MobileParty.MainParty = null;
