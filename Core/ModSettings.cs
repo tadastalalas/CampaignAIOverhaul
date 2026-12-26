@@ -54,6 +54,8 @@ internal static class ModSettings
 
     internal static bool WarWill => _useMcm ? McmWarWill() : _xml.BellumCivile.WarWill;
 
+    internal static bool LoveAndHatred => _useMcm ? McmLoveAndHatred() : _xml.Dramalord.LoveAndHatred;
+
     internal static bool LoggingEnabled => _useMcm ? McmLoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
 
     private static XmlSerializer Serializer => _serializer ??= new XmlSerializer(typeof(ModConfiguration));
@@ -146,6 +148,9 @@ internal static class ModSettings
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmWarWill() => MCMSettings.Instance?.WarWill ?? ModConfiguration.WarWillDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool McmLoveAndHatred() => MCMSettings.Instance?.LoveAndHatred ?? ModConfiguration.LoveAndHatredDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmLoggingEnabled() => MCMSettings.Instance?.LoggingEnabled ?? ModConfiguration.LoggingEnabledDefault;

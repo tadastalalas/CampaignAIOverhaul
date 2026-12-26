@@ -30,14 +30,19 @@ internal static class LordParties
     internal static bool IsShortOfFood(MobileParty party)
     {
         float food = party.Food;
-        float dailyFood = -party.FoodChange;
-        for (int i = 0; i < party.AttachedParties.Count; i++)
-        {
-            food += party.AttachedParties[i].Food;
-            dailyFood -= party.AttachedParties[i].FoodChange;
-        }
+        for (int i = 0; i < party.AttachedParties.Count; i++) food += party.AttachedParties[i].Food;
+        return food < UrgentFoodOf(party);
+    }
 
-        return food < dailyFood * Balance.Goals.UrgentFoodDays;
+    // The place sells enough to end the need. Castles sell nothing.
+    internal static bool CanFeed(MobileParty party, Settlement place) =>
+        (place.IsTown || place.IsVillage) && place.ItemRoster.TotalFood >= UrgentFoodOf(party);
+
+    private static float UrgentFoodOf(MobileParty party)
+    {
+        float dailyFood = -party.FoodChange;
+        for (int i = 0; i < party.AttachedParties.Count; i++) dailyFood -= party.AttachedParties[i].FoodChange;
+        return dailyFood * Balance.Goals.UrgentFoodDays;
     }
 
     // With all parties that march with him.
@@ -64,13 +69,14 @@ internal static class LordParties
 
     // Unhappy lords look after their own land first.
     internal static bool IsUnhappy(Hero lord) =>
-        lord.MapFaction?.Leader is { } ruler && ruler != lord && lord.GetRelation(ruler) <= Balance.Realm.UnhappyRelation;
+        lord.MapFaction?.Leader is { } ruler && ruler != lord && Relations.Between(lord, ruler) <= Balance.Realm.UnhappyRelation;
 
     // Unhappy lords do not ride to a besieged place of another clan. With Bellum Civile, where many lords are at odds with their ruler, they
-    // only refuse an owner they dislike as well.
+    // only refuse an owner they dislike as well. Someone dear inside brings them anyway. With Dramalord nobody helps an owner he hates.
     internal static bool RefusesToHelp(Hero lord, Settlement place)
     {
-        if (PoliticalAims.CountsAsOwn(lord, place) || !IsUnhappy(lord)) return false;
-        return !BellumApi.IsPresent || (place.OwnerClan?.Leader is { } owner && lord.GetRelation(owner) <= Balance.Realm.UnhappyRelation);
+        if (Hearts.StaysAwayFrom(lord, place)) return true;
+        if (PoliticalAims.CountsAsOwn(lord, place) || !IsUnhappy(lord) || Hearts.HasSomeoneDearIn(lord, place)) return false;
+        return !BellumApi.IsPresent || (place.OwnerClan?.Leader is { } owner && Relations.Between(lord, owner) <= Balance.Realm.UnhappyRelation);
     }
 }

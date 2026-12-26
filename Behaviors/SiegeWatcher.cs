@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection;
 using CampaignAIOverhaul.Core;
 using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
@@ -15,6 +16,9 @@ namespace CampaignAIOverhaul.Behaviors;
 // An event receiver like GoalKeeper. It changes nothing in the game.
 internal sealed class SiegeWatcher : CampaignEventReceiver
 {
+    // Only for the log. Harvest and Production lets places surrender. Without the field the line says "fell".
+    private static readonly FieldInfo? SurrenderField = typeof(MapEventSide).GetField("IsSurrendered", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+
     private readonly SiegeLog _log;
     private readonly WarLog _wars = new();
     private bool _isBroken;
@@ -89,6 +93,20 @@ internal sealed class SiegeWatcher : CampaignEventReceiver
         try
         {
             _log.AddFighter(lord, battle, place, CampaignTime.Now.ToHours);
+        }
+        catch (Exception ex)
+        {
+            TurnOff(ex);
+        }
+    }
+
+    // Comes before the place changes hands. For the player's battles the game itself lets the beaten side "surrender".
+    public override void OnMapEventEnded(MapEvent mapEvent)
+    {
+        if (_isBroken || !ModSettings.LoggingEnabled || !mapEvent.IsSiegeAssault || mapEvent.IsPlayerMapEvent || mapEvent.MapEventSettlement is not { } place) return;
+        try
+        {
+            if (SurrenderField?.GetValue(mapEvent.DefenderSide) is true) _log.NoteSurrender(place);
         }
         catch (Exception ex)
         {

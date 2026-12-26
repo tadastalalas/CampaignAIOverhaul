@@ -14,12 +14,12 @@ internal static class BreakInRules
     internal static BreakInAnswer Judge(in BreakInCase one)
     {
         if (one.Tie == BreakInTie.None) return BreakInAnswer.NoTie;
-        if (one.Men > one.MaxMen) return BreakInAnswer.TooManyMen;
+        if (!one.IsLastStand && one.Men > one.MaxMen) return BreakInAnswer.TooManyMen;
         if (one.Losses >= one.HealthyMen || (one.HealthyMen - one.Losses < Balance.BreakIn.MinMenInside && one.Tie != BreakInTie.CloseKinInside)) return BreakInAnswer.TooFewMen;
         if (!one.IsOnHisWay && one.RideHours > Balance.BreakIn.NearHours && one.ArrivalHour > Math.Max(Balance.BreakIn.MaxHours, one.HoldsUntilHour)) return BreakInAnswer.TooLate;
         if (one.IsReliefPossible) return BreakInAnswer.ReliefIsPossible;
         if (one.OddsWithout >= Balance.BreakIn.HoldsOdds && one.FoodDaysWithout >= Balance.BreakIn.HoldsFoodDays) return BreakInAnswer.HoldsAlready;
-        if (one.LordsAhead >= Balance.BreakIn.MaxParties) return BreakInAnswer.EnoughOthers;
+        if (!one.IsLastStand && one.LordsAhead >= Balance.BreakIn.MaxParties) return BreakInAnswer.EnoughOthers;
         if (one.Tie == BreakInTie.Friend && one.FoodDays < Balance.BreakIn.FriendFoodDays) return BreakInAnswer.TooLittleFood;
         return one.IsOnHisWay || one.Dice < Chance(one.Tie, one.Relation, one.Valor, one.OddsWith) ? BreakInAnswer.Goes : BreakInAnswer.TooRisky;
     }

@@ -32,7 +32,7 @@ internal static class GoalRules
                 reason = ChangeReason.CalledForHelp;
                 return GoalVerdict.GiveUp;
 
-            case GoalKind.Visit when contest.UrgentNeed:
+            case GoalKind.Visit when contest.UrgentNeed && IsWorthTheVisit(contest):
                 reason = ChangeReason.UrgentNeed;
                 return contest.Goal == GoalKind.Visit ? GoalVerdict.GiveUp : GoalVerdict.Pause;
         }
@@ -87,6 +87,11 @@ internal static class GoalRules
         };
         return reason == ChangeReason.None ? GoalVerdict.Keep : GoalVerdict.GiveUp;
     }
+
+    // In need he interrupts everything for a visit. Already on his way to a place he does not turn around for one that is only a
+    // little better, or he would ride back and forth and starve.
+    private static bool IsWorthTheVisit(in GoalContest contest) =>
+        contest.Goal != GoalKind.Visit || contest.OnlyOtherHelps || contest.OtherScore >= contest.GoalScore * NeededFactor(contest);
 
     // How many times the goal's score the other option needs.
     private static float NeededFactor(in GoalContest contest)

@@ -11,13 +11,16 @@ internal readonly struct BreakInCase
     // Trait level, -2 to 2.
     internal int Valor { get; init; }
 
-    // All his men, and the most a party may have.
+    // All his men, and the most a party may have. No limit for rulers and the owner's clan.
     internal int Men { get; init; }
     internal int MaxMen { get; init; }
 
     // Men the way in would cost, and those who can be lost: healthy ones, no heroes.
     internal int Losses { get; init; }
     internal int HealthyMen { get; init; }
+
+    // One of the last places of its realm: no limit of men or parties.
+    internal bool IsLastStand { get; init; }
 
     // Hours he still needs to get there.
     internal float RideHours { get; init; }

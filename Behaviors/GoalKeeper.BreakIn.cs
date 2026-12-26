@@ -1,4 +1,5 @@
 ﻿using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Party;
@@ -107,12 +108,14 @@ internal sealed partial class GoalKeeper
     private void BreakIn(MobileParty party, Settlement place, in BreakInCase one)
     {
         party.MemberRoster.RemoveNumberOfNonHeroTroopsRandomly(one.Losses);
+        if (ModSettings.LoggingEnabled) HeartsLog.NoteBreakIn(party.LeaderHero, place, one.Tie);
         BreakIns.NoteEntry(party, place); // before he enters: the game tells OnSettlementEntered at once
         EnterSettlementAction.ApplyForParty(party, place);
         party.RecalculateShortTermBehavior(); // else the game puts him out again on the next frame
         if (ModSettings.LoggingEnabled) _sieges.AddEntry(party, place, one.Losses);
         if (BreakIns.ConcernsPlayer(place)) Notices.BrokeIn(party.LeaderHero, place, one.Losses);
-        if (one.Tie == BreakInTie.Friend && place.OwnerClan?.Leader is { } owner) ChangeRelationAction.ApplyRelationChangeBetweenHeroes(party.LeaderHero, owner, Balance.BreakIn.Thanks);
+        // Not when he came only for a friend inside.
+        if (one.Tie == BreakInTie.Friend && place.OwnerClan?.Leader is { } owner && BreakIns.IsFriendOf(party.LeaderHero, owner)) ChangeRelationAction.ApplyRelationChangeBetweenHeroes(party.LeaderHero, owner, Balance.BreakIn.Thanks);
     }
 
     // Through an open port the game itself lets lords in. They count, too.

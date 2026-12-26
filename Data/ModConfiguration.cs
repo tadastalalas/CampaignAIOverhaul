@@ -22,11 +22,14 @@ public class ModConfiguration
     public const bool FollowWarAimsDefault = true;
     public const bool FeudsAndRebellionsDefault = true;
     public const bool WarWillDefault = true;
+    public const bool LoveAndHatredDefault = true;
     public const bool LoggingEnabledDefault = false;
 
     public GoalsSection Goals { get; set; } = new();
 
     public BellumCivileSection BellumCivile { get; set; } = new();
+
+    public DramalordSection Dramalord { get; set; } = new();
 
     // Always the last section.
     public TechnicalSettingsSection TechnicalSettings { get; set; } = new();
@@ -55,6 +58,12 @@ public class ModConfiguration
         public bool FollowWarAims { get; set; } = FollowWarAimsDefault;
         public bool FeudsAndRebellions { get; set; } = FeudsAndRebellionsDefault;
         public bool WarWill { get; set; } = WarWillDefault;
+    }
+
+    // Only works with the mod Dramalord.
+    public class DramalordSection
+    {
+        public bool LoveAndHatred { get; set; } = LoveAndHatredDefault;
     }
 
     public class TechnicalSettingsSection

@@ -51,6 +51,10 @@ internal static class Texts
     private const string MenToken = "MEN";
     #endregion
 
+    #region Army screen
+    public static TextObject HatesYou(Hero lord) => new TextObject(Ids.HatesYou).SetTextVariable(LordToken, lord.Name);
+    #endregion
+
     internal static class Ids
     {
         #region Settings
@@ -66,9 +70,9 @@ internal static class Texts
         public const string HelpBesieged = "{=CAI_Hq4xW7m}Lords help besieged places";
         public const string HelpBesiegedHint = "{=CAI_t9LbV2e}When a town or castle of their realm is besieged, lords count everybody who can be there in time. If that is enough to win, they all go. An army that besieges an enemy place turns back to save one of its own, and attackers avoid places that would get too much help. This also works against your sieges. Parties of your own clan are not affected. [Default: enabled]";
         public const string BreakIn = "{=CAI_Bk3nQz7}Lords break into besieged places";
-        public const string BreakInHint = "{=CAI_u8RfWm2}When nobody can save a besieged town or castle from outside, lords of its realm may fight their way in, two parties at most: the owner's clan, close family and good friends. It depends on their bond, their courage and whether the place can still hold. They lose men on the way in and stay until the siege is over. The stock of a besieged place then feeds the parties inside, yours too. Only works with 'Lords help besieged places'. The patrol party of a besieged place may slip back in at night, yours too. Lords and companions of your clan never break in by themselves. [Default: enabled]";
+        public const string BreakInHint = "{=CAI_u8RfWm2}When nobody can save a besieged town or castle from outside, lords of its realm may fight their way in, two parties at most: the owner's clan, close family and good friends. When their realm has only one or two towns and castles left, more than two may come. It depends on their bond, their courage and whether the place can still hold. They lose men on the way in and stay until the siege is over. The stock of a besieged place then feeds the parties inside, yours too. Only works with 'Lords help besieged places'. The patrol party of a besieged place may slip back in at night, yours too. Lords and companions of your clan never break in by themselves. [Default: enabled]";
         public const string BreakInMaxMen = "{=CAI_Nx5TjL4}Most men for a break-in";
-        public const string BreakInMaxMenHint = "{=CAI_y2HsVc9}Lords with more men do not break into a besieged place. It limits you as well, with all men of your army together, even when lords do not break in. [Default: 200]";
+        public const string BreakInMaxMenHint = "{=CAI_y2HsVc9}Lords with more men do not break into a besieged place. The ruler and the owner's clan may, and so may everybody when the realm has only one or two towns and castles left. You are always limited, with all men of your army together, even when you rule or lords do not break in. [Default: 200]";
         public const string OneWarAtATime = "{=CAI_IEIP9om}Realms fight one war at a time";
         public const string OneWarAtATimeHint = "{=CAI_E8H23br}A ruler with several enemies at his borders picks one main enemy and attacks him first. Against too many enemies his realm only defends itself and retakes places of its own culture. Lords whose home is threatened and unhappy lords do not join the armies of others. If you rule, your war strategy in the kingdom screen decides whom to attack. Parties of your own clan are not affected. [Default: enabled]";
         public const string RecoverFirst = "{=CAI_HyyQ0D7}Beaten lords recover first";
@@ -94,6 +98,9 @@ internal static class Texts
         public const string FeudsAndRebellionsHint = "{=CAI_P6rvxCJ}Only works with the mod Bellum Civile. In a private feud both sides fight for the disputed place and mostly leave the others alone. In a rebellion the realm fights the rebels first. A foreign realm that besieges it comes before both. Parties of your own clan are not affected. [Default: enabled]";
         public const string WarWill = "{=CAI_5TEOnEq}Lords tire of war";
         public const string WarWillHint = "{=CAI_uZjVqy6}Only works with the mod Bellum Civile. Lords whose clan has a war will under 25 begin fewer sieges and raids. While peace is being negotiated, nobody begins a siege or raid against that enemy. Lords still defend and help. Parties of your own clan are not affected. [Default: enabled]";
+        public const string GroupDramalord = "{=CAI_Dr5mWq8}Dramalord";
+        public const string LoveAndHatred = "{=CAI_Lv2xHt6}Lords follow love and hatred";
+        public const string LoveAndHatredHint = "{=CAI_s9EbKc3}Only works with the mod Dramalord. Lords treat lovers, betrothed and secret spouses like a wife or husband: they free them, and break into a besieged place for them. Friends count, too. A lord who deeply resents someone does not free him, does not help his besieged places and does not march in one army with him. Rulers, family and the own clan are exceptions. A lord who hates you cannot be called to your army, unless you rule. Parties of your own clan are not affected. [Default: enabled]";
         #endregion
 
         #region Reasons
@@ -120,6 +127,10 @@ internal static class Texts
         #region Break-ins
         public const string BrokeIn = "{=CAI_g7ZtKo5}{LORD} has broken into {PLACE} and lost {MEN} men on the way in.";
         public const string TooManyMen = "{=CAI_Qe4LbX8}You have too many men to break in. At most {MEN} can get through.";
+        #endregion
+
+        #region Army screen
+        public const string HatesYou = "{=CAI_Zn7uYf4}{LORD} hates you and will not join your army.";
         #endregion
     }
 }

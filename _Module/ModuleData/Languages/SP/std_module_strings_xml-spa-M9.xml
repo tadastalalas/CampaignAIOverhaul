@@ -51,9 +51,9 @@
 		<string id="CAI_P7Bl5DB" text="Motivo: su clan reclama este lugar." />
 		<string id="CAI_udwagox" text="Motivo: primero se combate a los rebeldes." />
 		<string id="CAI_Bk3nQz7" text="Los señores irrumpen en los lugares asediados" />
-		<string id="CAI_u8RfWm2" text="Cuando nadie puede salvar desde fuera una ciudad o un castillo asediado, algunos señores de su reino pueden abrirse paso hasta dentro, dos grupos como máximo: el clan del dueño, la familia cercana y los buenos amigos. Depende de su vínculo, de su valor y de si el lugar aún puede resistir. Pierden hombres al entrar y se quedan hasta que acaba el asedio. Las reservas de un lugar asediado alimentan entonces a los grupos que hay dentro, también al tuyo. Solo funciona con «Los señores ayudan a los lugares asediados». La patrulla de un lugar asediado puede volver a entrar a escondidas de noche, también la tuya. Los señores y compañeros de tu clan nunca se abren paso por su cuenta. [Predeterminado: activado]" />
+		<string id="CAI_u8RfWm2" text="Cuando nadie puede salvar desde fuera una ciudad o un castillo asediado, algunos señores de su reino pueden abrirse paso hasta dentro, dos grupos como máximo: el clan del dueño, la familia cercana y los buenos amigos. Cuando al reino solo le quedan una o dos ciudades y castillos, pueden venir más de dos. Depende de su vínculo, de su valor y de si el lugar aún puede resistir. Pierden hombres al entrar y se quedan hasta que acaba el asedio. Las reservas de un lugar asediado alimentan entonces a los grupos que hay dentro, también al tuyo. Solo funciona con «Los señores ayudan a los lugares asediados». La patrulla de un lugar asediado puede volver a entrar a escondidas de noche, también la tuya. Los señores y compañeros de tu clan nunca se abren paso por su cuenta. [Predeterminado: activado]" />
 		<string id="CAI_Nx5TjL4" text="Máximo de hombres para irrumpir" />
-		<string id="CAI_y2HsVc9" text="Los señores con más hombres no irrumpen en un lugar asediado. El límite también te afecta a ti, contando a todos los hombres de tu ejército, incluso cuando los señores no irrumpen. [Predeterminado: 200]" />
+		<string id="CAI_y2HsVc9" text="Los señores con más hombres no irrumpen en un lugar asediado. El gobernante y el clan del dueño sí pueden, y todos pueden cuando al reino solo le quedan una o dos ciudades y castillos. A ti el límite te afecta siempre, contando a todos los hombres de tu ejército, incluso cuando gobiernas o los señores no irrumpen. [Predeterminado: 200]" />
 		<string id="CAI_Wd6PaE1" text="Motivo: nadie puede salvar este lugar desde fuera, así que quieren irrumpir en él." />
 		<string id="CAI_g7ZtKo5" text="{LORD} ha irrumpido en {PLACE} y ha perdido {MEN} hombres por el camino." />
 		<string id="CAI_Qe4LbX8" text="Tienes demasiados hombres para irrumpir. Como máximo pueden pasar {MEN}." />
@@ -64,5 +64,9 @@
 		<string id="CAI_Lm9sYc4" text="Otros mods pueden influir en los señores" />
 		<string id="CAI_a7VrJt3" text="Otros mods pueden hacer que un lugar sea más o menos atractivo para los señores, o impedirles iniciar un nuevo asedio o saqueo. Los señores siguen decidiendo por sí mismos. Solo importa si usas un mod que lo haga. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
 		<string id="CAI_Kd2hNw8" text="Motivo: {TEXT}" />
+		<string id="CAI_Dr5mWq8" text="Dramalord" />
+		<string id="CAI_Lv2xHt6" text="Los señores siguen el amor y el odio" />
+		<string id="CAI_s9EbKc3" text="Solo funciona con el mod Dramalord. Los señores tratan a amantes, prometidos y cónyuges secretos como a una esposa o un marido: los liberan y entran por la fuerza en un lugar asediado por ellos. Los amigos también cuentan. Un señor que guarda un profundo rencor a alguien no lo libera, no ayuda a sus lugares asediados y no marcha en el mismo ejército que él. Los gobernantes, la familia y el propio clan son excepciones. Un señor que te odia no puede ser llamado a tu ejército, a menos que gobiernes. Los grupos de tu propio clan no se ven afectados. [Predeterminado: activado]" />
+		<string id="CAI_Zn7uYf4" text="{LORD} te odia y no se unirá a tu ejército." />
 	</strings>
 </base>

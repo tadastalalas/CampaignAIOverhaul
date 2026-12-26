@@ -89,6 +89,10 @@ internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(Texts.Ids.GroupBellumCivile, GroupOrder = 1)]
     public bool WarWill { get; set; } = ModConfiguration.WarWillDefault;
 
+    [SettingPropertyBool(Texts.Ids.LoveAndHatred, Order = 0, RequireRestart = false, HintText = Texts.Ids.LoveAndHatredHint)]
+    [SettingPropertyGroup(Texts.Ids.GroupDramalord, GroupOrder = 2)]
+    public bool LoveAndHatred { get; set; } = ModConfiguration.LoveAndHatredDefault;
+
     // "Technical settings" is always the last group and "Logging for debugging" its last entry.
     [SettingPropertyBool(Texts.Ids.LoggingEnabled, Order = 0, RequireRestart = false, HintText = Texts.Ids.LoggingEnabledHint)]
     [SettingPropertyGroup(Texts.Ids.GroupTechnical, GroupOrder = TechnicalGroupOrder)]

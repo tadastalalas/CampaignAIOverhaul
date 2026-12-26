@@ -124,6 +124,9 @@ internal static partial class Program
             Is(p, AiBehavior.GoToSettlement, t);
             Wait(6);
             Think(p, Raid(r, 2f), Visit(t, 20f), Visit(u, 30f));
+            Is(p, AiBehavior.GoToSettlement, t); // not clearly better: no turning around
+            Wait(6);
+            Think(p, Raid(r, 2f), Visit(t, 20f), Visit(u, 41f));
             Is(p, AiBehavior.GoToSettlement, u);
             p.CurrentSettlement = u;
             _keeper.OnSettlementEntered(p, u, p.LeaderHero);
@@ -131,6 +134,62 @@ internal static partial class Program
             Wait(6);
             Think(p, Raid(r, 2f), Visit(u, 5f));
             Is(p, AiBehavior.RaidSettlement, r);
+        });
+
+        Run("in need he does not ride back and forth between two places", () =>
+        {
+            Settlement a = Village("A"), b = Village("B"), castle = Town("C");
+            castle.IsCastle = true;
+            Stock(a, 100);
+            Stock(b, 100);
+            MobileParty p = Lord();
+            p.Food = 10f; // two days
+            Think(p, Visit(a, 2f), Visit(b, 1.9f));
+            for (int i = 0; i < 4; i++) { Wait(1); Think(p, Visit(a, 2f), Visit(b, 3.9f)); Is(p, AiBehavior.GoToSettlement, a); }
+            Stock(a, -100); // sold out: B still has some
+            Wait(1);
+            Think(p, Visit(a, 2f), Visit(b, 2.1f));
+            Is(p, AiBehavior.GoToSettlement, b);
+            Stock(b, -90); // 10 left, he eats 15 in three days. Neither helps
+            Wait(1);
+            Think(p, Visit(a, 2.2f), Visit(b, 2f), Visit(castle, 3f));
+            Is(p, AiBehavior.GoToSettlement, b);
+            Wait(1);
+            Think(p, Visit(a, 4.1f), Visit(b, 2f));
+            Is(p, AiBehavior.GoToSettlement, a);
+        });
+
+        Run("in need at sea: another port only when it is clearly better", () =>
+        {
+            Settlement a = Town("A"), b = Town("B");
+            a.Town = new Town { Settlement = a };
+            b.Town = new Town { Settlement = b };
+            Stock(a, 100);
+            Stock(b, 100);
+            MobileParty p = Lord();
+            p.Food = 10f;
+            Think(p, Visit(a, 2f));
+            p.IsCurrentlyAtSea = true;
+            Wait(6);
+            Think(p, Visit(a, 2f), Visit(b, 3f));
+            Is(p, AiBehavior.GoToSettlement, a);
+            Wait(6);
+            Think(p, Visit(a, 2f), Visit(b, 5f));
+            Is(p, AiBehavior.GoToSettlement, b);
+        });
+
+        Run("with many wounded he leaves a village for a town at once, but not a town for a town", () =>
+        {
+            Settlement v = Village("V"), a = Town("A"), b = Town("B");
+            MobileParty p = Lord();
+            p.MemberRoster.AddToCounts(new CharacterObject(), 100, woundedCount: 50);
+            Think(p, Visit(v, 2f));
+            Wait(6);
+            Think(p, Visit(v, 2f), Visit(a, 2.1f));
+            Is(p, AiBehavior.GoToSettlement, a);
+            Wait(6);
+            Think(p, Visit(v, 1f), Visit(a, 2f), Visit(b, 3f));
+            Is(p, AiBehavior.GoToSettlement, a);
         });
 
         Run("raid is over when the village is looted", () =>
@@ -463,6 +522,7 @@ internal static partial class Program
         RunPart8();
         RunPart9();
         RunPart10();
+        RunPart12();
 
         _current = "random world";
         Fuzz();
@@ -630,6 +690,8 @@ internal static partial class Program
         return party;
     }
 
+    private static void Stock(Settlement place, int food) => place.ItemRoster.AddToCounts(TaleWorlds.Core.DefaultItems.Grain, food);
+
     private static Settlement Town(string name, Kingdom owner = null) => new() { Name = name, IsFortification = true, MapFaction = owner ?? Us, OwnerClan = new Clan() };
     private static Settlement Village(string name, Kingdom owner = null) => new() { Name = name, IsVillage = true, MapFaction = owner ?? Us, OwnerClan = new Clan(), Culture = (owner ?? Us).Culture };
 
@@ -657,6 +719,7 @@ internal static partial class Program
         ResetPart8();
         ResetPart9();
         ResetPart10();
+        ResetPart12();
         _keeper = new GoalKeeper(_sieges);
         ModSettings.KeepGoals = true;
         ModSettings.LoggingEnabled = true;

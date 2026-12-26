@@ -94,10 +94,11 @@ namespace TaleWorlds.CampaignSystem.MapEvents
         public Settlements.Settlement MapEventSettlement;
         public bool IsSiegeAssault, IsSiegeOutside, IsSallyOut, IsBlockade, IsBlockadeSallyOut, IsFinalized, IsRaid;
         public Core.BattleSideEnum WinningSide = Core.BattleSideEnum.None;
-        public MapEventSide AttackerSide;
+        public MapEventSide AttackerSide, DefenderSide = new();
+        public bool IsPlayerMapEvent;
     }
 
-    public class MapEventSide { public Party.PartyBase LeaderParty; }
+    public class MapEventSide { public Party.PartyBase LeaderParty; internal bool IsSurrendered; }
 }
 
 namespace TaleWorlds.CampaignSystem.Siege
@@ -247,6 +248,7 @@ namespace TaleWorlds.CampaignSystem.Settlements
         public MBReadOnlyList<Hero> Notables = new MBList<Hero>();
         public bool IsRaided => IsVillage && Village.VillageState == Village.VillageStates.Looted;
         public readonly PartyBase Party;
+        public readonly Roster.ItemRoster ItemRoster = new();
         public CampaignVec2 GatePosition, PortPosition, Position;
         public bool HasPort;
         public string Name;
@@ -586,7 +588,7 @@ namespace TaleWorlds.CampaignSystem.Actions
     public static class ChangeRelationAction
     {
         public static void ApplyRelationChangeBetweenHeroes(Hero hero, Hero gainedRelationWith, int relationChange, bool showQuickNotification = true) =>
-            hero.Relations[gainedRelationWith] = gainedRelationWith.Relations[hero] = hero.GetRelation(gainedRelationWith) + relationChange;
+            hero.Relations[gainedRelationWith] = gainedRelationWith.Relations[hero] = Campaign.Current.Models.DiplomacyModel.GetEffectiveRelation(hero, gainedRelationWith) + relationChange;
     }
 
     public static class GiveGoldAction
@@ -791,7 +793,8 @@ namespace TaleWorlds.CampaignSystem
         public bool CanDonateTroopsToGarrison = true;
         public readonly Dictionary<Hero, int> Relations = new();
         public int GetTraitLevel(TraitObject trait) => trait == DefaultTraits.Calculating ? Calculating : trait == DefaultTraits.Valor ? Valor : trait == DefaultTraits.Mercy ? Mercy : Honor;
-        public int GetRelation(Hero other) => Relations.TryGetValue(other, out int relation) ? relation : 0;
+        // The bare number of these two, in the game mostly 0. The mod has to ask the DiplomacyModel, so whoever asks here gets nonsense.
+        public int GetRelation(Hero other) => 7777;
     }
 
     public class Army
@@ -818,8 +821,14 @@ namespace TaleWorlds.CampaignSystem
         public override string ToString() => $"day {(int)(ToHours / 24)}";
     }
 
+    public class DiplomacyModel
+    {
+        public int GetEffectiveRelation(Hero hero, Hero hero1) => hero.Relations.TryGetValue(hero1, out int relation) ? relation : 0;
+    }
+
     public class GameModels
     {
+        public DiplomacyModel DiplomacyModel = new();
         public SettlementFoodModel SettlementFoodModel = new DefaultSettlementFoodModel();
         public PartySizeLimitModel PartySizeLimitModel = new();
         public PartyWageModel PartyWageModel = new();
@@ -945,12 +954,15 @@ namespace CampaignAIOverhaul.Core
         internal static bool FollowWarAims = true;
         internal static bool FeudsAndRebellions = true;
         internal static bool WarWill = true;
+        internal static bool LoveAndHatred = true;
         internal static bool LoggingEnabled = true;
     }
 
     // The name of the reason instead of its sentence.
     internal static class Texts
     {
+        internal static TaleWorlds.Localization.TextObject HatesYou(Hero lord) => new($"{lord.Name} hates you");
+
         internal static TaleWorlds.Localization.TextObject ForReason(in LordReason reason) =>
             reason.Kind == ReasonKind.None ? null : new TaleWorlds.Localization.TextObject(reason.Text == null ? $"{reason.Kind}" : $"{reason.Kind} {reason.Text}");
     }

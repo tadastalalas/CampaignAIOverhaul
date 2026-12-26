@@ -51,9 +51,9 @@
 		<string id="CAI_P7Bl5DB" text="Motivo: o clã deles reivindica este lugar." />
 		<string id="CAI_udwagox" text="Motivo: os rebeldes são combatidos primeiro." />
 		<string id="CAI_Bk3nQz7" text="Os lordes forçam a entrada em lugares sitiados" />
-		<string id="CAI_u8RfWm2" text="Quando ninguém consegue salvar de fora uma cidade ou castelo sitiado, lordes do mesmo reino podem abrir caminho para dentro, no máximo dois grupos: o clã do dono, parentes próximos e bons amigos. Depende do laço entre eles, da coragem e de o lugar ainda poder resistir. Eles perdem homens na entrada e ficam até o fim do cerco. O estoque de um lugar sitiado passa a alimentar os grupos lá dentro, o seu também. Só funciona com “Os lordes ajudam lugares sitiados”. A patrulha de um lugar sitiado pode voltar para dentro às escondidas à noite, a sua também. Lordes e companheiros do seu clã nunca abrem caminho por conta própria. [Padrão: habilitado]" />
+		<string id="CAI_u8RfWm2" text="Quando ninguém consegue salvar de fora uma cidade ou castelo sitiado, lordes do mesmo reino podem abrir caminho para dentro, no máximo dois grupos: o clã do dono, parentes próximos e bons amigos. Quando restam ao reino apenas uma ou duas cidades e castelos, mais de dois podem vir. Depende do laço entre eles, da coragem e de o lugar ainda poder resistir. Eles perdem homens na entrada e ficam até o fim do cerco. O estoque de um lugar sitiado passa a alimentar os grupos lá dentro, o seu também. Só funciona com “Os lordes ajudam lugares sitiados”. A patrulha de um lugar sitiado pode voltar para dentro às escondidas à noite, a sua também. Lordes e companheiros do seu clã nunca abrem caminho por conta própria. [Padrão: habilitado]" />
 		<string id="CAI_Nx5TjL4" text="Máximo de homens para forçar a entrada" />
-		<string id="CAI_y2HsVc9" text="Lordes com mais homens não forçam a entrada em um lugar sitiado. O limite também vale para você, com todos os homens do seu exército somados, mesmo quando os lordes não forçam a entrada. [Padrão: 200]" />
+		<string id="CAI_y2HsVc9" text="Lordes com mais homens não forçam a entrada em um lugar sitiado. O governante e o clã do dono podem, e todos podem quando restam ao reino apenas uma ou duas cidades e castelos. Para você o limite sempre vale, com todos os homens do seu exército somados, mesmo quando você governa ou os lordes não forçam a entrada. [Padrão: 200]" />
 		<string id="CAI_Wd6PaE1" text="Motivo: ninguém consegue salvar este lugar de fora, por isso querem forçar a entrada." />
 		<string id="CAI_g7ZtKo5" text="{LORD} forçou a entrada em {PLACE} e perdeu {MEN} homens no caminho." />
 		<string id="CAI_Qe4LbX8" text="Você tem homens demais para forçar a entrada. No máximo {MEN} conseguem passar." />
@@ -64,5 +64,9 @@
 		<string id="CAI_Lm9sYc4" text="Outros mods podem influenciar os lordes" />
 		<string id="CAI_a7VrJt3" text="Outros mods podem tornar um lugar mais ou menos atraente para os lordes, ou impedi-los de iniciar um novo cerco ou saque. Os lordes continuam decidindo por si mesmos. Só importa se você usa um mod que faz isso. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
 		<string id="CAI_Kd2hNw8" text="Motivo: {TEXT}" />
+		<string id="CAI_Dr5mWq8" text="Dramalord" />
+		<string id="CAI_Lv2xHt6" text="Lordes seguem o amor e o ódio" />
+		<string id="CAI_s9EbKc3" text="Só funciona com o mod Dramalord. Os lordes tratam amantes, noivos e cônjuges secretos como marido ou esposa: libertam-nos e forçam a entrada em um lugar sitiado por eles. Amigos também contam. Um lorde com profundo ressentimento por alguém não o liberta, não ajuda seus lugares sitiados e não marcha no mesmo exército. Governantes, família e o próprio clã são exceções. Um lorde que odeia você não pode ser chamado para o seu exército, a menos que você governe. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_Zn7uYf4" text="{LORD} odeia você e não se juntará ao seu exército." />
 	</strings>
 </base>

@@ -2,7 +2,9 @@
 [size=4]Lords [color=#93c47d]think before they march[/color], [color=#93c47d]stick to their plans[/color] and [color=#93c47d]fight wars to win them[/color].[/size]
 [size=3]They come to save a besieged castle, free their captured friends, remember who burned their village - and go home to recover when they are beaten.[/size]
 
-[color=#93c47d][size=3]Supported game versions: 1.5.7.[/size][/color][/center]
+[color=#93c47d][size=3]Supported game versions: 1.5.7.[/size][/color]
+
+[img]https://i.ibb.co/LDJ26jPS/CAONex-Desc.jpg[/img][/center]
 
 [color=#ffff00][size=4]Why this mod exists[/size][/color]
    Watch the lords of the unmodded game for a few days and you'll see it: they have no plan and no memory.
@@ -19,7 +21,7 @@
 
 [color=#93c47d]   With this mod, lords react to what your other mods change.[/color] If two clans start to hate each other, their lords prefer to raid each other's villages. If two lords become friends, one goes after the captor when the other is captured. If two families are joined by marriage, close relatives may fight their way into each other's besieged castles.
 
-   This works with every mod that changes relations, families or wars, without any setup. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url] are connected directly, see below.
+   This works with every mod that changes relations, families or wars, without any setup. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url] are connected directly, see below.
 
 [color=#ffff00][size=4]Quick answers[/size][/color]
    This mod is [color=#93c47d]plug and play[/color]: install it together with Harmony and play.
@@ -51,7 +53,8 @@
 [color=#ffd966]   They lose men on the way in, as many as you would, and stay until the siege is over.[/color]
 [color=#93c47d]   Patrol parties try every night to slip back into their besieged home, [/color][color=#f6b26b]yours too.[/color]
 [color=#ffd966]   A besieged place feeds the parties inside from its stock when their own food runs out, [/color][color=#f6b26b]yours too.[/color]
-[color=#93c47d]   Break-ins are only for small parties. [/color][color=#f6b26b]The limit counts for you as well, with your whole army.[/color]
+[color=#93c47d]   Break-ins are only for small parties, except for the ruler and the owner's clan. [/color][color=#f6b26b]The limit always counts for you, with your whole army.[/color]
+[color=#ffd966]   When a realm has only one or two towns and castles left, more than two parties may come, big ones too.[/color]
 
 [color=#6fa8dc][size=3]Lords free captives[/size][/color]
 [color=#ffd966]   When their ruler, a relative or a friend is captured, lords nearby chase the captor.[/color]
@@ -127,8 +130,18 @@
 [color=#ffd966]   Clans that are tired of a war besiege and raid less. They still defend and help.[/color]
 [color=#93c47d]   Nobody starts a siege or raid against an enemy while peace with him is being negotiated.[/color]
 
+[color=#ffff00][size=4]With Dramalord[/size][/color]
+   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url], [color=#93c47d]love and hatred between lords matter in war[/color]. Without it nothing changes.
+
+[color=#6fa8dc][size=3]Lords follow love and hatred[/size][/color]
+[color=#ffd966]   A lover, a betrothed or a secret spouse counts like a wife or husband. When one of them is captured, the other chases the captor, even if their clans hate each other.[/color]
+[color=#93c47d]   When one of them is in a besieged town or castle, the other may fight his way in. Friends in Dramalord count, too.[/color]
+[color=#ffd966]   A lord who deeply resents another one does not free him, does not help his besieged places and does not march in one army with him.[/color]
+[color=#93c47d]   Parents, children, brothers and sisters help each other anyway, and nobody lets down his ruler.[/color]
+[color=#f6b26b]   A lord who hates you does not come when you call him to your army, unless you rule the realm.[/color]
+
 [color=#ffff00][size=4]With Harvest And Production[/size][/color]
-   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], both mods work together. Up to date with [color=#93c47d]v1.7.6[/color]. The load order between them does not matter.
+   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], both mods work together. Up to date with [color=#93c47d]v1.7.7[/color]. The load order between them does not matter.
 
 [color=#6fa8dc][size=3]Longer sieges[/size][/color]
 [color=#ffd966]   In that mod AI besiegers often wait until the food runs out or the next wall falls.[/color]
@@ -144,7 +157,8 @@
 [color=#ffd966]   This belongs to the setting "Lords break into besieged places".[/color]
 
 [color=#6fa8dc][size=3]Food for the parties inside[/size][/color]
-[color=#ffd966]   That mod feeds them in besieged towns, this mod in besieged castles.[/color]
+[color=#ffd966]   When parties inside a besieged town or castle run out of food, they eat from its stock, yours too.[/color]
+[color=#93c47d]   Harvest And Production does this in towns, this mod does it in castles. So nobody is fed twice.[/color]
 
 [color=#6fa8dc][size=3]Good to know[/size][/color]
    That mod makes garrisons shrink when a place has too little food. So the garrison a lord leaves in a captured castle [color=#e06666]can get smaller until food arrives[/color].
@@ -153,9 +167,9 @@
 Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe[/center]
 
 [color=#ffff00][size=4]Settings[/size][/color]
-   Every blue heading under "Features" and "With Bellum Civile" is also the name of a setting, and all of them are [color=#6aa84f]on[/color] by default. Only these need a word more:
+   Every blue heading under "Features", "With Bellum Civile" and "With Dramalord" is also the name of a setting, and all of them are [color=#6aa84f]on[/color] by default. Only these need a word more:
 [color=#ffd966]   Lords break into besieged places[/color] - only works together with "Lords help besieged places".
-[color=#ffd966]   Most men for a break-in[/color] - 50 to 1000, default [color=#93c47d]200[/color] (limits you as well, even when lords do not break in)
+[color=#ffd966]   Most men for a break-in[/color] - 50 to 1000, default [color=#93c47d]200[/color] (always limits you, even when lords do not break in)
 [color=#ffd966]   Logging for debugging[/color] - default [color=#e06666]off[/color]
 
 [color=#6fa8dc]   With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once.
@@ -169,7 +183,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
    Does [color=#93c47d]not add data[/color] to save game files.
    A few small Harmony patches (the reasons in the tooltips, the limit for break-ins in the siege menu, and how new lord parties start); everything else uses the game's own calculations and campaign events.
    Works with War Sails: lords finish their crossings and can break through a blockade with their ships.
-   Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], see their sections above.
+   Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], see their sections above.
    Other mods that change what lords decide on the campaign map [color=#e06666]may pull them in another direction[/color].
 
 [color=#ffff00][size=4]Requirements[/size][/color]
@@ -211,6 +225,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 [color=#a4c2f4]General Credits:[/color]
    Thanks to [url=https://next.nexusmods.com/profile/Vonbalt]Vonbalt[/url] for creating [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url].
    Thanks to [url=https://next.nexusmods.com/profile/budmao]budmao[/url] for creating [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url].
+   Thanks to [url=https://www.nexusmods.com/profile/stevenblaster]stevenblaster[/url] for creating [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url].
    Thanks to [url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url], who made the extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
    Thanks to [url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
    Thanks to the Mount & Blade Modding community and its [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].

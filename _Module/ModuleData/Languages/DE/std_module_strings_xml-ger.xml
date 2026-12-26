@@ -51,9 +51,9 @@
 		<string id="CAI_P7Bl5DB" text="Grund: Der eigene Clan hat Anspruch auf diesen Ort." />
 		<string id="CAI_udwagox" text="Grund: Die Rebellen werden zuerst bekämpft." />
 		<string id="CAI_Bk3nQz7" text="Lords brechen in belagerte Orte durch" />
-		<string id="CAI_u8RfWm2" text="Wenn niemand eine belagerte Stadt oder Burg von außen retten kann, schlagen sich vielleicht Lords des Reiches hinein durch, höchstens zwei Trupps: der Clan des Besitzers, enge Verwandte und gute Freunde. Es hängt von ihrer Bindung ab, von ihrem Mut und davon, ob der Ort noch zu halten ist. Sie verlieren dabei Männer und bleiben bis zum Ende der Belagerung. Die Vorräte eines belagerten Ortes ernähren dann die Trupps darin, auch deinen. Wirkt nur mit „Lords helfen belagerten Orten“. Die Patrouille eines belagerten Ortes schleicht sich nachts vielleicht wieder hinein, auch deine. Lords und Gefährten deines Clans schlagen sich nie von selbst durch. [Standard: aktiviert]" />
+		<string id="CAI_u8RfWm2" text="Wenn niemand eine belagerte Stadt oder Burg von außen retten kann, schlagen sich vielleicht Lords des Reiches hinein durch, höchstens zwei Trupps: der Clan des Besitzers, enge Verwandte und gute Freunde. Hat ihr Reich nur noch eine oder zwei Städte und Burgen, dürfen es mehr als zwei sein. Es hängt von ihrer Bindung ab, von ihrem Mut und davon, ob der Ort noch zu halten ist. Sie verlieren dabei Männer und bleiben bis zum Ende der Belagerung. Die Vorräte eines belagerten Ortes ernähren dann die Trupps darin, auch deinen. Wirkt nur mit „Lords helfen belagerten Orten“. Die Patrouille eines belagerten Ortes schleicht sich nachts vielleicht wieder hinein, auch deine. Lords und Gefährten deines Clans schlagen sich nie von selbst durch. [Standard: aktiviert]" />
 		<string id="CAI_Nx5TjL4" text="Höchstzahl an Männern für einen Durchbruch" />
-		<string id="CAI_y2HsVc9" text="Lords mit mehr Männern brechen nicht in einen belagerten Ort durch. Die Grenze gilt auch für dich, mit allen Männern deiner Armee zusammen, selbst wenn Lords nicht durchbrechen. [Standard: 200]" />
+		<string id="CAI_y2HsVc9" text="Lords mit mehr Männern brechen nicht in einen belagerten Ort durch. Der Herrscher und der Clan des Besitzers dürfen es, und alle dürfen es, wenn das Reich nur noch eine oder zwei Städte und Burgen hat. Für dich gilt die Grenze immer, mit allen Männern deiner Armee zusammen, selbst wenn du herrschst oder Lords nicht durchbrechen. [Standard: 200]" />
 		<string id="CAI_Wd6PaE1" text="Grund: Niemand kann diesen Ort von außen retten, deshalb wollen sie sich hineinschlagen." />
 		<string id="CAI_g7ZtKo5" text="{LORD} hat sich nach {PLACE} durchgeschlagen und dabei {MEN} Männer verloren." />
 		<string id="CAI_Qe4LbX8" text="Du hast zu viele Männer für einen Durchbruch. Höchstens {MEN} kommen durch." />
@@ -64,5 +64,9 @@
 		<string id="CAI_Lm9sYc4" text="Andere Mods dürfen Lords beeinflussen" />
 		<string id="CAI_a7VrJt3" text="Andere Mods können einen Ort für Lords mehr oder weniger reizvoll machen oder sie von einer neuen Belagerung oder Plünderung abhalten. Die Lords entscheiden weiterhin selbst. Nur wichtig, wenn du eine Mod benutzt, die das tut. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
 		<string id="CAI_Kd2hNw8" text="Grund: {TEXT}" />
+		<string id="CAI_Dr5mWq8" text="Dramalord" />
+		<string id="CAI_Lv2xHt6" text="Lords folgen Liebe und Hass" />
+		<string id="CAI_s9EbKc3" text="Funktioniert nur mit der Mod Dramalord. Lords behandeln Geliebte, Verlobte und heimliche Ehepartner wie Ehefrau oder Ehemann: Sie befreien sie und brechen für sie in belagerte Orte ein. Freunde zählen auch. Ein Lord, der tiefen Groll gegen jemanden hegt, befreit ihn nicht, hilft seinen belagerten Orten nicht und zieht nicht in derselben Armee mit ihm. Herrscher, Familie und der eigene Clan sind ausgenommen. Ein Lord, der dich hasst, kann nicht in deine Armee gerufen werden, außer du herrschst. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_Zn7uYf4" text="{LORD} hasst dich und schließt sich deiner Armee nicht an." />
 	</strings>
 </base>

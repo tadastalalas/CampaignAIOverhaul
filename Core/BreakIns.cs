@@ -56,16 +56,23 @@ internal static class BreakIns
         BreakInTie best = lord.Clan != null && lord.Clan == owner ? BreakInTie.Owner : BreakInTie.None;
         for (int i = 0; i < place.Parties.Count && best != BreakInTie.CloseKinInside; i++) CompareInside(lord, place.Parties[i].LeaderHero, ref best);
         for (int i = 0; i < place.HeroesWithoutParty.Count && best != BreakInTie.CloseKinInside; i++) CompareInside(lord, place.HeroesWithoutParty[i], ref best);
-        if (best != BreakInTie.None || owner == null) return best;
+        if (best > BreakInTie.Friend || owner == null) return best;
+        if (owner.Leader is { } hated && Hearts.Resents(lord, hated)) return best; // then only those inside count
 
+        Hero? spouse = lord.Spouse != null && Hearts.IsLoved(lord, lord.Spouse) ? lord.Spouse : null;
         MBReadOnlyList<Hero> members = owner.AliveLords;
         for (int i = 0; i < members.Count; i++)
         {
-            if (AreFamily(lord, members[i]) || (lord.Spouse != null && AreFamily(lord.Spouse, members[i]))) return BreakInTie.Family;
+            Hero member = members[i];
+            if (Kin.AreFamily(lord, member) || Hearts.IsLoved(lord, member) || (spouse != null && Kin.AreFamily(spouse, member))) return BreakInTie.Family;
         }
 
-        return owner.Leader is { } leader && lord.GetRelation(leader) >= Balance.BreakIn.FriendRelation ? BreakInTie.Friend : BreakInTie.None;
+        return best == BreakInTie.Friend || IsFriendOf(lord, owner.Leader) ? BreakInTie.Friend : BreakInTie.None;
     }
+
+    // Of the leader of the owner clan.
+    internal static bool IsFriendOf(Hero lord, Hero? leader) =>
+        leader != null && !Hearts.Resents(lord, leader) && (Relations.Between(lord, leader) >= Balance.BreakIn.FriendRelation || Hearts.IsFriend(lord, leader));
 
     internal static BreakInCase CaseOf(MobileParty lord, Settlement place, BreakInTie tie)
     {
@@ -79,10 +86,11 @@ internal static class BreakIns
         return new BreakInCase
         {
             Tie = tie,
-            Relation = place.OwnerClan?.Leader is { } leader ? hero.GetRelation(leader) : 0,
+            Relation = RelationFor(hero, place, tie),
             Valor = hero.GetTraitLevel(DefaultTraits.Valor),
             Men = lord.MemberRoster.TotalManCount,
-            MaxMen = ModSettings.BreakInMaxMen,
+            MaxMen = IsRulerOrOwner(hero, place) ? int.MaxValue : ModSettings.BreakInMaxMen,
+            IsLastStand = IsLastStand(place),
             Losses = losses,
             HealthyMen = lord.MemberRoster.TotalRegulars - lord.MemberRoster.TotalWoundedRegulars,
             RideHours = ride,
@@ -97,6 +105,22 @@ internal static class BreakIns
             Dice = BreakInRules.Dice(hero.StringId, place.StringId, (long)siege.SiegeStartTime.ToHours),
             IsOnHisWay = IsOnHisWay(lord, place),
         };
+    }
+
+    // TODO-CAI: a fixed limit is too simple, it may depend on the siege. See Docs\GoalsSpec.md, section 21.
+    private static bool IsRulerOrOwner(Hero lord, Settlement place) =>
+        place.MapFaction?.Leader == lord || (lord.Clan != null && lord.Clan == place.OwnerClan);
+
+    // Without any place the game destroys a realm.
+    private static bool IsLastStand(Settlement place) => place.MapFaction is Kingdom realm && realm.Fiefs.Count <= Balance.BreakIn.LastPlaces;
+
+    // To the leader of the owner clan. A friend of Dramalord, he or somebody inside, counts like a good relation at least.
+    private static int RelationFor(Hero lord, Settlement place, BreakInTie tie)
+    {
+        Hero? leader = place.OwnerClan?.Leader;
+        int relation = leader == null ? 0 : Relations.Between(lord, leader);
+        bool isForFriend = tie == BreakInTie.Friend && ((leader != null && Hearts.IsFriend(lord, leader)) || Hearts.HasSomeoneDearIn(lord, place));
+        return isForFriend ? Math.Max(relation, Balance.Hearts.FriendRelation) : relation;
     }
 
     // The player and everybody who marches with him. Through an open port he sails in without a fight, then nothing limits him.
@@ -197,9 +221,8 @@ internal static class BreakIns
     private static void CompareInside(Hero lord, Hero? other, ref BreakInTie best)
     {
         if (other == null || other == lord || other.IsPrisoner) return;
-        if (Kin.AreClose(lord, other)) best = BreakInTie.CloseKinInside;
+        if (Kin.AreParentAndChild(lord, other) || Hearts.IsLoved(lord, other)) best = BreakInTie.CloseKinInside;
         else if (Kin.AreSiblings(lord, other)) best = BreakInTie.Owner;
+        else if (best == BreakInTie.None && Hearts.IsFriend(lord, other)) best = BreakInTie.Friend;
     }
-
-    private static bool AreFamily(Hero one, Hero other) => Kin.AreClose(one, other) || Kin.AreSiblings(one, other);
 }

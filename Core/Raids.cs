@@ -55,7 +55,7 @@ internal static class Raids
     }
 
     internal static int RelationTo(Hero raider, Settlement village) =>
-        village.OwnerClan?.Leader is { } owner ? raider.GetRelation(owner) : 0;
+        village.OwnerClan?.Leader is { } owner ? Relations.Between(raider, owner) : 0;
 
     // Is the village close enough for an army to turn aside? The real way is never shorter than the straight line.
     internal static bool IsNear(MobileParty army, Settlement village, out float hours)

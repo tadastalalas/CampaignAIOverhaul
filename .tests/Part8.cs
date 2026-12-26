@@ -76,6 +76,13 @@ internal static partial class Program
             Judged(BreakInAnswer.TooManyMen, onHisWay with { Men = 201 }, "on his way he has grown");
             Judged(BreakInAnswer.ReliefIsPossible, onHisWay with { IsReliefPossible = true }, "on his way relief has come");
             Judged(BreakInAnswer.EnoughOthers, onHisWay with { LordsAhead = 2 }, "on his way two others are first");
+
+            BreakInCase lastStand = GoodCase with { IsLastStand = true, Men = 900, LordsAhead = 7 };
+            Judged(BreakInAnswer.Goes, lastStand, "last stand: no limit of men or parties");
+            Judged(BreakInAnswer.TooFewMen, lastStand with { HealthyMen = 39 }, "last stand: too few men");
+            Judged(BreakInAnswer.TooLate, lastStand with { RideHours = 20f, ArrivalHour = 60f }, "last stand: too late");
+            Judged(BreakInAnswer.HoldsAlready, lastStand with { OddsWithout = 1.3f }, "last stand: it holds");
+            Judged(BreakInAnswer.TooRisky, lastStand with { Dice = 0.75f }, "last stand: his dice");
         });
 
         Run("break-in: walls, losses, food as in the game", () =>
@@ -242,7 +249,12 @@ internal static partial class Program
         Run("break-in: who stays outside", () =>
         {
             Stays("unlucky", (lord, place) => Unlucky(lord, place));
-            Stays("too many men", (_, _) => ModSettings.BreakInMaxMen = 99);
+            Stays("too many men", (lord, place) =>
+            {
+                ModSettings.BreakInMaxMen = 99;
+                lord.ActualClan = lord.LeaderHero.Clan = new Clan();
+                lord.LeaderHero.Relations[place.OwnerClan.Leader] = 100;
+            });
             Stays("in an army", (lord, _) => ArmyOf(lord, Lord()));
             Stays("a stranger", (lord, _) => lord.LeaderHero.Clan = new Clan());
             Stays("player's clan", (lord, place) => lord.ActualClan = lord.LeaderHero.Clan = place.OwnerClan = Clan.PlayerClan);
@@ -257,6 +269,25 @@ internal static partial class Program
                 place.SiegeEvent.BesiegerCamp.LeaderParty.MapEvent = new MapEvent();
             }, byPort: true);
             Stays("somebody can save it", (_, _) => { for (int i = 0; i < 4; i++) At(5f); Wait(1); }); // the lords of a realm are looked up once an hour
+        });
+
+        Run("break-in: the limit of men is not for the ruler, the owner's clan and a last stand", () =>
+        {
+            foreach ((string who, int places, bool goes) in new[] { ("friend", 3, false), ("ruler", 3, true), ("owner", 3, true), ("friend", 2, true) })
+            {
+                Reset();
+                Settlement place = Fort("Home", Us);
+                Us.Fiefs = Places(places);
+                MobileParty lord = who == "owner" ? Owner(place, 10f) : Friend(place, 10f);
+                Hero before = Us.Leader;
+                if (who == "ruler") Us.Leader = lord.LeaderHero;
+                Besiege(place, Army400());
+                Lucky(lord, place);
+                ModSettings.BreakInMaxMen = 99;
+                Think(lord, Defend(place, 1f));
+                Us.Leader = before;
+                True(BreakIns.TargetOf(lord) == place == goes, $"{who}, {places} places left: goes {goes}");
+            }
         });
 
         Run("break-in: relief first, also for one who is at the walls already", () =>
@@ -318,8 +349,8 @@ internal static partial class Program
             MobileParty.MainParty.CurrentSettlement = place;
             friend.Position = place.GatePosition;
             _keeper.TickPartialHourlyAi(friend);
-            Equal(105, friend.LeaderHero.GetRelation(owner), "relation");
-            Equal(105, owner.GetRelation(friend.LeaderHero), "relation of the owner");
+            Equal(105, Relations.Between(friend.LeaderHero, owner), "relation");
+            Equal(105, Relations.Between(owner, friend.LeaderHero), "relation of the owner");
             True(Notices.Shown.SequenceEqual(new[] { "Lord broke into Home, 21 men lost" }), string.Join("; ", Notices.Shown));
         });
 
@@ -726,12 +757,14 @@ internal static partial class Program
         });
 
         _isPart8 = false;
+        Us.Fiefs = new MBList<Town>();
     }
 
     private static void ResetPart8()
     {
         ModSettings.BreakIn = _isPart8;
         ModSettings.BreakInMaxMen = 200;
+        if (_isPart8) Us.Fiefs = Places(3); // no last stand
         BreakIns.Clear();
         HarvestApi.Clear();
         SiegeStarveOutPatch.Waits = false;
@@ -744,6 +777,13 @@ internal static partial class Program
 
     // The older tests are about everything else.
     private static bool _isPart8;
+
+    private static MBList<Town> Places(int count)
+    {
+        MBList<Town> places = new();
+        for (int i = 0; i < count; i++) places.Add(new Town());
+        return places;
+    }
 
     private static void Judged(BreakInAnswer expected, BreakInCase one, string what)
     {

@@ -21,6 +21,9 @@
         <FeudsAndRebellions>true</FeudsAndRebellions>
         <WarWill>true</WarWill>
     </BellumCivile>
+    <Dramalord>
+        <LoveAndHatred>true</LoveAndHatred>
+    </Dramalord>
     <TechnicalSettings>
         <LoggingEnabled>false</LoggingEnabled>
     </TechnicalSettings>

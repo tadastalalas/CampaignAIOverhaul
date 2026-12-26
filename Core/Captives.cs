@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
@@ -79,6 +80,7 @@ internal static class Captives
     private static void Compare(MobileParty lord, Hero candidate, ref CaptiveTie best, ref Hero? captive)
     {
         CaptiveTie tie = TieOf(lord.LeaderHero, candidate);
+        if (ModSettings.LoggingEnabled && HasHeard(lord, candidate)) HeartsLog.NoteCaptive(lord.LeaderHero, candidate, tie);
         if (tie <= best || !HasHeard(lord, candidate)) return;
         best = tie;
         captive = candidate;
@@ -92,16 +94,15 @@ internal static class Captives
     {
         if (lord == captive || lord.MapFaction == null || captive.MapFaction == null || lord.MapFaction.IsAtWarWith(captive.MapFaction)) return CaptiveTie.None;
 
-        int relation = lord.GetRelation(captive);
-        if (relation <= Balance.Realm.UnhappyRelation) return CaptiveTie.None;
+        int relation = Relations.Between(lord, captive);
+        bool isLoved = Hearts.IsLoved(lord, captive); // love is stronger than the hatred between two clans, blood and friendship are not
+        if (relation <= Balance.Realm.UnhappyRelation && !isLoved) return CaptiveTie.None;
         bool isOfRealm = lord.MapFaction == captive.MapFaction;
         if (isOfRealm && captive.MapFaction.Leader == captive) return CaptiveTie.Ruler;
         if (captive.MapFaction is Kingdom realm && isOfRealm && Politics.RealmOf(realm).Heir == captive) return CaptiveTie.Heir;
-        if (AreRelatives(lord, captive)) return CaptiveTie.Relative;
-        if (relation >= Balance.Captives.FriendRelation) return CaptiveTie.Friend;
+        if (Hearts.Resents(lord, captive)) return CaptiveTie.None; // ruler and heir are a duty
+        if (isLoved || (lord.Clan != null && lord.Clan == captive.Clan) || Kin.AreFamily(lord, captive)) return CaptiveTie.Relative;
+        if (relation >= Balance.Captives.FriendRelation || Hearts.IsFriend(lord, captive)) return CaptiveTie.Friend;
         return isOfRealm ? CaptiveTie.Realm : CaptiveTie.None; // also lords who dislike their ruler: they may want new friends
     }
-
-    private static bool AreRelatives(Hero one, Hero other) =>
-        (one.Clan != null && one.Clan == other.Clan) || Kin.AreClose(one, other) || Kin.AreSiblings(one, other);
 }

@@ -199,10 +199,19 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
             {
                 GoalKind.Siege => WarPlans.Forbids(party, place) || PoliticalAims.Forbids(party, place, isSiege: true),
                 GoalKind.Raid => Raids.Forbids(party, place) || PoliticalAims.Forbids(party, place, isSiege: false),
+                GoalKind.Defend => StaysAwayFrom(party, place),
                 _ => false,
             };
             if (isForbidden) options.SetBehaviorScore(in option, 0f);
         }
+    }
+
+    // The game's own points for a defence know nothing of hatred.
+    private static bool StaysAwayFrom(MobileParty party, Settlement place)
+    {
+        if (!place.IsFortification || !place.IsUnderSiege || !Hearts.StaysAwayFrom(party.LeaderHero, place)) return false;
+        HeartsLog.NoteAvoided(party.LeaderHero, place);
+        return true;
     }
 
     private LordPlan GetPlan(MobileParty party, double now)
@@ -262,6 +271,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
         int calculating = party.LeaderHero.GetTraitLevel(DefaultTraits.Calculating);
         int valor = party.LeaderHero.GetTraitLevel(DefaultTraits.Valor);
         bool? urgentNeed = null;
+        bool? currentHelps = null;
 
         int rival = -1;
         GoalVerdict verdict = GoalVerdict.Keep;
@@ -275,13 +285,18 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
             if (plan.Errand != null && other.Serves(goal.Order)) continue; // he goes back after the errand
             if (other.Kind == GoalKind.Visit) urgentNeed ??= HasUrgentNeed(party, countWounded: !plan.IsSecuring);
 
+            bool isUrgentVisit = other.Kind == GoalKind.Visit && urgentNeed == true;
+            bool onlyOtherHelps = isUrgentVisit && current.Order.Kind == GoalKind.Visit
+                                  && !(currentHelps ??= HelpsInNeed(party, current.Order.Target!)) && HelpsInNeed(party, other.Target!);
+
             GoalContest contest = new()
             {
                 Goal = current.Order.Kind,
                 GoalScore = currentScore,
                 Other = other.Kind,
                 OtherScore = score,
-                UrgentNeed = other.Kind == GoalKind.Visit && urgentNeed == true,
+                UrgentNeed = isUrgentVisit,
+                OnlyOtherHelps = onlyOtherHelps,
                 OwnFortBesieged = IsOwnFortBesieged(party, other.Target),
                 HelpCalled = other.Kind == GoalKind.Defend && IsCalledTo(party, other.Target),
                 HelpNearby = plan.IsSecuring && other.Kind == GoalKind.Defend
@@ -405,6 +420,10 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
 
         return wounded > men * Balance.Goals.UrgentWoundedShare;
     }
+
+    // Only asked when he has an urgent need. Wounded heal much faster behind walls.
+    private static bool HelpsInNeed(MobileParty party, Settlement place) =>
+        LordParties.IsShortOfFood(party) ? LordParties.CanFeed(party, place) : place.IsFortification;
 
     private static bool IsOwnFortBesieged(MobileParty party, Settlement? target) =>
         target is { IsFortification: true, IsUnderSiege: true } && PoliticalAims.CountsAsOwn(party.LeaderHero, target);

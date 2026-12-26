@@ -12,6 +12,9 @@ internal readonly struct GoalContest
     // For a lord who secures a place only the food counts: his wounded heal where he is.
     internal bool UrgentNeed { get; init; }
 
+    // Both are visits and he has an urgent need: the other place can help him, the one he rides to cannot.
+    internal bool OnlyOtherHelps { get; init; }
+
     // Other = defend a besieged town or castle of his own clan.
     internal bool OwnFortBesieged { get; init; }
 

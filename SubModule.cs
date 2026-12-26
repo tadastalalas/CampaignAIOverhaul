@@ -31,6 +31,8 @@ public class SubModule : MBSubModuleBase
         Influences.ForgetErrors();
         BellumApi.Connect();
         HarvestApi.Connect();
+        HeartsLog.Clear();
+        DramalordApi.Connect();
         SiegeLog sieges = new();
         starter.AddModel(new CaiTargetScoreCalculatingModel());
         starter.AddModel(new CaiArmyManagementCalculationModel());

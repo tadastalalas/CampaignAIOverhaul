@@ -51,9 +51,9 @@
 		<string id="CAI_P7Bl5DB" text="Reason: their clan has a claim to this place." />
 		<string id="CAI_udwagox" text="Reason: the rebels are fought first." />
 		<string id="CAI_Bk3nQz7" text="Lords break into besieged places" />
-		<string id="CAI_u8RfWm2" text="When nobody can save a besieged town or castle from outside, lords of its realm may fight their way in, two parties at most: the owner's clan, close family and good friends. It depends on their bond, their courage and whether the place can still hold. They lose men on the way in and stay until the siege is over. The stock of a besieged place then feeds the parties inside, yours too. Only works with 'Lords help besieged places'. The patrol party of a besieged place may slip back in at night, yours too. Lords and companions of your clan never break in by themselves. [Default: enabled]" />
+		<string id="CAI_u8RfWm2" text="When nobody can save a besieged town or castle from outside, lords of its realm may fight their way in, two parties at most: the owner's clan, close family and good friends. When their realm has only one or two towns and castles left, more than two may come. It depends on their bond, their courage and whether the place can still hold. They lose men on the way in and stay until the siege is over. The stock of a besieged place then feeds the parties inside, yours too. Only works with 'Lords help besieged places'. The patrol party of a besieged place may slip back in at night, yours too. Lords and companions of your clan never break in by themselves. [Default: enabled]" />
 		<string id="CAI_Nx5TjL4" text="Most men for a break-in" />
-		<string id="CAI_y2HsVc9" text="Lords with more men do not break into a besieged place. It limits you as well, with all men of your army together, even when lords do not break in. [Default: 200]" />
+		<string id="CAI_y2HsVc9" text="Lords with more men do not break into a besieged place. The ruler and the owner's clan may, and so may everybody when the realm has only one or two towns and castles left. You are always limited, with all men of your army together, even when you rule or lords do not break in. [Default: 200]" />
 		<string id="CAI_Wd6PaE1" text="Reason: nobody can save this place from outside, so they want to break in." />
 		<string id="CAI_g7ZtKo5" text="{LORD} has broken into {PLACE} and lost {MEN} men on the way in." />
 		<string id="CAI_Qe4LbX8" text="You have too many men to break in. At most {MEN} can get through." />
@@ -64,5 +64,9 @@
 		<string id="CAI_Lm9sYc4" text="Other mods may influence lords" />
 		<string id="CAI_a7VrJt3" text="Other mods can make a place more or less attractive to lords, or keep them from a new siege or raid. The lords still decide for themselves. Only matters when you use a mod that does this. Parties of your own clan are not affected. [Default: enabled]" />
 		<string id="CAI_Kd2hNw8" text="Reason: {TEXT}" />
+		<string id="CAI_Dr5mWq8" text="Dramalord" />
+		<string id="CAI_Lv2xHt6" text="Lords follow love and hatred" />
+		<string id="CAI_s9EbKc3" text="Only works with the mod Dramalord. Lords treat lovers, betrothed and secret spouses like a wife or husband: they free them, and break into a besieged place for them. Friends count, too. A lord who deeply resents someone does not free him, does not help his besieged places and does not march in one army with him. Rulers, family and the own clan are exceptions. A lord who hates you cannot be called to your army, unless you rule. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_Zn7uYf4" text="{LORD} hates you and will not join your army." />
 	</strings>
 </base>

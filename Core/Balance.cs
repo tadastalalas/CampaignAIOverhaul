@@ -121,6 +121,9 @@ internal static class Balance
         // Single parties per siege.
         internal const int MaxParties = 2;
 
+        // With this many towns and castles left or fewer, a realm makes its last stand: no limit of parties or men for its AI lords.
+        internal const int LastPlaces = 2;
+
         // He sets out only when he can be there within this time after the start of the siege. Later the storm has often begun.
         internal const float MaxHours = 48f;
 
@@ -331,6 +334,16 @@ internal static class Balance
 
         // With this relation or a better one the captive is a friend.
         internal const int FriendRelation = 20;
+    }
+
+    // Love and hatred of the mod Dramalord.
+    internal static class Hearts
+    {
+        // Resentment there goes from 0 to 100. From this on it is hatred. Old anger fades day by day.
+        internal const int Resentment = 50;
+
+        // A friend there counts like this relation at least when lords think about breaking in.
+        internal const int FriendRelation = 75;
     }
 
     // Revenge of those who were captured or raided.

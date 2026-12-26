@@ -65,7 +65,7 @@ internal sealed class SiegeLog
             return; // a siege of a loaded save
         }
 
-        CaiLog.Debug($"[siege] {lord.LeaderHero?.Name} ({one.Tie}, relation {one.Relation}) and the break-in at {place.Name}: {Describe(answer)}{(one.IsOnHisWay && answer != BreakInAnswer.Goes ? ", gives up on his way" : "")} | odds {one.OddsWith:0.00} with him, {one.OddsWithout:0.00} without, chance {BreakInRules.Chance(one.Tie, one.Relation, one.Valor, one.OddsWith):0.00}, dice {one.Dice:0.00} | {one.Men} men, would lose {one.Losses} | there {one.ArrivalHour:0} h after the start, {one.LordsAhead} before him, food for {Days(one.FoodDays)} days with him, {Days(one.FoodDaysWithout)} without");
+        CaiLog.Debug($"[siege] {lord.LeaderHero?.Name} ({one.Tie}, relation {one.Relation}) and the break-in at {place.Name}: {Describe(answer)}{(one.IsOnHisWay && answer != BreakInAnswer.Goes ? ", gives up on his way" : "")} | odds {one.OddsWith:0.00} with him, {one.OddsWithout:0.00} without, chance {BreakInRules.Chance(one.Tie, one.Relation, one.Valor, one.OddsWith):0.00}, dice {one.Dice:0.00} | {one.Men} men, would lose {one.Losses} | there {one.ArrivalHour:0} h after the start, {one.LordsAhead} before him, food for {Days(one.FoodDays)} days with him, {Days(one.FoodDaysWithout)} without{(one.IsLastStand ? " | last stand" : "")}");
     }
 
     internal void AddEntry(MobileParty lord, Settlement place, int losses)
@@ -153,6 +153,12 @@ internal sealed class SiegeLog
         record.IsStarving = place.IsStarving;
     }
 
+    // The defenders of an assault gave up without a fight. The place falls in a moment.
+    internal void NoteSurrender(Settlement place)
+    {
+        if (_sieges.TryGetValue(place, out Record record)) record.HasSurrendered = true;
+    }
+
     internal void Fall(Settlement place, double hour)
     {
         End(place, hour);
@@ -189,7 +195,7 @@ internal sealed class SiegeLog
         string battles = record.Battles == 0 ? "no battle outside" : $"battles outside {record.Battles}, first after {record.FirstBattleAfter:0} h";
         string assaults = record.Assaults == 0 ? "no assault" : $"assaults {record.Assaults}, first after {record.FirstAssaultAfter:0} h";
         string fighters = record.Helpers.Count == 0 ? "" : record.Fighters.Count == 0 ? " | no helper fought" : $" | helpers who fought {record.Fighters.Count}, first after {record.FirstFightAfter:0} h, against an assault {record.FightersInAssault}";
-        CaiLog.Debug($"[siege] {place.Name} {(isFallen ? "fell" : record.IsGivenUp ? "held, the army turned back" : "held")} after {record.Hours:0} h | {helpers} | {battles} | {assaults}{fighters}{(record.CameIn > 0 ? $" | came in during the siege {record.CameIn}" : "")}{(record.IsStarving ? " | no food left" : "")}");
+        CaiLog.Debug($"[siege] {place.Name} {(isFallen ? record.HasSurrendered ? "surrendered" : "fell" : record.IsGivenUp ? "held, the army turned back" : "held")} after {record.Hours:0} h | {helpers} | {battles} | {assaults}{fighters}{(record.CameIn > 0 ? $" | came in during the siege {record.CameIn}" : "")}{(record.IsStarving ? " | no food left" : "")}");
     }
 
     private sealed class Record
@@ -210,6 +216,7 @@ internal sealed class SiegeLog
         internal int CameIn;
         internal bool IsOver;
         internal bool IsGivenUp;
+        internal bool HasSurrendered;
         internal bool IsStarving;
     }
 }
