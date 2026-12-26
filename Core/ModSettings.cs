@@ -44,6 +44,10 @@ internal static class ModSettings
 
     internal static bool RaidsFollowCharacter => _useMcm ? McmRaidsFollowCharacter() : _xml.Goals.RaidsFollowCharacter;
 
+    internal static bool CalmTimes => _useMcm ? McmCalmTimes() : _xml.Goals.CalmTimes;
+
+    internal static bool AskLords => _useMcm ? McmAskLords() : _xml.Goals.AskLords;
+
     internal static bool ShowReasons => _useMcm ? McmShowReasons() : _xml.Goals.ShowReasons;
 
     internal static bool OtherModsInfluence => _useMcm ? McmOtherModsInfluence() : _xml.Goals.OtherModsInfluence;
@@ -133,6 +137,12 @@ internal static class ModSettings
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmRaidsFollowCharacter() => MCMSettings.Instance?.RaidsFollowCharacter ?? ModConfiguration.RaidsFollowCharacterDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool McmCalmTimes() => MCMSettings.Instance?.CalmTimes ?? ModConfiguration.CalmTimesDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool McmAskLords() => MCMSettings.Instance?.AskLords ?? ModConfiguration.AskLordsDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmShowReasons() => MCMSettings.Instance?.ShowReasons ?? ModConfiguration.ShowReasonsDefault;

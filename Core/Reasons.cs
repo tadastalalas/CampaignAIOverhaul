@@ -24,6 +24,7 @@ internal static class Reasons
     {
         LordOrder order = LordOrder.Of(lord);
         if (plan.IsSecuring && (order.Serves(plan.Goal!.Order) || lord.CurrentSettlement == plan.Goal.Order.Target)) return new LordReason(ReasonKind.Securing);
+        if (plan.Calm is { Supplies: null } calm && (order.IsSameAs(LordOrder.Visit(calm.Place)) || order.IsSameAs(LordOrder.Patrol(calm.Place)) || lord.CurrentSettlement == calm.Place)) return OfCalm(lord, calm);
         if (order.Kind == GoalKind.Chase) return lord.TargetParty is { } enemy && AreAtWar(lord, enemy.MapFaction) ? Motives.ChaseReason(lord, enemy) : default;
         if (order.Target is not { } place) return default;
         return order.Kind switch
@@ -35,6 +36,17 @@ internal static class Reasons
             _ => default,
         };
     }
+
+    // An ordinary patrol speaks for itself.
+    private static LordReason OfCalm(MobileParty lord, CalmPlan calm) => calm.Step switch
+    {
+        CalmStep.Tournament => new LordReason(ReasonKind.Tournament, calm.Place),
+        _ when calm.Host != null => new LordReason(ReasonKind.Visiting, calm.Host),
+        CalmStep.Patrol or CalmStep.Home when calm.Place.IsVillage => Politics.VillageOf(lord.LeaderHero) == calm.Place ? new LordReason(ReasonKind.OwnVillage) : default,
+        CalmStep.Patrol => default,
+        CalmStep.Home when calm.Place.OwnerClan == lord.LeaderHero.Clan => new LordReason(ReasonKind.AtHome),
+        _ => new LordReason(ReasonKind.Resting),
+    };
 
     private static LordReason OfSiege(MobileParty lord, Settlement place)
     {

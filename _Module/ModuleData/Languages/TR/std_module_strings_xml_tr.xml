@@ -68,5 +68,49 @@
 		<string id="CAI_Lv2xHt6" text="Lordlar sevgi ve nefretin peşinden gider" />
 		<string id="CAI_s9EbKc3" text="Yalnızca Dramalord moduyla çalışır. Lordlar sevgililerine, nişanlılarına ve gizli eşlerine karı koca gibi davranır: onları kurtarır ve onlar için kuşatılmış yerlere zorla girer. Dostlar da sayılır. Birine derin kin besleyen bir lord onu kurtarmaz, kuşatılmış yerlerine yardım etmez ve onunla aynı orduda yürümez. Hükümdarlar, aile ve kendi klanı istisnadır. Senden nefret eden bir lord, hükümdar olmadığın sürece orduna çağrılamaz. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
 		<string id="CAI_Zn7uYf4" text="{LORD} senden nefret ediyor ve orduna katılmayacak." />
+		<string id="CAI_Cw6tLm3" text="Lordlar sakin günlerin tadını çıkarır" />
+		<string id="CAI_h2VqRz8" text="Barışta ve kendi topraklarından uzak bir savaşta lordlar, birlikleri yeterince güçlüyse acele etmez. Birkaç gün hep aynı yerdeki evlerinde kalır, sonra topraklarını dolaşır, ardından bir turnuvaya gider veya bir dostu ziyaret ederler. Bir yerin yardıma ihtiyacı olduğunda, bir ordu çağırdığında veya yiyecekleri tükendiğinde bu hemen sona erer. Dramalord moduyla, bir dost veya sevgili, kendi krallığının bir şehrinde veya kalesinde kaldığınızda sizi de ziyaret edebilir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_Wy5dKp1" text="Lordlara ne yaptıklarını sor" />
+		<string id="CAI_m8XsBn4" text="Bir birliğe önderlik eden lordlarla konuşmalara 'Şu anda ne yapıyorsun?' sorusunu ekler. Dostlar ve krallığınızın lordları her şeyi anlatır, yabancılar yalnızca biraz. Düşmanlara ve sizi sevmeyen lordlara sorulamaz. [Varsayılan: etkin]" />
+		<string id="CAI_Ut3gFx9" text="Neden: Sakin günler, evde dinleniyorlar." />
+		<string id="CAI_e7JrMc2" text="Neden: Kendi köyleriyle ilgileniyorlar." />
+		<string id="CAI_Ns4hQv6" text="Neden: Turnuva, yer: {PLACE}." />
+		<string id="CAI_z1PkYw5" text="Neden: Ziyaret, ev sahibi: {LORD}." />
+		<string id="CAI_Ob9cTd7" text="Neden: Sakin günler, dost bir şehirde dinleniyorlar." />
+		<string id="CAI_Rt5vHj2" text="Şu anda ne yapıyorsunuz?" />
+		<string id="CAI_a4LpXc8" text="{PLACE} üzerine yürüyoruz ve orayı almaya kararlıyız." />
+		<string id="CAI_Gk9wSz3" text="{PLACE} kuşatmasını sürdürüyoruz." />
+		<string id="CAI_n6QyDb1" text="Yağmaya gidiyorum. Hedef: {PLACE}." />
+		<string id="CAI_Vf2mTe7" text="{PLACE} saldırı altında. Yardıma gidiyorum." />
+		<string id="CAI_u3BxRk5" text="{PLACE} daha yeni elimize geçti. Elimizde kalsın diye burada duruyorum." />
+		<string id="CAI_Jd8nWq4" text="Birliğim daha iyi günler görmüştü. Adam, erzak ve biraz dinlenme arıyorum." />
+		<string id="CAI_i5ZgPv9" text="Şu birliğin peşindeyim: {ENEMY}." />
+		<string id="CAI_Ex1cYu6" text="Ordu topluyorum. Herkes gelince yola çıkacağız." />
+		<string id="CAI_o7KsNh2" text="{LORD} komutasındaki orduyla ilerliyorum." />
+		<string id="CAI_Mb4tFl8" text="Sizinle birlikte ilerliyorum, bunu siz de iyi biliyorsunuz." />
+		<string id="CAI_y9RdVw3" text="Burada, {PLACE} içindeki evimdeyim ve işlerimle ilgileniyorum." />
+		<string id="CAI_Pc6hJx1" text="Eve dönüyorum. Hedef: {PLACE}." />
+		<string id="CAI_q2TzGm5" text="{PLACE} halkıyla ilgileniyorum. Oradakiler ara sıra lordlarını görmeli." />
+		<string id="CAI_Lh8bEs7" text="{PLACE} çevresinde devriye geziyor, yolları güvende tutuyorum." />
+		<string id="CAI_w3NkCy4" text="Kaçırmak istemediğim bir turnuva var. Yer: {PLACE}." />
+		<string id="CAI_Dz5pUr9" text="Sizi görmeye geldim. Yer: {PLACE}." />
+		<string id="CAI_f1XvQa6" text="Ziyaretteyim, ev sahibi: {LORD}. Yer: {PLACE}." />
+		<string id="CAI_Sj7gMt2" text="Birkaç sakin gün geçiriyorum. Yer: {PLACE}." />
+		<string id="CAI_b8WcHn4" text="Erzağa ihtiyacımız var, satın almaya gidiyorum. Hedef: {PLACE}." />
+		<string id="CAI_Yk2rLd8" text="Yoldayım. Hedef: {PLACE}." />
+		<string id="CAI_t6FqZe3" text="Şu anda özel bir şey yapmıyorum." />
+		<string id="CAI_Aw9sBp1" text="Yarına kadar kalacağım." />
+		<string id="CAI_h4JmVx7" text="Yaklaşık {DAYS} gün daha kalacağım." />
+		<string id="CAI_Kn3yTg5" text="Bir gün daha yeter." />
+		<string id="CAI_r8DcPw2" text="Bu yaklaşık {DAYS} gün daha sürecek." />
+		<string id="CAI_Fu1kXs9" text="Ondan sonra eve döneceğim. Hedef: {PLACE}." />
+		<string id="CAI_v5HzRb6" text="Ondan sonra topraklarımı dolaşacağım." />
+		<string id="CAI_Qm7eGj4" text="Ondan sonra bir turnuva arayacağım ya da bir dostumu ziyaret edeceğim." />
+		<string id="CAI_c2NtLy8" text="Sonraki hedefim: {PLACE}." />
+		<string id="CAI_Zx6wKf3" text="Savaş var. Benden daha fazlasını duyamazsınız." />
+		<string id="CAI_j9PbUd1" text="Yolculuktayım. Nereye gittiğim beni ilgilendirir." />
+		<string id="CAI_Hs4vCq7" text="Dinleniyorum, hepsi bu." />
+		<string id="CAI_l3TgMr5" text="Yolları güvende tutuyorum." />
+		<string id="CAI_Bt8xWn2" text="Sizi ilgilendirecek bir şey yok." />
 	</strings>
 </base>

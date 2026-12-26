@@ -68,5 +68,49 @@
 		<string id="CAI_Lv2xHt6" text="영주는 사랑과 증오를 따릅니다" />
 		<string id="CAI_s9EbKc3" text="Dramalord 모드와 함께 사용할 때만 작동합니다. 영주는 연인, 약혼자, 비밀 배우자를 아내나 남편처럼 여겨 포로가 되면 구출하고, 포위된 곳에 있으면 뚫고 들어갑니다. 친구도 고려됩니다. 누군가에게 깊은 원한을 품은 영주는 그를 구출하지 않고, 포위된 그의 영지를 돕지 않으며, 같은 군대에서 행군하지 않습니다. 통치자, 가족, 자신의 가문은 예외입니다. 당신을 증오하는 영주는 당신이 통치자가 아닌 한 당신의 군대로 소집할 수 없습니다. 당신 가문의 부대에는 영향을 주지 않습니다. [기본값: 활성화]" />
 		<string id="CAI_Zn7uYf4" text="{LORD}은(는) 당신을 증오하며 당신의 군대에 합류하지 않습니다." />
+		<string id="CAI_Cw6tLm3" text="영주가 평온한 시기를 즐김" />
+		<string id="CAI_h2VqRz8" text="평화로울 때, 또는 전쟁이 자기 영지에서 멀 때, 영주는 부대가 충분히 강해지면 서두르지 않습니다. 항상 같은 곳에 있는 집에서 며칠 머문 뒤, 자기 영지를 순찰하고, 그다음 토너먼트에 가거나 친구를 방문합니다. 어느 곳이 도움을 필요로 하거나, 군대가 부르거나, 식량이 떨어지면 즉시 끝납니다. Dramalord 모드를 함께 사용하면, 당신이 친구나 연인의 왕국에 있는 도시나 성에 머물 때 그들이 당신을 방문할 수도 있습니다. 당신 가문의 부대에는 영향을 주지 않습니다. [기본값: 활성화]" />
+		<string id="CAI_Wy5dKp1" text="영주에게 무엇을 하는지 묻기" />
+		<string id="CAI_m8XsBn4" text="부대를 이끄는 영주와의 대화에 '지금 무엇을 하고 계십니까?'라는 질문을 추가합니다. 친구와 당신 왕국의 영주는 모든 것을 말하고, 낯선 영주는 조금만 말합니다. 적과 당신을 싫어하는 영주에게는 물을 수 없습니다. [기본값: 활성화]" />
+		<string id="CAI_Ut3gFx9" text="이유: 평온한 시기라 집에서 쉬는 중." />
+		<string id="CAI_e7JrMc2" text="이유: 자기 마을을 돌보는 중." />
+		<string id="CAI_Ns4hQv6" text="이유: 토너먼트 개최지: {PLACE}." />
+		<string id="CAI_z1PkYw5" text="이유: 방문할 상대: {LORD}." />
+		<string id="CAI_Ob9cTd7" text="이유: 평온한 시기라 우호적인 도시에서 쉬는 중." />
+		<string id="CAI_Rt5vHj2" text="지금 무엇을 하고 있습니까?" />
+		<string id="CAI_a4LpXc8" text="{PLACE} 쪽으로 진군 중이오. 반드시 그곳을 차지할 것이오." />
+		<string id="CAI_Gk9wSz3" text="{PLACE} 공성전을 벌이는 중이오." />
+		<string id="CAI_n6QyDb1" text="{PLACE} 약탈에 나서는 길이오." />
+		<string id="CAI_Vf2mTe7" text="{PLACE} 쪽이 공격받고 있소. 구원하러 가는 길이오." />
+		<string id="CAI_u3BxRk5" text="{PLACE} 점령을 막 마쳤소. 다시 빼앗기지 않도록 여기 남아 있소." />
+		<string id="CAI_Jd8nWq4" text="내 부대는 형편이 좋지 않소. 병사와 식량, 그리고 약간의 휴식이 필요하오." />
+		<string id="CAI_i5ZgPv9" text="이 부대를 쫓고 있소: {ENEMY}." />
+		<string id="CAI_Ex1cYu6" text="군단을 모으는 중이오. 모두 모이면 출발하오." />
+		<string id="CAI_o7KsNh2" text="{LORD}의 군단과 함께 움직이고 있소." />
+		<string id="CAI_Mb4tFl8" text="잘 알다시피 당신과 함께 움직이고 있소." />
+		<string id="CAI_y9RdVw3" text="이곳 {PLACE}의 집에서 내 일을 돌보고 있소." />
+		<string id="CAI_Pc6hJx1" text="{PLACE}의 집으로 돌아가는 길이오." />
+		<string id="CAI_q2TzGm5" text="{PLACE} 사람들을 돌보고 있소. 그들도 가끔은 영주를 봐야 하지 않겠소." />
+		<string id="CAI_Lh8bEs7" text="{PLACE} 주변을 순찰하며 길을 안전하게 지키고 있소." />
+		<string id="CAI_w3NkCy4" text="{PLACE}에서 토너먼트가 열리오. 놓치고 싶지 않소." />
+		<string id="CAI_Dz5pUr9" text="당신을 만나러 {PLACE}에 왔소." />
+		<string id="CAI_f1XvQa6" text="{PLACE}에 있는 {LORD}의 손님으로 와 있소." />
+		<string id="CAI_Sj7gMt2" text="{PLACE}에서 며칠 조용히 지내고 있소." />
+		<string id="CAI_b8WcHn4" text="식량이 필요해서 {PLACE}에 사러 가는 길이오." />
+		<string id="CAI_Yk2rLd8" text="{PLACE} 쪽으로 가는 길이오." />
+		<string id="CAI_t6FqZe3" text="지금은 특별한 일이 없소." />
+		<string id="CAI_Aw9sBp1" text="내일까지 머물 것이오." />
+		<string id="CAI_h4JmVx7" text="앞으로 {DAYS}일쯤 더 머물 것이오." />
+		<string id="CAI_Kn3yTg5" text="하루만 더 하면 충분하오." />
+		<string id="CAI_r8DcPw2" text="앞으로 {DAYS}일쯤 더 걸릴 것이오." />
+		<string id="CAI_Fu1kXs9" text="그다음에는 {PLACE}의 집으로 돌아갈 것이오." />
+		<string id="CAI_v5HzRb6" text="그다음에는 내 영지를 둘러볼 것이오." />
+		<string id="CAI_Qm7eGj4" text="그다음에는 토너먼트를 찾거나 친구를 방문할 것이오." />
+		<string id="CAI_c2NtLy8" text="그다음에는 {PLACE}에 갈 것이오." />
+		<string id="CAI_Zx6wKf3" text="전쟁 중이오. 그 이상은 말하지 않겠소." />
+		<string id="CAI_j9PbUd1" text="여행 중이오. 어디로 가는지는 내 일이오." />
+		<string id="CAI_Hs4vCq7" text="쉬고 있을 뿐이오." />
+		<string id="CAI_l3TgMr5" text="길을 안전하게 지키고 있소." />
+		<string id="CAI_Bt8xWn2" text="당신이 관심 가질 만한 일은 없소." />
 	</strings>
 </base>

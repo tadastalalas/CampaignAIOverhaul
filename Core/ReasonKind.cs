@@ -20,6 +20,11 @@ internal enum ReasonKind
     RichVillage,
     Recovering,
     Securing,
+    AtHome, // calm times, from here on
+    OwnVillage,
+    Tournament,
+    Visiting,
+    Resting, // in a friendly town
     OtherMod, // another mod sends him there
     NextGoal, // no reason, but where he goes after this
 }

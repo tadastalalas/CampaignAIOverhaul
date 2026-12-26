@@ -65,7 +65,7 @@ internal sealed class SiegeLog
             return; // a siege of a loaded save
         }
 
-        CaiLog.Debug($"[siege] {lord.LeaderHero?.Name} ({one.Tie}, relation {one.Relation}) and the break-in at {place.Name}: {Describe(answer)}{(one.IsOnHisWay && answer != BreakInAnswer.Goes ? ", gives up on his way" : "")} | odds {one.OddsWith:0.00} with him, {one.OddsWithout:0.00} without, chance {BreakInRules.Chance(one.Tie, one.Relation, one.Valor, one.OddsWith):0.00}, dice {one.Dice:0.00} | {one.Men} men, would lose {one.Losses} | there {one.ArrivalHour:0} h after the start, {one.LordsAhead} before him, food for {Days(one.FoodDays)} days with him, {Days(one.FoodDaysWithout)} without{(one.IsLastStand ? " | last stand" : "")}");
+        CaiLog.Debug($"[siege] {lord.LeaderHero?.Name} ({one.Tie}, relation {one.Relation}) and the break-in at {place.Name}: {Describe(answer)}{(one.IsOnHisWay && answer != BreakInAnswer.Goes ? ", gives up on his way" : "")} | odds {one.OddsWith:0.00} with him, {one.OddsWithout:0.00} without, chance {BreakInRules.Chance(one):0.00}, dice {one.Dice:0.00} | {one.Men} men, would lose {one.Losses} | there {one.ArrivalHour:0} h after the start, {one.LordsAhead} before him, food for {Days(one.FoodDays)} days with him, {Days(one.FoodDaysWithout)} without{(one.IsLastStand ? " | last stand" : "")}");
     }
 
     internal void AddEntry(MobileParty lord, Settlement place, int losses)

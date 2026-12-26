@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.CampaignSystem.Settlements;
 
 namespace CampaignAIOverhaul.Core;
 
@@ -48,6 +49,10 @@ internal static class Politics
     // The ruler has given this army an order. It is Bellum Civile's from the moment it gathers. Always asked: an order can end at any time.
     internal static bool HasRoyalOrder(MobileParty party) =>
         party.Army is { } army && army.LeaderParty == party && CanAsk && BellumApi.HasActiveRoyalOrders(army);
+
+    // The village a lord holds in person. Null: none, or no longer in his own realm.
+    internal static Settlement? VillageOf(Hero lord) =>
+        CanAsk && BellumApi.GetLordshipVillage(lord) is { IsVillage: true } village && village.MapFaction == lord.MapFaction ? village : null;
 
     internal static WarPolitics WarOf(Kingdom realm, Kingdom enemy)
     {

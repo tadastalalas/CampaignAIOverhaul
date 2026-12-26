@@ -68,5 +68,49 @@
 		<string id="CAI_Lv2xHt6" text="领主听从爱与恨" />
 		<string id="CAI_s9EbKc3" text="仅在使用模组Dramalord时有效。领主把情人、未婚夫妻和秘密配偶当作自己的配偶：会去解救他们，也会为他们冲入被围攻的地方。朋友同样算数。对某人怀有深仇的领主不会解救他，不会援助他被围攻的地方，也不会与他同在一支军团。统治者、家人和自己的家族除外。憎恨你的领主不能被召入你的军团，除非你是统治者。你自己家族的部队不受影响。[ 预设：启用 ]" />
 		<string id="CAI_Zn7uYf4" text="{LORD}憎恨你，不愿加入你的军团。" />
+		<string id="CAI_Cw6tLm3" text="领主享受平静时光" />
+		<string id="CAI_h2VqRz8" text="在和平时期，或战争远离自己的领地时，领主在部队足够强大后便不再匆忙。他们先在家中停留几天，地点始终不变，然后巡视自己的领地，之后参加锦标赛或拜访朋友。一旦某地需要援助、军团召集或粮食耗尽，这一切立即结束。使用模组Dramalord时，如果你停留在朋友或情人所属王国的城镇或城堡，他们也可能来拜访你。你自己家族的部队不受影响。[ 预设：启用 ]" />
+		<string id="CAI_Wy5dKp1" text="询问领主在做什么" />
+		<string id="CAI_m8XsBn4" text="在与率领部队的领主交谈时，增加问题“你现在在做什么？”。朋友和你王国的领主会告诉你一切，陌生人只会透露一点。无法询问敌人和不喜欢你的领主。[ 预设：启用 ]" />
+		<string id="CAI_Ut3gFx9" text="原因：时局平静，在家休息。" />
+		<string id="CAI_e7JrMc2" text="原因：照看自己的村庄。" />
+		<string id="CAI_Ns4hQv6" text="原因：{PLACE}的锦标赛。" />
+		<string id="CAI_z1PkYw5" text="原因：拜访{LORD}。" />
+		<string id="CAI_Ob9cTd7" text="原因：时局平静，在友好的城镇休息。" />
+		<string id="CAI_Rt5vHj2" text="你现在在做什么？" />
+		<string id="CAI_a4LpXc8" text="我们正向{PLACE}进军，志在必得。" />
+		<string id="CAI_Gk9wSz3" text="我们正在围攻{PLACE}。" />
+		<string id="CAI_n6QyDb1" text="我要去劫掠{PLACE}。" />
+		<string id="CAI_Vf2mTe7" text="{PLACE}遭到攻击，我正赶去救援。" />
+		<string id="CAI_u3BxRk5" text="我们刚刚拿下{PLACE}，我留下来确保它不会丢掉。" />
+		<string id="CAI_Jd8nWq4" text="我的部队状况不佳。我在寻找兵员、食物，也想休整一下。" />
+		<string id="CAI_i5ZgPv9" text="我在追击这支部队：{ENEMY}。" />
+		<string id="CAI_Ex1cYu6" text="我正在集结军团。人到齐了就出发。" />
+		<string id="CAI_o7KsNh2" text="我正随{LORD}的军团行动。" />
+		<string id="CAI_Mb4tFl8" text="我正与你同行，你很清楚。" />
+		<string id="CAI_y9RdVw3" text="我在{PLACE}，这里是我的家，我正在打理自己的事务。" />
+		<string id="CAI_Pc6hJx1" text="我正在回家的路上，前往{PLACE}。" />
+		<string id="CAI_q2TzGm5" text="我在照看{PLACE}。那里的人应该不时见到自己的领主。" />
+		<string id="CAI_Lh8bEs7" text="我在{PLACE}周边巡逻，保障道路安全。" />
+		<string id="CAI_w3NkCy4" text="{PLACE}有一场锦标赛，我不想错过。" />
+		<string id="CAI_Dz5pUr9" text="我来{PLACE}看望你。" />
+		<string id="CAI_f1XvQa6" text="我在{PLACE}拜访{LORD}。" />
+		<string id="CAI_Sj7gMt2" text="我在{PLACE}清静几天。" />
+		<string id="CAI_b8WcHn4" text="我们需要食物，所以我要去{PLACE}买一些。" />
+		<string id="CAI_Yk2rLd8" text="我正前往{PLACE}。" />
+		<string id="CAI_t6FqZe3" text="眼下没什么特别的事。" />
+		<string id="CAI_Aw9sBp1" text="我会待到明天。" />
+		<string id="CAI_h4JmVx7" text="我大约还会待{DAYS}天。" />
+		<string id="CAI_Kn3yTg5" text="再有一天就够了。" />
+		<string id="CAI_r8DcPw2" text="这大约还要花我{DAYS}天。" />
+		<string id="CAI_Fu1kXs9" text="之后我要回家，回{PLACE}。" />
+		<string id="CAI_v5HzRb6" text="之后我会巡视自己的领地。" />
+		<string id="CAI_Qm7eGj4" text="之后我会找一场锦标赛，或者拜访朋友。" />
+		<string id="CAI_c2NtLy8" text="之后我要去{PLACE}。" />
+		<string id="CAI_Zx6wKf3" text="正在打仗。别的你休想从我这里听到。" />
+		<string id="CAI_j9PbUd1" text="我在赶路。去哪里是我自己的事。" />
+		<string id="CAI_Hs4vCq7" text="我在休息，仅此而已。" />
+		<string id="CAI_l3TgMr5" text="我在维护道路安全。" />
+		<string id="CAI_Bt8xWn2" text="没什么会让你感兴趣的事。" />
 	</strings>
 </base>

@@ -27,6 +27,7 @@ public class SubModule : MBSubModuleBase
         Grudges.Clear();
         Raids.Clear();
         Politics.Clear();
+        CalmTimes.Clear();
         Returns.Clear();
         Influences.ForgetErrors();
         BellumApi.Connect();
@@ -45,6 +46,7 @@ public class SubModule : MBSubModuleBase
         Campaign.Current.AddCampaignEventReceiver(new CaptiveKeeper());
         Campaign.Current.AddCampaignEventReceiver(new RaidWatcher());
         Campaign.Current.AddCampaignEventReceiver(new ReturnKeeper());
+        Campaign.Current.AddCampaignEventReceiver(new LordDialog());
         ApplyPatches();
     }
 

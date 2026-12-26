@@ -13,6 +13,8 @@
         <FreeCaptives>true</FreeCaptives>
         <TakeRevenge>true</TakeRevenge>
         <RaidsFollowCharacter>true</RaidsFollowCharacter>
+        <CalmTimes>true</CalmTimes>
+        <AskLords>true</AskLords>
         <ShowReasons>true</ShowReasons>
         <OtherModsInfluence>true</OtherModsInfluence>
     </Goals>

@@ -68,5 +68,49 @@
 		<string id="CAI_Lv2xHt6" text="Lords folgen Liebe und Hass" />
 		<string id="CAI_s9EbKc3" text="Funktioniert nur mit der Mod Dramalord. Lords behandeln Geliebte, Verlobte und heimliche Ehepartner wie Ehefrau oder Ehemann: Sie befreien sie und brechen für sie in belagerte Orte ein. Freunde zählen auch. Ein Lord, der tiefen Groll gegen jemanden hegt, befreit ihn nicht, hilft seinen belagerten Orten nicht und zieht nicht in derselben Armee mit ihm. Herrscher, Familie und der eigene Clan sind ausgenommen. Ein Lord, der dich hasst, kann nicht in deine Armee gerufen werden, außer du herrschst. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
 		<string id="CAI_Zn7uYf4" text="{LORD} hasst dich und schließt sich deiner Armee nicht an." />
+		<string id="CAI_Cw6tLm3" text="Lords genießen ruhige Zeiten" />
+		<string id="CAI_h2VqRz8" text="Im Frieden, und in einem Krieg weit weg von ihrem eigenen Land, lassen sich Lords Zeit, sobald ihr Trupp stark genug ist. Sie bleiben einige Tage zu Hause, immer am selben Ort, reiten dann ihr Land ab und gehen danach zu einem Turnier oder besuchen einen Freund. Das endet sofort, wenn ein Ort Hilfe braucht, eine Armee ruft oder das Essen ausgeht. Mit der Mod Dramalord kann ein Freund oder Geliebter auch dich besuchen, wenn du in einer Stadt oder Burg seines Reichs bleibst. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_Wy5dKp1" text="Lords fragen, was sie tun" />
+		<string id="CAI_m8XsBn4" text="Fügt Gesprächen mit Lords, die einen Trupp anführen, die Frage 'Was tust du gerade?' hinzu. Freunde und Lords deines Reichs erzählen dir alles, Fremde nur wenig. Feinde und Lords, die dich nicht mögen, kann man nicht fragen. [Standard: aktiviert]" />
+		<string id="CAI_Ut3gFx9" text="Grund: Ruhige Zeiten, sie erholen sich zu Hause." />
+		<string id="CAI_e7JrMc2" text="Grund: Sie sehen in ihrem eigenen Dorf nach dem Rechten." />
+		<string id="CAI_Ns4hQv6" text="Grund: das Turnier in {PLACE}." />
+		<string id="CAI_z1PkYw5" text="Grund: ein Besuch bei {LORD}." />
+		<string id="CAI_Ob9cTd7" text="Grund: Ruhige Zeiten, sie erholen sich in einer befreundeten Stadt." />
+		<string id="CAI_Rt5vHj2" text="Was macht Ihr zurzeit?" />
+		<string id="CAI_a4LpXc8" text="Wir marschieren auf {PLACE} und wollen es einnehmen." />
+		<string id="CAI_Gk9wSz3" text="Wir belagern {PLACE}." />
+		<string id="CAI_n6QyDb1" text="Ich will {PLACE} plündern." />
+		<string id="CAI_Vf2mTe7" text="{PLACE} wird angegriffen. Ich eile zu Hilfe." />
+		<string id="CAI_u3BxRk5" text="Wir haben {PLACE} gerade erst eingenommen. Ich bleibe, damit wir es auch behalten." />
+		<string id="CAI_Jd8nWq4" text="Mein Trupp hat schon bessere Tage gesehen. Ich suche Männer, Vorräte und etwas Ruhe." />
+		<string id="CAI_i5ZgPv9" text="Ich bin hinter diesem Trupp her: {ENEMY}." />
+		<string id="CAI_Ex1cYu6" text="Ich sammle eine Armee. Wir brechen auf, sobald alle hier sind." />
+		<string id="CAI_o7KsNh2" text="Ich reite mit der Armee von {LORD}." />
+		<string id="CAI_Mb4tFl8" text="Ich reite mit Euch, wie Ihr sehr wohl wisst." />
+		<string id="CAI_y9RdVw3" text="Ich bin hier in {PLACE} zu Hause und kümmere mich um meine Angelegenheiten." />
+		<string id="CAI_Pc6hJx1" text="Ich bin auf dem Heimweg nach {PLACE}." />
+		<string id="CAI_q2TzGm5" text="Ich sehe in {PLACE} nach dem Rechten. Die Leute dort sollen ihre Herrschaft ab und zu zu Gesicht bekommen." />
+		<string id="CAI_Lh8bEs7" text="Ich reite um {PLACE} herum und halte die Straßen sicher." />
+		<string id="CAI_w3NkCy4" text="In {PLACE} gibt es ein Turnier, das will ich nicht verpassen." />
+		<string id="CAI_Dz5pUr9" text="Ich bin nach {PLACE} gekommen, um Euch zu besuchen." />
+		<string id="CAI_f1XvQa6" text="Ich besuche {LORD} in {PLACE}." />
+		<string id="CAI_Sj7gMt2" text="Ich gönne mir ein paar ruhige Tage in {PLACE}." />
+		<string id="CAI_b8WcHn4" text="Wir brauchen Vorräte, also kaufe ich welche in {PLACE}." />
+		<string id="CAI_Yk2rLd8" text="Ich bin auf dem Weg nach {PLACE}." />
+		<string id="CAI_t6FqZe3" text="Im Moment nichts Besonderes." />
+		<string id="CAI_Aw9sBp1" text="Ich bleibe bis morgen." />
+		<string id="CAI_h4JmVx7" text="Ich bleibe noch etwa {DAYS} Tage." />
+		<string id="CAI_Kn3yTg5" text="Ein Tag noch, dann reicht es." />
+		<string id="CAI_r8DcPw2" text="Das dauert noch etwa {DAYS} Tage." />
+		<string id="CAI_Fu1kXs9" text="Danach geht es nach Hause, nach {PLACE}." />
+		<string id="CAI_v5HzRb6" text="Danach reite ich durch mein Land." />
+		<string id="CAI_Qm7eGj4" text="Danach suche ich mir ein Turnier oder besuche Freunde." />
+		<string id="CAI_c2NtLy8" text="Danach geht es nach {PLACE}." />
+		<string id="CAI_Zx6wKf3" text="Es ist Krieg. Mehr werdet Ihr von mir nicht hören." />
+		<string id="CAI_j9PbUd1" text="Ich bin auf Reisen. Wohin, ist meine Sache." />
+		<string id="CAI_Hs4vCq7" text="Ich ruhe mich aus, mehr nicht." />
+		<string id="CAI_l3TgMr5" text="Ich halte die Straßen sicher." />
+		<string id="CAI_Bt8xWn2" text="Nichts, was Euch interessieren würde." />
 	</strings>
 </base>

@@ -7,6 +7,7 @@ using HarvestAndProduction.Behaviors;
 using HarvestAndProduction.PartyComponents;
 using HarvestAndProduction.Patches;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.CampaignBehaviors.AiBehaviors;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.CampaignSystem.Party;
@@ -44,6 +45,10 @@ internal static partial class Program
             Near(0.36f, BreakInRules.Chance(BreakInTie.Friend, 50, 0, 1f), "relation 50");
             Near(0.48f, BreakInRules.Chance(BreakInTie.Friend, 75, 0, 1f), "relation 75");
             Near(0.85f, BreakInRules.Chance(BreakInTie.Owner, -50, 0, 1f), "in his own clan the relation does not matter");
+            Near(0.5f, BreakInRules.Chance(BreakInTie.Owner, 0, 0, 0.3f, isLastStand: true), "last stand, hopeless");
+            Near(0.675f, BreakInRules.Chance(BreakInTie.Owner, 0, 0, 0.75f, isLastStand: true), "last stand, middle");
+            Near(0.85f, BreakInRules.Chance(BreakInTie.Owner, 0, 0, 1f, isLastStand: true), "last stand, good");
+            Near(0.1f, BreakInRules.Chance(BreakInTie.Family, 0, 0, 0.3f, isLastStand: true), "last stand, family as always");
             float brave = BreakInRules.Chance(BreakInTie.Owner, 0, 2, 0.75f), cautious = BreakInRules.Chance(BreakInTie.Owner, 0, -2, 0.75f);
             True(brave > 0.55f && cautious < 0.45f, $"brave {brave:0.00}, cautious {cautious:0.00}");
         });
@@ -82,7 +87,9 @@ internal static partial class Program
             Judged(BreakInAnswer.TooFewMen, lastStand with { HealthyMen = 39 }, "last stand: too few men");
             Judged(BreakInAnswer.TooLate, lastStand with { RideHours = 20f, ArrivalHour = 60f }, "last stand: too late");
             Judged(BreakInAnswer.HoldsAlready, lastStand with { OddsWithout = 1.3f }, "last stand: it holds");
-            Judged(BreakInAnswer.TooRisky, lastStand with { Dice = 0.75f }, "last stand: his dice");
+            Judged(BreakInAnswer.Goes, lastStand with { Dice = 0.49f, OddsWith = 0.3f }, "last stand: hopeless, but he has nothing to lose");
+            Judged(BreakInAnswer.TooRisky, lastStand with { Dice = 0.51f, OddsWith = 0.3f }, "last stand: his dice");
+            Judged(BreakInAnswer.TooRisky, GoodCase with { Dice = 0.49f, OddsWith = 0.3f }, "no last stand: too risky");
         });
 
         Run("break-in: walls, losses, food as in the game", () =>
@@ -287,6 +294,58 @@ internal static partial class Program
                 Think(lord, Defend(place, 1f));
                 Us.Leader = before;
                 True(BreakIns.TargetOf(lord) == place == goes, $"{who}, {places} places left: goes {goes}");
+            }
+        });
+
+        Run("rebels without a kingdom defend their only town, too", () =>
+        {
+            foreach ((string what, bool isLucky, bool isOn, bool isKingdom, bool goes, int asked) in new[]
+            {
+                ("good dice", true, true, false, true, 1), ("bad dice", false, true, false, false, 1),
+                ("switched off", true, false, false, false, 0), ("a kingdom has the game's own offers", true, true, true, false, 0),
+            })
+            {
+                Reset();
+                ModSettings.HelpBesieged = isOn;
+                Kingdom rebels = new() { Name = "Rebels", IsKingdomFaction = isKingdom };
+                rebels.Enemies.Add(Them);
+                Them.Enemies.Add(rebels);
+                MobileParty lord = Lord(rebels);
+                rebels.Leader = lord.LeaderHero;
+                Settlement town = Fort("Town", rebels, isTown: true), village = Village("Village", rebels);
+                ((MBList<Town>)rebels.Fiefs).Add(town.Town);
+                town.Distance = 10f * HourOfMarch;
+                lord.Position = new CampaignVec2(50f, 0f);
+                AiMilitaryBehavior.Offers = [Defend(town, 0.01f)];
+                AiMilitaryBehavior.Asked = 0;
+
+                Think(lord, Patrol(village, 1.5f));
+                Is(lord, AiBehavior.PatrolAroundPoint, village);
+                Equal(0, AiMilitaryBehavior.Asked, $"{what}: no siege, no question");
+
+                lord.MemberRoster.AddToCounts(CharacterObject.Recruit, 150); // 250 men: only a last stand has no limit
+                Besiege(town, Army400());
+                if (isLucky) Lucky(lord, town);
+                else Unlucky(lord, town);
+                Wait(6);
+                Think(lord, Patrol(village, 1.5f));
+                Equal(asked, AiMilitaryBehavior.Asked, $"{what}: asked");
+                if (!goes)
+                {
+                    Is(lord, AiBehavior.PatrolAroundPoint, village);
+                    continue;
+                }
+
+                Is(lord, AiBehavior.DefendSettlement, town);
+                Wait(6);
+                Think(lord, Patrol(village, 1.5f));
+                Is(lord, AiBehavior.DefendSettlement, town);
+                True(lord.Ai.AttackInitiative < 1f, "does not run into the besiegers");
+                lord.Position = town.GatePosition;
+                _keeper.TickPartialHourlyAi(lord);
+                True(lord.CurrentSettlement == town, "breaks in");
+                Think(lord, Visit(village, 1f));
+                Equal(2, AiMilitaryBehavior.Asked, "inside nobody asks any more");
             }
         });
 
@@ -533,6 +592,24 @@ internal static partial class Program
             lord.Food = -20f;
             food.HourlyTickSettlement(place);
             Near(87f, place.Town.FoodStocks, "switched off");
+        });
+
+        Run("besieged places leave the feeding to the other mod", () =>
+        {
+            foreach (bool isTown in new[] { false, true })
+            {
+                HarvestApi.Connect();
+                Settlement place = Fort("Home" + isTown, Us, isTown: isTown);
+                MobileParty lord = Lord();
+                lord.Food = 1f;
+                place.Parties.Add(lord);
+                Besiege(place, Army400());
+                new SiegeFoodKeeper().HourlyTickSettlement(place);
+                Near(1f, lord.Food, isTown ? "town" : "castle");
+                HarvestApi.Clear();
+                new SiegeFoodKeeper().HourlyTickSettlement(place);
+                Near(5f, lord.Food, isTown ? "town, without it" : "castle, without it");
+            }
         });
 
         Run("besiegers who wait give relief more time", () =>
@@ -818,6 +895,7 @@ internal static partial class Program
         ModSettings.BreakInMaxMen = 200;
         if (_isPart8) Us.Fiefs = Places(3); // no last stand
         BreakIns.Clear();
+        AiMilitaryBehavior.Offers = [];
         HarvestApi.Clear();
         SiegeStarveOutPatch.Waits = false;
         SiegeStarveOutPatch.BreachDays = float.MaxValue;

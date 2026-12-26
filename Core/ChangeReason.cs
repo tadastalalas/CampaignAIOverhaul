@@ -19,6 +19,7 @@ internal enum ChangeReason
     WarDuty,
     ClearlyBetter,
     CallsArmy,
+    CalmIsOver,
     OtherMod,
 }
 

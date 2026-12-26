@@ -32,6 +32,22 @@ internal sealed class LordPlan
 
     internal void EndRecovery() => RecoveryHour = null;
 
+    // What he does in calm times. Null = he has none.
+    internal CalmPlan? Calm { get; set; }
+
+    // He had to break off to look after his party and goes on with this one.
+    internal CalmStep? NextCalmStep { get; set; }
+
+    // The save was loaded a moment ago and he has decided nothing since: his order shows what he was doing.
+    internal bool IsLoaded { get; set; }
+
+    internal void ForgetCalm()
+    {
+        Calm = null;
+        NextCalmStep = null;
+        IsLoaded = false;
+    }
+
     // Results of his last decision.
     internal ChangeReason Reason { get; set; }
     internal bool IsPausing { get; set; }

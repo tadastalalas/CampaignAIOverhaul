@@ -21,15 +21,17 @@ internal static class BreakInRules
         if (one.OddsWithout >= Balance.BreakIn.HoldsOdds && one.FoodDaysWithout >= Balance.BreakIn.HoldsFoodDays) return BreakInAnswer.HoldsAlready;
         if (!one.IsLastStand && one.LordsAhead >= Balance.BreakIn.MaxParties) return BreakInAnswer.EnoughOthers;
         if (one.Tie == BreakInTie.Friend && one.FoodDays < Balance.BreakIn.FriendFoodDays) return BreakInAnswer.TooLittleFood;
-        return one.IsOnHisWay || one.Dice < Chance(one.Tie, one.Relation, one.Valor, one.OddsWith) ? BreakInAnswer.Goes : BreakInAnswer.TooRisky;
+        return one.IsOnHisWay || one.Dice < Chance(one) ? BreakInAnswer.Goes : BreakInAnswer.TooRisky;
     }
 
-    internal static float Chance(BreakInTie tie, int relation, int valor, float odds)
+    internal static float Chance(in BreakInCase one) => Chance(one.Tie, one.Relation, one.Valor, one.OddsWith, one.IsLastStand);
+
+    internal static float Chance(BreakInTie tie, int relation, int valor, float odds, bool isLastStand = false)
     {
         (float bad, float good) = tie switch
         {
             BreakInTie.CloseKinInside => (Balance.BreakIn.CloseKinBadChance, Balance.BreakIn.CloseKinGoodChance),
-            BreakInTie.Owner => (Balance.BreakIn.OwnerBadChance, Balance.BreakIn.OwnerGoodChance),
+            BreakInTie.Owner => (isLastStand ? Balance.BreakIn.LastStandBadChance : Balance.BreakIn.OwnerBadChance, Balance.BreakIn.OwnerGoodChance),
             BreakInTie.Family => (Balance.BreakIn.FamilyBadChance, Balance.BreakIn.FamilyGoodChance),
             BreakInTie.Friend => (Balance.BreakIn.FriendBadChance, Balance.BreakIn.FriendGoodChance),
             _ => (0f, 0f),

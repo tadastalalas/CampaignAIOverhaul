@@ -14,6 +14,9 @@ internal static class BellumApi
     private const string ApiType = "BellumCivile.BellumIntegration";
     private const string ClientsType = "BellumCivile.Behaviors.ClientKingdomBehavior";
 
+    private const string LordshipsType = "BellumCivile.Behaviors.LordshipBehavior";
+    private const string LordshipVillageCall = "GetLordshipVillage";
+
     private static readonly List<string> MissingCalls = new();
 
     private static Func<Hero, object?>? _getHostageStatus;
@@ -22,6 +25,7 @@ internal static class BellumApi
     private static Func<Kingdom, bool>? _isTemporaryWarRealm;
     private static Func<Kingdom, Kingdom?>? _getParentRealm;
     private static Func<Kingdom, Kingdom?>? _getSuzerain;
+    private static Func<Hero, Settlement?>? _getLordshipVillage;
     private static Func<Kingdom, Hero?>? _getRealmHeir;
     private static Func<Kingdom, bool?>? _controlsFeudTargets;
     private static Func<Kingdom, IReadOnlyList<Settlement>?>? _getFeudTargets;
@@ -44,10 +48,10 @@ internal static class BellumApi
     internal static void Connect()
     {
         Type? api = Find();
-        Connect(api, api?.Assembly.GetType(ClientsType, throwOnError: false));
+        Connect(api, api?.Assembly.GetType(ClientsType, throwOnError: false), api?.Assembly.GetType(LordshipsType, throwOnError: false));
     }
 
-    internal static void Connect(Type? api, Type? clients = null)
+    internal static void Connect(Type? api, Type? clients = null, Type? lordships = null)
     {
         MissingCalls.Clear();
         IsPresent = api != null;
@@ -59,6 +63,7 @@ internal static class BellumApi
         _isTemporaryWarRealm = Bind<Func<Kingdom, bool>>(api, "IsTemporaryWarRealm");
         _getParentRealm = Bind<Func<Kingdom, Kingdom?>>(api, "GetParentRealm");
         _getSuzerain = BindSuzerain(api, clients);
+        _getLordshipVillage = BindLordshipVillage(api, lordships);
         _getRealmHeir = Bind<Func<Kingdom, Hero?>>(api, "GetRealmHeir");
         _controlsFeudTargets = Bind<Func<Kingdom, bool?>>(api, "ControlsFeudTargets");
         _getFeudTargets = Bind<Func<Kingdom, IReadOnlyList<Settlement>?>>(api, "GetFeudTargets");
@@ -84,6 +89,9 @@ internal static class BellumApi
 
     // Null: no client kingdom.
     internal static Kingdom? GetSuzerain(Kingdom realm) => Ask(ref _getSuzerain, "GetSuzerain", realm);
+
+    // The village this lord was given in person. Null: none.
+    internal static Settlement? GetLordshipVillage(Hero lord) => Ask(ref _getLordshipVillage, LordshipVillageCall, lord);
 
     internal static Hero? GetRealmHeir(Kingdom realm) => Ask(ref _getRealmHeir, "GetRealmHeir", realm);
 
@@ -141,6 +149,24 @@ internal static class BellumApi
 
         // The instance is a new one in every campaign.
         return realm => instance.GetValue(null) is { } behavior ? (Kingdom?)method.Invoke(behavior, new object[] { realm }) : null;
+    }
+
+    // TODO-CAI: no official call for this yet either, only for the village of the player. So: LordshipBehavior.GetGrant(lord)?.Village.
+    // Once BellumIntegration.GetLordshipVillage exists: a normal Bind, and remove LordshipsType.
+    private static Func<Hero, Settlement?>? BindLordshipVillage(Type? api, Type? lordships)
+    {
+        if (api == null) return null;
+        if (Find<Func<Hero, Settlement?>>(api, LordshipVillageCall) is { } official) return official;
+        PropertyInfo? instance = lordships?.GetProperty("Instance", BindingFlags.Public | BindingFlags.Static);
+        MethodInfo? method = lordships?.GetMethod("GetGrant", new[] { typeof(Hero) });
+        FieldInfo? village = method?.ReturnType.GetField("Village");
+        if (instance == null || method is not { IsStatic: false } || village?.FieldType != typeof(Settlement))
+        {
+            MissingCalls.Add(LordshipVillageCall);
+            return null;
+        }
+
+        return lord => instance.GetValue(null) is { } behavior && method.Invoke(behavior, new object[] { lord }) is { } grant ? (Settlement?)village.GetValue(grant) : null;
     }
 
     private static TCall? Bind<TCall>(Type? api, string name) where TCall : Delegate

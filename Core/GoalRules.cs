@@ -94,7 +94,7 @@ internal static class GoalRules
         contest.Goal != GoalKind.Visit || contest.OnlyOtherHelps || contest.OtherScore >= contest.GoalScore * NeededFactor(contest);
 
     // How many times the goal's score the other option needs.
-    private static float NeededFactor(in GoalContest contest)
+    internal static float NeededFactor(in GoalContest contest)
     {
         // Calculating lords stick to a plan, impulsive ones drop it sooner.
         if (contest.Other != GoalKind.Chase) return Balance.Goals.ClearlyBetterFactor * (1f + TraitShift(contest.Calculating));

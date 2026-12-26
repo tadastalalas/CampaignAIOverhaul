@@ -69,11 +69,19 @@ internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool RaidsFollowCharacter { get; set; } = ModConfiguration.RaidsFollowCharacterDefault;
 
-    [SettingPropertyBool(Texts.Ids.ShowReasons, Order = 12, RequireRestart = false, HintText = Texts.Ids.ShowReasonsHint)]
+    [SettingPropertyBool(Texts.Ids.CalmTimes, Order = 12, RequireRestart = false, HintText = Texts.Ids.CalmTimesHint)]
+    [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
+    public bool CalmTimes { get; set; } = ModConfiguration.CalmTimesDefault;
+
+    [SettingPropertyBool(Texts.Ids.AskLords, Order = 13, RequireRestart = false, HintText = Texts.Ids.AskLordsHint)]
+    [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
+    public bool AskLords { get; set; } = ModConfiguration.AskLordsDefault;
+
+    [SettingPropertyBool(Texts.Ids.ShowReasons, Order = 14, RequireRestart = false, HintText = Texts.Ids.ShowReasonsHint)]
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool ShowReasons { get; set; } = ModConfiguration.ShowReasonsDefault;
 
-    [SettingPropertyBool(Texts.Ids.OtherModsInfluence, Order = 13, RequireRestart = false, HintText = Texts.Ids.OtherModsInfluenceHint)]
+    [SettingPropertyBool(Texts.Ids.OtherModsInfluence, Order = 15, RequireRestart = false, HintText = Texts.Ids.OtherModsInfluenceHint)]
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool OtherModsInfluence { get; set; } = ModConfiguration.OtherModsInfluenceDefault;
 

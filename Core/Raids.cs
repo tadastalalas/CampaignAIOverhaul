@@ -66,6 +66,23 @@ internal static class Raids
         return hours <= Balance.Raids.HelpHours;
     }
 
+    // Enough others of his side are on their way to this raided village, or fight there already. The game offers its defence to everybody all
+    // the same, so two dozen lords would ride out for a few bandits.
+    internal static bool HasEnoughHelp(MobileParty lord, Settlement village)
+    {
+        if (village.IsUnderSiege || village.LastAttackerParty is not { IsActive: true } raider) return false;
+        float needed = LordParties.StrengthOf(raider) * Balance.Raids.EnoughHelpRatio;
+        MBReadOnlyList<WarPartyComponent> parties = lord.MapFaction.WarPartyComponents;
+        for (int i = 0; i < parties.Count && needed > 0f; i++)
+        {
+            MobileParty other = parties[i].MobileParty;
+            if (other == lord || !other.IsActive || other.AttachedTo != null) continue;
+            if (Reliefs.IsHeadingTo(other, village) || other.MapEvent?.MapEventSettlement == village) needed -= LordParties.StrengthOf(other);
+        }
+
+        return needed <= 0f;
+    }
+
     // army = the leader. What he does already comes first, then what holds him back.
     // against = the strength around the raider.
     internal static RaidAnswer AnswerOf(MobileParty army, MobileParty raider, Settlement village, float against)

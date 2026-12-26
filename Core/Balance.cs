@@ -107,6 +107,11 @@ internal static class Balance
         // (changed by the leader's character).
         internal const float TurnBackWorthRatio = 2f;
 
+        // How eager a defender is to attack and to avoid others on his way, for this long after every decision (game, AiMilitaryBehavior).
+        internal const float DefenderAttackInitiative = 0.33f;
+        internal const float DefenderAvoidInitiative = 1f;
+        internal const float DefenderInitiativeHours = 2f;
+
         // Attackers compare the help a place would get with what it takes to beat them (EnoughRatio). Up to the first share they do
         // not mind, from the second one on the siege score gets the factor, even steps in between.
         internal const float HarmlessHelpShare = 0.8f;
@@ -121,7 +126,7 @@ internal static class Balance
         // Single parties per siege.
         internal const int MaxParties = 2;
 
-        // With this many towns and castles left or fewer, a realm makes its last stand: no limit of parties or men for its AI lords.
+        // With this many towns and castles left or fewer, a realm (rebels, too) makes its last stand: no limit of parties or men for its AI lords.
         internal const int LastPlaces = 2;
 
         // He sets out only when he can be there within this time after the start of the siege. Later the storm has often begun.
@@ -153,6 +158,9 @@ internal static class Balance
         internal const float CloseKinGoodChance = 0.95f;
         internal const float OwnerBadChance = 0.15f;
         internal const float OwnerGoodChance = 0.85f;
+
+        // In a last stand the owner's clan and the ruler have nothing left to lose.
+        internal const float LastStandBadChance = 0.5f;
         internal const float FamilyBadChance = 0.1f;
         internal const float FamilyGoodChance = 0.75f;
         internal const float FriendBadChance = 0.03f;
@@ -276,6 +284,55 @@ internal static class Balance
         internal const float MaxDays = 14f;
     }
 
+    // Lords with nothing urgent. The days at home and on patrol are changed by the lord's courage.
+    internal static class Calm
+    {
+        internal const float HomeMinDays = 3f;
+        internal const float HomeMaxDays = 5f;
+        internal const float PatrolMinDays = 3f;
+        internal const float PatrolMaxDays = 5f;
+        internal const float OutingMinDays = 2f;
+        internal const float OutingMaxDays = 4f;
+
+        // With less food he does something for a shorter time, but not shorter than this.
+        internal const float ShortestDays = 1f;
+
+        // On a patrol he goes on to another place after this time.
+        internal const float LegMinDays = 1f;
+        internal const float LegMaxDays = 2f;
+
+        // The kept option gets at least this score. Under 1 the game rolls dice whether it follows it.
+        internal const float WinningScore = 1.1f;
+
+        // How far away a friend, a friendly town or a market may be.
+        internal const float VisitWayHours = 48f;
+
+        // With this relation or a better one lords visit each other.
+        internal const int FriendRelation = 20;
+
+        // Guests on their way or there, per host.
+        internal const int GuestsOfLord = 3;
+        internal const int GuestsOfPlayer = 2;
+
+        // You must have been in the town or castle this long.
+        internal const float PlayerStayHours = 24f;
+
+        // A tournament instead of a visit, when both are possible (changed by courage and generosity).
+        internal const float TournamentChance = 0.5f;
+
+        // Lords per tournament. It has to end within this time and be this close, for the last lord about half as close.
+        internal const int TournamentLords = 6;
+        internal const float TournamentWaitHours = 96f;
+        internal const float TournamentWayHours = 36f;
+        internal const float CrowdShift = 0.5f;
+
+        // Until this long before its end he rides around the town.
+        internal const float TournamentArriveHours = 24f;
+
+        // Every lord decides within this time after loading. Who is new to us later has just set out.
+        internal const float LoadedHours = 6f;
+    }
+
     // New lord parties: beaten lords who return, new adults, heirs.
     internal static class Returns
     {
@@ -378,8 +435,21 @@ internal static class Balance
         internal const float HelpHours = 3f;
         internal const float HelpRatio = 1.2f;
 
+        // A lord in calm times does not ride to a raid when others with this many times the raider's strength do. Some come too late.
+        internal const float EnoughHelpRatio = 2f;
+
         // Friends of the raider count within this many times the distance at which parties join a battle.
         internal const float FriendRadiusFactor = 2f;
+    }
+
+    // The question "What are you doing?".
+    internal static class Talk
+    {
+        // With this relation to you or a worse one a lord does not answer at all.
+        internal const int DislikeRelation = -10;
+
+        // With this one or a better one he tells everything, like the lords of your own realm.
+        internal const int FriendRelation = 20;
     }
 
     // What the tooltip calls a reason.

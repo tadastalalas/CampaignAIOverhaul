@@ -20,6 +20,7 @@ internal sealed class CastleKeeper : CampaignEventReceiver
     private readonly CastleLog _log = new();
     private readonly List<(MobileParty Party, int Men)> _givers = new();
     private bool _isBroken;
+    private bool _isLogBroken;
 
     public override void OnSessionStart(CampaignGameStarter campaignGameStarter)
     {
@@ -59,7 +60,7 @@ internal sealed class CastleKeeper : CampaignEventReceiver
     public override void OnSettlementEntered(MobileParty party, Settlement settlement, Hero hero)
     {
         if (_isBroken || party == null) return;
-        if (ModSettings.LoggingEnabled) _log.NoteEntering(party, settlement, CampaignTime.Now.ToHours);
+        NoteEntering(party, settlement);
         if (!NewCastles.WasTakenWithin(settlement, Balance.Castles.EntryHours)) return;
         try
         {
@@ -80,7 +81,7 @@ internal sealed class CastleKeeper : CampaignEventReceiver
     // The rest is only for the log.
     public override void OnSiegeEventStarted(SiegeEvent siegeEvent)
     {
-        if (_isBroken || !ModSettings.LoggingEnabled) return;
+        if (_isBroken || _isLogBroken || !ModSettings.LoggingEnabled) return;
         try
         {
             MobileParty? leader = siegeEvent.BesiegerCamp.LeaderParty;
@@ -89,13 +90,21 @@ internal sealed class CastleKeeper : CampaignEventReceiver
         }
         catch (Exception ex)
         {
-            TurnOff(ex);
+            TurnOffLog(ex);
         }
     }
 
     public override void OnSettlementLeft(MobileParty party, Settlement settlement)
     {
-        if (!_isBroken && party != null && ModSettings.LoggingEnabled) _log.AddLeaving(party, settlement, CampaignTime.Now.ToHours);
+        if (_isBroken || _isLogBroken || party == null || !ModSettings.LoggingEnabled) return;
+        try
+        {
+            _log.AddLeaving(party, settlement, CampaignTime.Now.ToHours);
+        }
+        catch (Exception ex)
+        {
+            TurnOffLog(ex);
+        }
     }
 
     public override void OnPartyRemoved(PartyBase party)
@@ -105,7 +114,28 @@ internal sealed class CastleKeeper : CampaignEventReceiver
 
     public override void DailyTick()
     {
-        if (!_isBroken && ModSettings.LoggingEnabled) _log.EndDay(ModSettings.SecureCastles, CampaignTime.Now.ToHours);
+        if (_isBroken || _isLogBroken || !ModSettings.LoggingEnabled) return;
+        try
+        {
+            _log.EndDay(ModSettings.SecureCastles, CampaignTime.Now.ToHours);
+        }
+        catch (Exception ex)
+        {
+            TurnOffLog(ex);
+        }
+    }
+
+    private void NoteEntering(MobileParty party, Settlement settlement)
+    {
+        if (_isLogBroken || !ModSettings.LoggingEnabled) return;
+        try
+        {
+            _log.NoteEntering(party, settlement, CampaignTime.Now.ToHours);
+        }
+        catch (Exception ex)
+        {
+            TurnOffLog(ex);
+        }
     }
 
     private void TopUp(MobileParty garrison, Settlement settlement, MobileParty leader, in GarrisonLimits limits)
@@ -192,6 +222,13 @@ internal sealed class CastleKeeper : CampaignEventReceiver
 
     private static bool IsBetterGuard(CharacterObject troop, CharacterObject other) =>
         troop.TroopWage < other.TroopWage || (troop.TroopWage == other.TroopWage && troop.IsRanged && !other.IsRanged);
+
+    // Only the log. The rest goes on.
+    private void TurnOffLog(Exception ex)
+    {
+        _isLogBroken = true;
+        CaiLog.Error("The castle log is turned off for this session. Everything else goes on.", ex);
+    }
 
     // Never take the game down: without new places there is no stay and no top-up.
     private void TurnOff(Exception ex)

@@ -68,5 +68,49 @@
 		<string id="CAI_Lv2xHt6" text="Lords follow love and hatred" />
 		<string id="CAI_s9EbKc3" text="Only works with the mod Dramalord. Lords treat lovers, betrothed and secret spouses like a wife or husband: they free them, and break into a besieged place for them. Friends count, too. A lord who deeply resents someone does not free him, does not help his besieged places and does not march in one army with him. Rulers, family and the own clan are exceptions. A lord who hates you cannot be called to your army, unless you rule. Parties of your own clan are not affected. [Default: enabled]" />
 		<string id="CAI_Zn7uYf4" text="{LORD} hates you and will not join your army." />
+		<string id="CAI_Cw6tLm3" text="Lords enjoy calm times" />
+		<string id="CAI_h2VqRz8" text="In peace, and in a war far away from their own land, lords take their time once their party is strong enough. They stay at home for some days, always in the same place, then ride around their land, then go to a tournament or visit a friend. It ends at once when a place needs help, an army calls or their food runs out. With the mod Dramalord, a friend or lover may also visit you when you stay in a town or castle of their realm. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_Wy5dKp1" text="Ask lords what they are doing" />
+		<string id="CAI_m8XsBn4" text="Adds the question 'What are you doing at the moment?' to conversations with lords who lead a party. Friends and lords of your realm tell you everything, strangers only a little. Enemies and lords who dislike you cannot be asked. [Default: enabled]" />
+		<string id="CAI_Ut3gFx9" text="Reason: calm times, so they rest at home." />
+		<string id="CAI_e7JrMc2" text="Reason: they look after their own village." />
+		<string id="CAI_Ns4hQv6" text="Reason: the tournament in {PLACE}." />
+		<string id="CAI_z1PkYw5" text="Reason: a visit to {LORD}." />
+		<string id="CAI_Ob9cTd7" text="Reason: calm times, so they rest in a friendly town." />
+		<string id="CAI_Rt5vHj2" text="What are you doing at the moment?" />
+		<string id="CAI_a4LpXc8" text="We are marching on {PLACE}, and we mean to take it." />
+		<string id="CAI_Gk9wSz3" text="We are laying siege to {PLACE}." />
+		<string id="CAI_n6QyDb1" text="I am going to raid {PLACE}." />
+		<string id="CAI_Vf2mTe7" text="{PLACE} is under attack. I am riding to its aid." />
+		<string id="CAI_u3BxRk5" text="We have only just taken {PLACE}. I am staying to make sure we keep it." />
+		<string id="CAI_Jd8nWq4" text="My party has seen better days. I am looking for men, food and some rest." />
+		<string id="CAI_i5ZgPv9" text="I am after this party: {ENEMY}." />
+		<string id="CAI_Ex1cYu6" text="I am gathering an army. We set out when everybody is here." />
+		<string id="CAI_o7KsNh2" text="I am riding with the army of {LORD}." />
+		<string id="CAI_Mb4tFl8" text="I am riding with you, as you well know." />
+		<string id="CAI_y9RdVw3" text="I am at home here in {PLACE}, looking after my affairs." />
+		<string id="CAI_Pc6hJx1" text="I am on my way home to {PLACE}." />
+		<string id="CAI_q2TzGm5" text="I am looking after {PLACE}. The people there should see their lord now and then." />
+		<string id="CAI_Lh8bEs7" text="I am riding around {PLACE} to keep the roads safe." />
+		<string id="CAI_w3NkCy4" text="There is a tournament in {PLACE}, and I do not want to miss it." />
+		<string id="CAI_Dz5pUr9" text="I have come to see you in {PLACE}." />
+		<string id="CAI_f1XvQa6" text="I am visiting {LORD} in {PLACE}." />
+		<string id="CAI_Sj7gMt2" text="I am taking a few quiet days in {PLACE}." />
+		<string id="CAI_b8WcHn4" text="We need food, so I am going to buy some in {PLACE}." />
+		<string id="CAI_Yk2rLd8" text="I am on my way to {PLACE}." />
+		<string id="CAI_t6FqZe3" text="Nothing in particular at the moment." />
+		<string id="CAI_Aw9sBp1" text="I will stay until tomorrow." />
+		<string id="CAI_h4JmVx7" text="I will stay for about {DAYS} more days." />
+		<string id="CAI_Kn3yTg5" text="One more day of that is enough." />
+		<string id="CAI_r8DcPw2" text="That will take me about {DAYS} more days." />
+		<string id="CAI_Fu1kXs9" text="After that I am going home to {PLACE}." />
+		<string id="CAI_v5HzRb6" text="After that I will ride around my land." />
+		<string id="CAI_Qm7eGj4" text="After that I will look for a tournament or visit a friend." />
+		<string id="CAI_c2NtLy8" text="After that I am going to {PLACE}." />
+		<string id="CAI_Zx6wKf3" text="There is a war. More than that you will not hear from me." />
+		<string id="CAI_j9PbUd1" text="I am traveling. Where to is my own business." />
+		<string id="CAI_Hs4vCq7" text="I am resting, nothing more." />
+		<string id="CAI_l3TgMr5" text="I am keeping the roads safe." />
+		<string id="CAI_Bt8xWn2" text="Nothing that would interest you." />
 	</strings>
 </base>

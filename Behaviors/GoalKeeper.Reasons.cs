@@ -33,6 +33,15 @@ internal sealed partial class GoalKeeper
         return order.Serves(goal) || IsDone(lord, goal) ? default : new LordReason(ReasonKind.NextGoal, goal.Target);
     }
 
+    // For the question "What are you doing?".
+    internal LordAnswer AnswerOf(MobileParty party)
+    {
+        LordPlan? plan = SteeredPlanOf(party);
+        LordAnswer answer = LordTalk.AnswerOf(party, plan);
+        if (answer.Next != TalkNext.None || plan?.Goal is not { } goal || LordOrder.Of(party).Serves(goal.Order) || IsDone(party, goal.Order)) return answer;
+        return answer with { Next = TalkNext.Goal, NextPlace = goal.Order.Target };
+    }
+
     // For the API: what he is after, also while he runs an errand or goes ashore. Without a goal it is his present order. default = nothing.
     internal LordOrder GoalOf(MobileParty lord)
     {

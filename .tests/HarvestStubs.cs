@@ -8,11 +8,12 @@ namespace HarvestAndProduction.Behaviors
 {
     public class LordCastleResupplyBehavior { }
 
-    public static class TownFoodEconomyBehavior
+    public class TownFoodEconomyBehavior
     {
         internal static float Market;
         internal static bool Fails;
         public static float EstimateMarketFoodReserves(Settlement settlement) => Fails ? throw new InvalidOperationException("market") : Market;
+        private void OnDailyTickSettlement(Settlement settlement) { } // new in v1.7.8: feeds the parties in castles
     }
 }
 

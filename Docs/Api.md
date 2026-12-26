@@ -26,6 +26,7 @@ The lords still decide for themselves: there are no direct orders.
 
 Reasons: `CaptiveThere`, `CaptiveWithThem`, `Revenge`, `DisputedPlace`, `WarAim`, `ClanClaim`, `AgainstRebels`, `MainEnemy`, `OwnPlaceInDanger`, `EnoughHelp`,
 `BreaksIn`, `BadRelations`, `CruelCharacter`, `RichVillage`, `Recovering`, `Securing`, `OtherMod` (a mod that uses this API), `NextGoal`.
+Since v1.5.7.1, when nothing is urgent: `AtHome`, `OwnVillage` (looks after his village), `Tournament`, `Visiting` (a friend), `Resting` (in a friendly town).
 New ones may come, so treat a name you do not know like "some reason".
 
 ## Influence
@@ -51,6 +52,7 @@ Whenever a lord decides, we ask your `factor` about every place he could go to: 
 - Not influenced: parties of the player's clan, quest parties, armies that are still gathering, armies with a royal order of Bellum Civile, chases, and a siege, raid or battle he is already in.
 - Not made less attractive: saving a besieged place of his own clan or one of a private feud (Bellum Civile), a visit when he is beaten, short of food or has many wounded, and the present target or goal of an army on the march (you can still forbid it, but not while the army is at sea).
 - Calls for help and break-ins into besieged places go first, whatever you answer.
+- A lord with nothing urgent rests at home, rides around his land and visits friends in turn (the setting "Lords enjoy calm times"). Your answers about visits and patrols do not change that. A siege, raid or defense you make attractive still ends it when it becomes his best option.
 - A ban does not count when it would leave him nothing at all to do.
 - The player can turn all of this off with the setting "Other mods may influence lords". Reading always works.
 

@@ -15,6 +15,7 @@ internal static class HarvestApi
     private const string RationsType = "HarvestAndProduction.Behaviors.LordCastleResupplyBehavior";
     private const string MarketType = "HarvestAndProduction.Behaviors.TownFoodEconomyBehavior";
     private const string MarketMethod = "EstimateMarketFoodReserves";
+    private const string CastleRationsMethod = "OnDailyTickSettlement";
     private const string StarveOutType = "HarvestAndProduction.Patches.SiegeStarveOutPatch";
     private const string StarveOutMethod = "Postfix";
     private const string BreachMethod = "EstimateDaysToNextBreach";
@@ -24,6 +25,7 @@ internal static class HarvestApi
     private delegate void StormCheck(BesiegerCamp camp, ref bool isReady);
 
     private static bool _isPresent;
+    private static bool _isFeedingCastles;
     private static Func<Settlement, float>? _marketFood;
     private static StormCheck? _stormCheck;
     private static Func<BesiegerCamp, Settlement, float>? _breachDays;
@@ -40,6 +42,7 @@ internal static class HarvestApi
             Assembly mod = assemblies[i];
             if (mod.GetType(RationsType, throwOnError: false) == null) continue;
             _isPresent = true;
+            _isFeedingCastles = mod.GetType(MarketType, throwOnError: false)?.GetMethod(CastleRationsMethod, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic) != null;
             _marketFood = Find<Func<Settlement, float>>(mod, MarketType, MarketMethod);
             _stormCheck = Find<StormCheck>(mod, StarveOutType, StarveOutMethod);
             _breachDays = Find<Func<BesiegerCamp, Settlement, float>>(mod, StarveOutType, BreachMethod);
@@ -53,6 +56,7 @@ internal static class HarvestApi
     internal static void Clear()
     {
         _isPresent = false;
+        _isFeedingCastles = false;
         _marketFood = null;
         _stormCheck = null;
         _breachDays = null;
@@ -60,8 +64,9 @@ internal static class HarvestApi
         _townSuppliers = null;
     }
 
-    // It already feeds everybody inside a besieged town, but nobody in castles: it does so once a day for every town.
-    internal static bool IsFeedingLordsIn(Settlement place) => _isPresent && place.IsTown;
+    // It already feeds everybody inside a besieged place, once a day. In castles only since v1.7.8: before, it asked for that at an event
+    // the game raises for towns only.
+    internal static bool IsFeedingLordsIn(Settlement place) => place.IsTown ? _isPresent : _isFeedingCastles;
 
     // Suppliers of a castle or town. It is their HomeSettlement.
     internal static bool AreSuppliers(MobileParty party) =>

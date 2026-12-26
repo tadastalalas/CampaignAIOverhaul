@@ -62,6 +62,7 @@ namespace TaleWorlds.CampaignSystem.CharacterDevelopment
         public static TraitObject Valor { get; } = new();
         public static TraitObject Honor { get; } = new();
         public static TraitObject Mercy { get; } = new();
+        public static TraitObject Generosity { get; } = new();
     }
 
     public class SkillEffect { }
@@ -77,6 +78,28 @@ namespace TaleWorlds.Localization
         private readonly string _value;
         public TextObject(string value = "") => _value = value;
         public override string ToString() => _value;
+    }
+
+    public static class MBTextManager
+    {
+        public static readonly Dictionary<string, string> Variables = new();
+        public static void SetTextVariable(string variableName, string text, bool sendClients = false) => Variables[variableName] = text;
+    }
+}
+
+namespace TaleWorlds.CampaignSystem.TournamentGames
+{
+    public class TournamentGame
+    {
+        public Settlements.Town Town;
+        public CampaignTime CreationTime = CampaignTime.Now;
+        public int RemoveTournamentAfterDays = 15;
+    }
+
+    public class TournamentManager
+    {
+        public readonly List<TournamentGame> Games = new();
+        public TournamentGame GetTournamentGame(Settlements.Town town) => Games.Find(game => game.Town == town);
     }
 }
 
@@ -307,7 +330,12 @@ namespace TaleWorlds.CampaignSystem.Party
     public struct PartyTemplateStack { public CharacterObject Character; public int MinValue, MaxValue; }
     public class PartyTemplateObject { public MBList<PartyTemplateStack> Stacks = new(); }
 
-    public class MobilePartyAi { public bool IsDisabled, DoNotMakeNewDecisions, RethinkAtNextHourlyTick; }
+    public class MobilePartyAi
+    {
+        public bool IsDisabled, DoNotMakeNewDecisions, RethinkAtNextHourlyTick;
+        public float AttackInitiative = 1f;
+        public void SetInitiative(float attackInitiative, float avoidInitiative, float hoursUntilReset) => AttackInitiative = attackInitiative;
+    }
 
     public class MobileParty : Map.IMapPoint
     {
@@ -570,6 +598,23 @@ namespace TaleWorlds.CampaignSystem.LogEntries
     public class LogEntryHistory { public MBReadOnlyList<LogEntry> GameActionLogs = new MBList<LogEntry>(); }
 }
 
+namespace TaleWorlds.CampaignSystem.CampaignBehaviors.AiBehaviors
+{
+    // The game makes these offers for all attacked places of the faction.
+    public class AiMilitaryBehavior
+    {
+        public static (AIBehaviorData, float)[] Offers = Array.Empty<(AIBehaviorData, float)>();
+        public static int Asked;
+
+        public void FindBestTargetAndItsValueForFaction(Army.ArmyTypes missionType, PartyThinkParams p, float ourStrength)
+        {
+            if (missionType != Army.ArmyTypes.Defender) throw new InvalidOperationException("only defense");
+            Asked++;
+            foreach ((AIBehaviorData, float) offer in Offers) p.AddBehaviorScore(offer);
+        }
+    }
+}
+
 namespace TaleWorlds.CampaignSystem.Actions
 {
     public enum EndCaptivityDetail { Ransom, ReleasedAfterPeace, ReleasedAfterBattle, ReleasedAfterEscape, ReleasedByChoice, Death, ReleasedByCompensation }
@@ -761,7 +806,8 @@ namespace TaleWorlds.CampaignSystem
         public MBReadOnlyList<Settlements.Town> Fiefs = new MBList<Settlements.Town>();
         public string Name = "clan", StringId = "clan";
         public int Tier;
-        public bool IsMinorFaction, IsRebelClan;
+        public bool IsMinorFaction, IsRebelClan, IsUnderMercenaryService;
+        public Settlement HomeSettlement;
         public Kingdom Kingdom;
         public CharacterObject BasicTroop;
         public PartyTemplateObject DefaultPartyTemplate;
@@ -782,17 +828,21 @@ namespace TaleWorlds.CampaignSystem
         public PartyBase PartyBelongedToAsPrisoner;
         public bool IsPrisoner => PartyBelongedToAsPrisoner != null;
         public static MBReadOnlyList<Hero> AllAliveHeroes = new MBList<Hero>();
-        public bool IsLord = true, IsAlive = true;
+        public bool IsLord = true, IsAlive = true, IsChild;
+        public static Hero OneToOneConversationHero;
+        public Settlement HomeSettlement, StayingInSettlement;
+        public float PassedTimeAtHomeSettlement;
+        public Settlement CurrentSettlement => PartyBelongedTo != null ? PartyBelongedTo.CurrentSettlement : StayingInSettlement;
         public Hero Father, Mother, Spouse;
         public CampaignTime CaptivityStartTime;
         public CampaignVec2 GetCampaignPosition() => PartyBelongedToAsPrisoner.Settlement?.GatePosition ?? PartyBelongedToAsPrisoner.MobileParty.Position;
         public string Name;
         public Clan Clan;
         public IFaction MapFaction;
-        public int Calculating, Valor, Honor, Mercy, Gold = 60000;
+        public int Calculating, Valor, Honor, Mercy, Generosity, Gold = 60000;
         public bool CanDonateTroopsToGarrison = true;
         public readonly Dictionary<Hero, int> Relations = new();
-        public int GetTraitLevel(TraitObject trait) => trait == DefaultTraits.Calculating ? Calculating : trait == DefaultTraits.Valor ? Valor : trait == DefaultTraits.Mercy ? Mercy : Honor;
+        public int GetTraitLevel(TraitObject trait) => trait == DefaultTraits.Calculating ? Calculating : trait == DefaultTraits.Valor ? Valor : trait == DefaultTraits.Mercy ? Mercy : trait == DefaultTraits.Generosity ? Generosity : Honor;
         // The bare number of these two, in the game mostly 0. The mod has to ask the DiplomacyModel, so whoever asks here gets nonsense.
         public int GetRelation(Hero other) => 7777;
     }
@@ -846,10 +896,17 @@ namespace TaleWorlds.CampaignSystem
         public float EstimatedAverageLordPartySpeed = 3.36f, AverageWage = 5f;
         public GameModels Models = new();
         public LogEntryHistory LogEntryHistory = new();
+        public TournamentGames.TournamentManager TournamentManager = new();
+        public T GetCampaignBehavior<T>() where T : new() => new();
         public float GetAverageDistanceBetweenClosestTwoTownsWithNavigationType(MobileParty.NavigationType type) => 50f;
     }
 
-    public class CampaignGameStarter { }
+    public class CampaignGameStarter
+    {
+        public readonly Dictionary<string, (string From, string To, string Text, Func<bool> Condition)> Lines = new();
+        public void AddPlayerLine(string id, string inputToken, string outputToken, string text, Func<bool> condition, Action consequence) => Lines[id] = (inputToken, outputToken, text, condition);
+        public void AddDialogLine(string id, string inputToken, string outputToken, string text, Func<bool> condition, Action consequence) => Lines[id] = (inputToken, outputToken, text, condition);
+    }
 
     public class CampaignEventDispatcher
     {
@@ -949,6 +1006,8 @@ namespace CampaignAIOverhaul.Core
         internal static bool FreeCaptives = true;
         internal static bool TakeRevenge = true;
         internal static bool RaidsFollowCharacter = true;
+        internal static bool CalmTimes = true;
+        internal static bool AskLords = true;
         internal static bool ShowReasons = true;
         internal static bool OtherModsInfluence = true;
         internal static bool FollowWarAims = true;
@@ -962,6 +1021,10 @@ namespace CampaignAIOverhaul.Core
     internal static class Texts
     {
         internal static TaleWorlds.Localization.TextObject HatesYou(Hero lord) => new($"{lord.Name} hates you");
+
+        internal static string ForAnswer(in LordAnswer answer, bool isOpen) => $"{(isOpen ? "open" : "vague")} {answer.Topic}";
+
+        internal static class Ids { internal const string AskPlans = "What are you doing?"; }
 
         internal static TaleWorlds.Localization.TextObject ForReason(in LordReason reason) =>
             reason.Kind == ReasonKind.None ? null : new TaleWorlds.Localization.TextObject(reason.Text == null ? $"{reason.Kind}" : $"{reason.Kind} {reason.Text}");

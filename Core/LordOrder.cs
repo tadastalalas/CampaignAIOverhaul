@@ -30,6 +30,11 @@ internal readonly struct LordOrder
     internal static LordOrder Of(in AIBehaviorData option) =>
         new(KindOf(option.AiBehavior), option.Party as Settlement, option.IsTargetingPort, option.NavigationType);
 
+    internal static LordOrder Visit(Settlement place) => new(GoalKind.Visit, place, false, MobileParty.NavigationType.None);
+
+    // By land.
+    internal static LordOrder Patrol(Settlement place) => new(GoalKind.Patrol, place, false, MobileParty.NavigationType.None);
+
     // Not an order of the game: stay in this place.
     internal static LordOrder Secure(Settlement place) => new(GoalKind.Secure, place, false, MobileParty.NavigationType.None);
 

@@ -1,6 +1,7 @@
 ﻿using System;
 using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.CampaignBehaviors.AiBehaviors;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.CampaignSystem.Party;
@@ -12,6 +13,7 @@ namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Lords help besieged places: who is called drops his goal, the army turns back from the walls or stops gathering, beaten lords help first | gate: setting:HelpBesieged
 // CAI-FEATURE: Lords help besieged places: a battle at the walls sends no helper home | gate: setting:HelpBesieged
+// CAI-FEATURE: Lords help besieged places: rebels and other clans without a kingdom defend their own places, too | gate: setting:HelpBesieged
 internal sealed partial class GoalKeeper
 {
     // Whoever starts a battle at a place becomes its attacker (MapEvent.Initialize). When that is one of the helpers, the game sees no
@@ -53,6 +55,29 @@ internal sealed partial class GoalKeeper
         {
             TurnOff(ex);
         }
+    }
+
+    // Rebels hold their town as a clan of their own, and the game offers only the lords of kingdoms to defend anything (AiMilitaryBehavior.
+    // AiHourlyTick). So they would ride around their besieged town until it falls. Here the game itself is asked for the missing offers, with
+    // its own ways and scores. From then on they are lords like all others.
+    private static void OfferOwnDefense(MobileParty party, PartyThinkParams options)
+    {
+        if (!ModSettings.HelpBesieged || options.DoNotChangeBehavior || party.MapFaction.IsKingdomFaction || party.CurrentSettlement is { IsUnderSiege: true }) return;
+        if (!IsAnyBesieged(party.MapFaction.Fiefs) || Campaign.Current.GetCampaignBehavior<AiMilitaryBehavior>() is not { } military) return;
+
+        // As the game does it for everybody else who defends: he does not run into the besiegers.
+        if (party.DefaultBehavior == AiBehavior.DefendSettlement) party.Ai.SetInitiative(Balance.Relief.DefenderAttackInitiative, Balance.Relief.DefenderAvoidInitiative, Balance.Relief.DefenderInitiativeHours);
+        military.FindBestTargetAndItsValueForFaction(Army.ArmyTypes.Defender, options, party.GetTotalLandStrengthWithFollowers());
+    }
+
+    private static bool IsAnyBesieged(MBReadOnlyList<Town> fiefs)
+    {
+        for (int i = 0; i < fiefs.Count; i++)
+        {
+            if (fiefs[i].Settlement.IsUnderSiege) return true;
+        }
+
+        return false;
     }
 
     // A besieged place of his realm that all together can save.

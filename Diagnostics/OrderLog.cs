@@ -26,7 +26,7 @@ internal sealed class OrderLog
             _finished++;
             result = "finished";
         }
-        else if (plan.Reason is ChangeReason.NotOffered or ChangeReason.None or ChangeReason.Hopeless or ChangeReason.Recovers)
+        else if (plan.Reason is ChangeReason.NotOffered or ChangeReason.None or ChangeReason.Hopeless or ChangeReason.Recovers or ChangeReason.CalmIsOver)
         {
             _stopped++;
             result = "stopped by events";
@@ -72,7 +72,7 @@ internal sealed class OrderLog
         _ => $"{order.Kind.ToString().ToLowerInvariant()} {order.Target?.Name}",
     };
 
-    private static string Describe(ChangeReason reason) => reason switch
+    internal static string Describe(ChangeReason reason) => reason switch
     {
         ChangeReason.None => "game event",
         ChangeReason.GameChoice => "game's choice",
@@ -90,6 +90,7 @@ internal sealed class OrderLog
         ChangeReason.WarDuty => "war duty",
         ChangeReason.ClearlyBetter => "clearly better",
         ChangeReason.CallsArmy => "calls an army",
+        ChangeReason.CalmIsOver => "calm times are over",
         ChangeReason.OtherMod => "another mod",
         _ => reason.ToString(),
     };

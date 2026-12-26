@@ -68,5 +68,49 @@
 		<string id="CAI_Lv2xHt6" text="Les seigneurs suivent l'amour et la haine" />
 		<string id="CAI_s9EbKc3" text="Ne fonctionne qu'avec le mod Dramalord. Les seigneurs traitent leurs amants, fiancés et conjoints secrets comme un époux ou une épouse : ils les libèrent et forcent l'entrée d'un lieu assiégé pour eux. Les amis comptent aussi. Un seigneur qui éprouve un profond ressentiment envers quelqu'un ne le libère pas, n'aide pas ses lieux assiégés et ne marche pas dans la même armée que lui. Les souverains, la famille et le propre clan font exception. Un seigneur qui vous hait ne peut pas être appelé dans votre armée, sauf si vous régnez. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
 		<string id="CAI_Zn7uYf4" text="{LORD} vous hait et ne rejoindra pas votre armée." />
+		<string id="CAI_Cw6tLm3" text="Les seigneurs profitent des temps calmes" />
+		<string id="CAI_h2VqRz8" text="En paix, et lors d'une guerre loin de leurs propres terres, les seigneurs prennent leur temps dès que leur groupe est assez fort. Ils restent chez eux quelques jours, toujours au même endroit, puis parcourent leurs terres, puis vont à un tournoi ou rendent visite à un ami. Cela s'arrête aussitôt quand un lieu a besoin d'aide, qu'une armée les appelle ou que la nourriture manque. Avec le mod Dramalord, un ami ou un amant peut aussi vous rendre visite quand vous restez dans une ville ou un château de son royaume. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_Wy5dKp1" text="Demander aux seigneurs ce qu'ils font" />
+		<string id="CAI_m8XsBn4" text="Ajoute la question « Que faites-vous en ce moment ? » aux conversations avec les seigneurs qui mènent un groupe. Les amis et les seigneurs de votre royaume vous disent tout, les inconnus très peu. On ne peut pas interroger les ennemis ni les seigneurs qui ne vous aiment pas. [Par défaut : activé]" />
+		<string id="CAI_Ut3gFx9" text="Raison : les temps sont calmes, repos à la maison." />
+		<string id="CAI_e7JrMc2" text="Raison : une visite de leur propre village." />
+		<string id="CAI_Ns4hQv6" text="Raison : le tournoi à {PLACE}." />
+		<string id="CAI_z1PkYw5" text="Raison : une visite à {LORD}." />
+		<string id="CAI_Ob9cTd7" text="Raison : les temps sont calmes, repos dans une ville amie." />
+		<string id="CAI_Rt5vHj2" text="Que faites-vous en ce moment ?" />
+		<string id="CAI_a4LpXc8" text="Nous marchons sur {PLACE}, et nous comptons bien nous en emparer." />
+		<string id="CAI_Gk9wSz3" text="Nous assiégeons {PLACE}." />
+		<string id="CAI_n6QyDb1" text="Je vais piller {PLACE}." />
+		<string id="CAI_Vf2mTe7" text="{PLACE} subit une attaque. Je me porte à son secours." />
+		<string id="CAI_u3BxRk5" text="Nous venons tout juste de prendre {PLACE}. Je reste pour m'assurer que nous la gardions." />
+		<string id="CAI_Jd8nWq4" text="Ma troupe a connu des jours meilleurs. Je cherche des hommes, des vivres et un peu de repos." />
+		<string id="CAI_i5ZgPv9" text="Je poursuis cette troupe : {ENEMY}." />
+		<string id="CAI_Ex1cYu6" text="Je rassemble une armée. Nous partirons quand tout le monde sera là." />
+		<string id="CAI_o7KsNh2" text="Je chevauche avec l'armée que mène {LORD}." />
+		<string id="CAI_Mb4tFl8" text="Je chevauche avec vous, comme vous le savez bien." />
+		<string id="CAI_y9RdVw3" text="Je suis chez moi, ici à {PLACE}, et je m'occupe de mes affaires." />
+		<string id="CAI_Pc6hJx1" text="Je rentre chez moi, à {PLACE}." />
+		<string id="CAI_q2TzGm5" text="Je veille sur {PLACE}. Il est bon que les gens y voient leur seigneur de temps à autre." />
+		<string id="CAI_Lh8bEs7" text="Je patrouille autour de {PLACE} pour garder les routes sûres." />
+		<string id="CAI_w3NkCy4" text="Il y a un tournoi à {PLACE}, et je ne veux pas le manquer." />
+		<string id="CAI_Dz5pUr9" text="Je viens vous voir à {PLACE}." />
+		<string id="CAI_f1XvQa6" text="Je rends visite à {LORD}, à {PLACE}." />
+		<string id="CAI_Sj7gMt2" text="Je passe quelques jours tranquilles à {PLACE}." />
+		<string id="CAI_b8WcHn4" text="Il nous faut des vivres, je vais donc en acheter à {PLACE}." />
+		<string id="CAI_Yk2rLd8" text="Je suis en route vers {PLACE}." />
+		<string id="CAI_t6FqZe3" text="Rien de particulier en ce moment." />
+		<string id="CAI_Aw9sBp1" text="Je reste jusqu'à demain." />
+		<string id="CAI_h4JmVx7" text="Je reste encore {DAYS} jours environ." />
+		<string id="CAI_Kn3yTg5" text="Encore un jour et ce sera assez." />
+		<string id="CAI_r8DcPw2" text="Cela me prendra encore {DAYS} jours environ." />
+		<string id="CAI_Fu1kXs9" text="Ensuite, je rentre chez moi, à {PLACE}." />
+		<string id="CAI_v5HzRb6" text="Ensuite, je ferai le tour de mes terres." />
+		<string id="CAI_Qm7eGj4" text="Ensuite, je chercherai un tournoi ou je rendrai visite à des amis." />
+		<string id="CAI_c2NtLy8" text="Ensuite, je vais à {PLACE}." />
+		<string id="CAI_Zx6wKf3" text="C'est la guerre. Vous n'en saurez pas davantage de ma part." />
+		<string id="CAI_j9PbUd1" text="Je voyage. Ma destination ne regarde que moi." />
+		<string id="CAI_Hs4vCq7" text="Je me repose, rien de plus." />
+		<string id="CAI_l3TgMr5" text="Je veille à la sûreté des routes." />
+		<string id="CAI_Bt8xWn2" text="Rien qui puisse vous intéresser." />
 	</strings>
 </base>

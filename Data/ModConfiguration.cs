@@ -17,6 +17,8 @@ public class ModConfiguration
     public const bool FreeCaptivesDefault = true;
     public const bool TakeRevengeDefault = true;
     public const bool RaidsFollowCharacterDefault = true;
+    public const bool CalmTimesDefault = true;
+    public const bool AskLordsDefault = true;
     public const bool ShowReasonsDefault = true;
     public const bool OtherModsInfluenceDefault = true;
     public const bool FollowWarAimsDefault = true;
@@ -48,6 +50,8 @@ public class ModConfiguration
         public bool FreeCaptives { get; set; } = FreeCaptivesDefault;
         public bool TakeRevenge { get; set; } = TakeRevengeDefault;
         public bool RaidsFollowCharacter { get; set; } = RaidsFollowCharacterDefault;
+        public bool CalmTimes { get; set; } = CalmTimesDefault;
+        public bool AskLords { get; set; } = AskLordsDefault;
         public bool ShowReasons { get; set; } = ShowReasonsDefault;
         public bool OtherModsInfluence { get; set; } = OtherModsInfluenceDefault;
     }

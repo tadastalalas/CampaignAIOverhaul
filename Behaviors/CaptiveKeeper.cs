@@ -17,6 +17,7 @@ internal sealed class CaptiveKeeper : CampaignEventReceiver
     private readonly CaptiveLog _log = new();
     private bool _hasReviewed;
     private bool _isBroken;
+    private bool _isLogBroken;
 
     public override void OnSessionStart(CampaignGameStarter campaignGameStarter)
     {
@@ -90,11 +91,21 @@ internal sealed class CaptiveKeeper : CampaignEventReceiver
             if (!_hasReviewed) ReviewHostages();
             _hasReviewed = true;
             Captives.RemoveFreed();
-            if (ModSettings.LoggingEnabled) _log.NotePlaces();
         }
         catch (Exception ex)
         {
             TurnOff(ex);
+            return;
+        }
+
+        if (_isLogBroken || !ModSettings.LoggingEnabled) return;
+        try
+        {
+            _log.NotePlaces();
+        }
+        catch (Exception ex)
+        {
+            TurnOffLog(ex);
         }
     }
 
@@ -105,18 +116,28 @@ internal sealed class CaptiveKeeper : CampaignEventReceiver
         {
             Captives.Restore(); // other mods may take captives without telling
             ReviewHostages();
-            if (ModSettings.LoggingEnabled) _log.EndDay();
         }
         catch (Exception ex)
         {
             TurnOff(ex);
+            return;
+        }
+
+        if (_isLogBroken || !ModSettings.LoggingEnabled) return;
+        try
+        {
+            _log.EndDay();
+        }
+        catch (Exception ex)
+        {
+            TurnOffLog(ex);
         }
     }
 
     // The rest is only for the log. It counts the same way with the settings off.
     public override void TickPartialHourlyAi(MobileParty party)
     {
-        if (_isBroken || !ModSettings.LoggingEnabled) return;
+        if (_isBroken || _isLogBroken || !ModSettings.LoggingEnabled) return;
         try
         {
             bool isChasing = party.DefaultBehavior == AiBehavior.GoAroundParty && party.TargetParty != null && LordParties.DecidesForHimself(party);
@@ -124,20 +145,20 @@ internal sealed class CaptiveKeeper : CampaignEventReceiver
         }
         catch (Exception ex)
         {
-            TurnOff(ex);
+            TurnOffLog(ex);
         }
     }
 
     public override void OnSiegeEventStarted(SiegeEvent siegeEvent)
     {
-        if (_isBroken || !ModSettings.LoggingEnabled) return;
+        if (_isBroken || _isLogBroken || !ModSettings.LoggingEnabled) return;
         try
         {
             if (siegeEvent.BesiegerCamp.LeaderParty is { } leader && LordParties.DecidesForHimself(leader)) _log.AddSiege(leader, siegeEvent.BesiegedSettlement);
         }
         catch (Exception ex)
         {
-            TurnOff(ex);
+            TurnOffLog(ex);
         }
     }
 
@@ -171,6 +192,13 @@ internal sealed class CaptiveKeeper : CampaignEventReceiver
     {
         Captives.Remove(hostage);
         if (ModSettings.LoggingEnabled) _log.AddHostage(hostage);
+    }
+
+    // Only the log. The rest goes on.
+    private void TurnOffLog(Exception ex)
+    {
+        _isLogBroken = true;
+        CaiLog.Error("The captive log is turned off for this session. Everything else goes on.", ex);
     }
 
     // Never take the game down: nobody is captive and nobody wants revenge.

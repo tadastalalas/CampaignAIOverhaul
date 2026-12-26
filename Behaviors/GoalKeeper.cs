@@ -17,7 +17,8 @@ namespace CampaignAIOverhaul.Behaviors;
 // - The game calls the listeners of an event newest first, so a mod's AiHourlyTickEvent listener runs before the game has
 //   added its options. Receivers run after all listeners.
 // - A behavior always writes an entry into the save, a receiver writes nothing.
-// It never gives orders. It only changes the scores of the options the game itself offers. Four things more: an army that is called away
+// It never gives orders. It only changes the scores of the options the game itself offers. Five things more: a clan without a kingdom gets
+// the offer to defend its own places, which the game makes only to kingdoms, an army that is called away
 // from a siege leaves its camp a moment before the game would do it, one that helped before it was complete goes on gathering, during a
 // siege the besieger stays the attacker of the place (all in GoalKeeper.Help.cs), and a lord at the walls breaks in (GoalKeeper.BreakIn.cs).
 internal sealed partial class GoalKeeper : CampaignEventReceiver
@@ -26,6 +27,8 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
     private readonly OrderLog _log = new();
     private readonly SiegeLog _sieges;
     private bool _isBroken;
+    private bool _isDailyLogBroken;
+    private double? _firstHour; // of this session
 
     internal GoalKeeper(SiegeLog sieges)
     {
@@ -73,6 +76,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
         if (_isBroken || !_plans.TryGetValue(army.LeaderParty, out LordPlan plan)) return;
         plan.Reason = ChangeReason.CallsArmy;
         plan.DropGoals();
+        plan.ForgetCalm();
         if (plan.ArmyOrder.IsGoal) plan.Goal = new LordGoal(plan.ArmyOrder, CampaignTime.Now.ToHours);
     }
 
@@ -82,9 +86,11 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
         if (_isBroken || party == null) return;
         try
         {
+            if (party.IsMainParty) CalmTimes.NotePlayer(settlement);
             NoteWhoSailsIn(party, settlement);
             if (!_plans.TryGetValue(party, out LordPlan plan)) return;
             if (IsVisitTo(plan.Order, settlement)) plan.OrderReached = true;
+            plan.Calm?.Enter(settlement, CampaignTime.Now.ToHours);
             if (plan.Errand != null && IsVisitTo(plan.Errand.Order, settlement)) plan.EndErrand();
             if (plan.Goal != null && IsVisitTo(plan.Goal.Order, settlement)) plan.Goal = null;
 
@@ -107,17 +113,20 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
 
     public override void DailyTick()
     {
-        if (_isBroken || !ModSettings.LoggingEnabled) return;
+        if (_isBroken || _isDailyLogBroken || !ModSettings.LoggingEnabled) return;
         try
         {
             _log.EndDay(_plans.Count, ModSettings.KeepGoals);
             EndRecoveryDay();
+            EndCalmDay();
             _chases.EndDay();
             InfluenceLog.EndDay();
         }
         catch (Exception ex)
         {
-            TurnOff(ex);
+            // Only the log. The lords go on.
+            _isDailyLogBroken = true;
+            CaiLog.Error("The daily totals about the lords are turned off for this session. Everything else goes on.", ex);
         }
     }
 
@@ -138,6 +147,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
         }
 
         StayInNewCastle(party, plan, now);
+        OfferOwnDefense(party, options);
         if (!options.DoNotChangeBehavior) RuleOutForbidden(party, options);
         Recover(party, plan, options, now);
         ApplyInfluences(party, plan, options);
@@ -146,10 +156,17 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
         if (AnswersCall(party, plan, options))
         {
             BreakIns.GiveUp(party);
+            plan.ForgetCalm();
             return;
         }
 
-        if (GoesToBreakIn(party, plan, options)) return;
+        if (GoesToBreakIn(party, plan, options))
+        {
+            plan.ForgetCalm();
+            return;
+        }
+
+        if (LivesCalmly(party, plan, options, now)) return;
         if (!ModSettings.KeepGoals && !plan.IsSecuring)
         {
             plan.DropGoals();
@@ -181,6 +198,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
     private static void LeaveToOthers(LordPlan plan)
     {
         plan.DropGoals();
+        plan.ForgetCalm();
         plan.IsDirectedByOthers = true;
         plan.Reason = ChangeReason.OtherMod;
     }
@@ -219,7 +237,8 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
         if (_plans.TryGetValue(party, out LordPlan plan)) return plan;
 
         // New party or loaded save: he goes on with the order he has.
-        plan = new LordPlan(LordOrder.Of(party), now);
+        _firstHour ??= now;
+        plan = new LordPlan(LordOrder.Of(party), now) { IsLoaded = now - _firstHour <= Balance.Calm.LoadedHours };
         plan.OrderReached = party.CurrentSettlement != null && IsVisitTo(plan.Order, party.CurrentSettlement);
         if (plan.Order.IsGoal && !plan.OrderReached) plan.Goal = new LordGoal(plan.Order, now);
         _plans.Add(party, plan);

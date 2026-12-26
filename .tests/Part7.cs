@@ -43,7 +43,7 @@ internal static partial class Program
             Hero captive = Captured(Lord(Them));
             True(!Politics.IsHostage(captive) && Captives.All.Contains(captive), "a captive like before");
             _politics.HourlyTick();
-            Logged("Missing, the mod goes on without them: GetHostageStatus, IsTemporaryWarRealm");
+            Logged("Missing, the mod goes on without them: GetHostageStatus, IsTemporaryWarRealm, ");
         });
 
         Run("Bellum Civile: a call that fails is logged once and switches off only itself", () =>
@@ -199,7 +199,7 @@ internal static partial class Program
             True(Politics.RealmOf(client).Suzerain == Them, "the official call wins");
             True(!BellumApi.Missing.Contains("GetSuzerain"), "not missing");
 
-            BellumApi.Connect(typeof(Bellum));
+            BellumApi.Connect(typeof(Bellum), null, typeof(BellumLordships));
             Wait(1);
             True(Politics.RealmOf(client).Suzerain == null && BellumApi.Missing.Single() == "GetSuzerain", "neither: missing");
 
@@ -508,7 +508,7 @@ internal static partial class Program
         RunPart7Rules();
     }
 
-    private static void UseBellum() => BellumApi.Connect(typeof(Bellum), typeof(BellumClients));
+    private static void UseBellum() => BellumApi.Connect(typeof(Bellum), typeof(BellumClients), typeof(BellumLordships));
 
     private static Kingdom Client(string name, Kingdom suzerain, params Kingdom[] enemies)
     {
@@ -605,8 +605,23 @@ internal static partial class Program
         public Kingdom GetSuzerain(Kingdom client) => Fails ? throw new InvalidOperationException("test") : Suzerains.GetValueOrDefault(client);
     }
 
+    // Stands in for BellumCivile.Behaviors.LordshipBehavior and its PersonalLordshipRecord.
+    private sealed class BellumLordships
+    {
+        internal static readonly Dictionary<Hero, Settlement> Villages = new();
+
+        public sealed class Record { public Settlement Village; }
+
+        public static BellumLordships Instance { get; internal set; } = new();
+
+        public Record GetGrant(Hero hero) => Villages.TryGetValue(hero, out Settlement village) ? new Record { Village = village } : null;
+
+        public Record GetGrant(Settlement village) => throw new InvalidOperationException("the wrong one of the two");
+    }
+
     private static class NewBellum
     {
+        public static Settlement GetLordshipVillage(Hero lord) => null;
         public static Kingdom GetSuzerain(Kingdom realm) => Them;
     }
 

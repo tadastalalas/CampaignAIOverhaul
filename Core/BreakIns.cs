@@ -110,8 +110,8 @@ internal static class BreakIns
     private static bool IsRulerOrOwner(Hero lord, Settlement place) =>
         place.MapFaction?.Leader == lord || (lord.Clan != null && lord.Clan == place.OwnerClan);
 
-    // Without any place the game destroys a realm.
-    private static bool IsLastStand(Settlement place) => place.MapFaction is Kingdom realm && realm.Fiefs.Count <= Balance.BreakIn.LastPlaces;
+    // Without any place the game destroys a realm. Rebels hold their town as a clan of their own, without a kingdom.
+    private static bool IsLastStand(Settlement place) => place.MapFaction is { } realm && realm.Fiefs.Count <= Balance.BreakIn.LastPlaces;
 
     // To the leader of the owner clan. A friend of Dramalord, he or somebody inside, counts like a good relation at least.
     private static int RelationFor(Hero lord, Settlement place, BreakInTie tie)

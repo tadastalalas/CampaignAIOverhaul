@@ -34,7 +34,7 @@ internal static partial class Program
             Equal(7, Api.GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly).Length, "public calls");
             True(string.Join(",", Enum.GetValues<GoalKind>().Select(ApiNames.Of)) == ",Visit,Patrol,Raid,Siege,Defend,Chase,,Secure", "goals");
             True(string.Join(",", Enum.GetValues<ReasonKind>().Select(ApiNames.Of)) ==
-                 ",CaptiveThere,CaptiveWithThem,Revenge,DisputedPlace,WarAim,ClanClaim,AgainstRebels,MainEnemy,OwnPlaceInDanger,EnoughHelp,BreaksIn,BadRelations,CruelCharacter,RichVillage,Recovering,Securing,OtherMod,NextGoal", "reasons");
+                 ",CaptiveThere,CaptiveWithThem,Revenge,DisputedPlace,WarAim,ClanClaim,AgainstRebels,MainEnemy,OwnPlaceInDanger,EnoughHelp,BreaksIn,BadRelations,CruelCharacter,RichVillage,Recovering,Securing,AtHome,OwnVillage,Tournament,Visiting,Resting,OtherMod,NextGoal", "reasons");
         });
 
         Run("influence: one mod, several mods, limits", () =>

@@ -117,15 +117,42 @@ internal sealed class SiegeWatcher : CampaignEventReceiver
     public override void OnSiegeEventEnded(SiegeEvent siegeEvent)
     {
         Reliefs.Forget(siegeEvent.BesiegedSettlement);
-        _log.End(siegeEvent.BesiegedSettlement, CampaignTime.Now.ToHours);
+        if (_isBroken) return;
+        try
+        {
+            _log.End(siegeEvent.BesiegedSettlement, CampaignTime.Now.ToHours);
+        }
+        catch (Exception ex)
+        {
+            TurnOff(ex);
+        }
     }
 
     public override void OnSettlementOwnerChanged(Settlement settlement, bool openToClaim, Hero newOwner, Hero oldOwner, Hero capturerHero, ChangeOwnerOfSettlementAction.ChangeOwnerOfSettlementDetail detail)
     {
-        if (detail == ChangeOwnerOfSettlementAction.ChangeOwnerOfSettlementDetail.BySiege) _log.Fall(settlement, CampaignTime.Now.ToHours);
+        if (_isBroken || detail != ChangeOwnerOfSettlementAction.ChangeOwnerOfSettlementDetail.BySiege) return;
+        try
+        {
+            _log.Fall(settlement, CampaignTime.Now.ToHours);
+        }
+        catch (Exception ex)
+        {
+            TurnOff(ex);
+        }
     }
 
-    public override void HourlyTick() => _log.CloseHeld();
+    public override void HourlyTick()
+    {
+        if (_isBroken) return;
+        try
+        {
+            _log.CloseHeld();
+        }
+        catch (Exception ex)
+        {
+            TurnOff(ex);
+        }
+    }
 
     public override void DailyTick()
     {

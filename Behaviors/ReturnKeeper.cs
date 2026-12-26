@@ -25,6 +25,7 @@ internal sealed class ReturnKeeper : CampaignEventReceiver
     private double _newestHour;
 
     private bool _isBroken;
+    private bool _isLogBroken;
 
     public override void OnMobilePartyCreated(MobileParty party)
     {
@@ -68,7 +69,16 @@ internal sealed class ReturnKeeper : CampaignEventReceiver
 
     public override void DailyTick()
     {
-        if (ModSettings.LoggingEnabled) ReturnLog.EndDay();
+        if (_isLogBroken || !ModSettings.LoggingEnabled) return;
+        try
+        {
+            ReturnLog.EndDay();
+        }
+        catch (Exception ex)
+        {
+            _isLogBroken = true;
+            CaiLog.Error("The daily totals about new parties are turned off for this session. Everything else goes on.", ex);
+        }
     }
 
     // Bellum Civile names their parties "<clan>_<lord>_<day>_party_<number>" (DynamicMercenaryBandService).
