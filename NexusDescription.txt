@@ -53,8 +53,8 @@
 [color=#ffd966]   They lose men on the way in, as many as you would, and stay until the siege is over.[/color]
 [color=#93c47d]   Patrol parties try every night to slip back into their besieged home, [/color][color=#f6b26b]yours too.[/color]
 [color=#ffd966]   A besieged place feeds the parties inside from its stock when their own food runs out, [/color][color=#f6b26b]yours too.[/color]
-[color=#93c47d]   Break-ins are only for small parties, except for the ruler and the owner's clan. [/color][color=#f6b26b]The limit always counts for you, with your whole army.[/color]
-[color=#ffd966]   When a realm has only one or two towns and castles left, more than two parties may come, big ones too.[/color]
+[color=#93c47d]   Break-ins are only for small parties, except for the ruler and the owner's clan. [/color][color=#f6b26b]The same goes for you, with your whole army.[/color]
+[color=#ffd966]   When a realm has only one or two towns and castles left, more than two parties may come, big ones too, and the ruler defends them like his own.[/color]
 
 [color=#6fa8dc][size=3]Lords free captives[/size][/color]
 [color=#ffd966]   When their ruler, a relative or a friend is captured, lords nearby chase the captor.[/color]
@@ -169,7 +169,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 [color=#ffff00][size=4]Settings[/size][/color]
    Every blue heading under "Features", "With Bellum Civile" and "With Dramalord" is also the name of a setting, and all of them are [color=#6aa84f]on[/color] by default. Only these need a word more:
 [color=#ffd966]   Lords break into besieged places[/color] - only works together with "Lords help besieged places".
-[color=#ffd966]   Most men for a break-in[/color] - 50 to 1000, default [color=#93c47d]200[/color] (always limits you, even when lords do not break in)
+[color=#ffd966]   Most men for a break-in[/color] - 50 to 1000, default [color=#93c47d]200[/color] (counts for you too, even when lords do not break in)
 [color=#ffd966]   Logging for debugging[/color] - default [color=#e06666]off[/color]
 
 [color=#6fa8dc]   With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once.

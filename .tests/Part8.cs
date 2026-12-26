@@ -290,6 +290,36 @@ internal static partial class Program
             }
         });
 
+        Run("break-in: in a last stand the ruler counts like the owner", () =>
+        {
+            Drama();
+            Settlement place = Fort("Home", Us);
+            MobileParty lord = At(10f), stranger = At(10f);
+            lord.Position = new CampaignVec2(50f, 0f);
+            Hero before = Us.Leader;
+            Us.Leader = lord.LeaderHero;
+            Tied(BreakInTie.None, lord.LeaderHero, place, "the ruler, 3 places left");
+            Us.Fiefs = Places(2);
+            Tied(BreakInTie.Owner, lord.LeaderHero, place, "the ruler, 2 places left");
+            Tied(BreakInTie.None, stranger.LeaderHero, place, "another lord without a bond");
+            Hates(lord.LeaderHero, place.OwnerClan.Leader, 100);
+            Tied(BreakInTie.Owner, lord.LeaderHero, place, "the ruler, although he hates the owner");
+
+            Besiege(place, Army400());
+            Lucky(lord, place);
+            Think(lord, Defend(place, 1f));
+            True(BreakIns.TargetOf(lord) == place, "he rides there");
+            Us.Fiefs = Places(3);
+            lord.Position = place.GatePosition;
+            _keeper.TickPartialHourlyAi(lord);
+            True(lord.CurrentSettlement == null && BreakIns.TargetOf(lord) == null, "the realm has a third place again: he gives up");
+            Us.Fiefs = Places(2);
+            Think(lord, Defend(place, 1f));
+            _keeper.TickPartialHourlyAi(lord);
+            Us.Leader = before;
+            True(lord.CurrentSettlement == place, "he is inside");
+        });
+
         Run("break-in: relief first, also for one who is at the walls already", () =>
         {
             Settlement place = Fort("Home", Us);
@@ -738,7 +768,7 @@ internal static partial class Program
         Run("the player's limit for break-ins", () =>
         {
             MobileParty you = MobileParty.MainParty = Lord();
-            SiegeEvent siege = new();
+            SiegeEvent siege = new() { BesiegedSettlement = Fort("Home", Us) };
             True(!BreakIns.IsPlayerTooBig(siege), "100 men");
             you.MemberRoster.AddToCounts(CharacterObject.Recruit, 100);
             True(!BreakIns.IsPlayerTooBig(siege), "200 men");
@@ -754,6 +784,28 @@ internal static partial class Program
             True(BreakIns.IsPlayerTooBig(siege), "also when lords do not break in");
             you.Army.LeaderParty = second;
             True(!BreakIns.IsPlayerTooBig(siege), "in an army of somebody else only his own men count");
+        });
+
+        Run("the player's limit for break-ins: ruler, own place, last stand", () =>
+        {
+            Hero you = Hero.MainHero;
+            MobileParty.MainParty = Lord();
+            MobileParty.MainParty.MemberRoster.AddToCounts(CharacterObject.Recruit, 200);
+            Settlement place = Fort("Home", Us), foreign = Fort("Theirs", Them);
+            SiegeEvent siege = new() { BesiegedSettlement = place }, foreignSiege = new() { BesiegedSettlement = foreign };
+            you.MapFaction = Us;
+            True(BreakIns.IsPlayerTooBig(siege), "a vassal");
+            Hero before = Us.Leader;
+            Us.Leader = you;
+            True(!BreakIns.IsPlayerTooBig(siege), "the ruler");
+            Us.Leader = before;
+            you.Clan = place.OwnerClan;
+            True(!BreakIns.IsPlayerTooBig(siege), "a place of his clan");
+            you.Clan = new Clan();
+            (Us.Fiefs, Them.Fiefs) = (Places(2), Places(2));
+            True(!BreakIns.IsPlayerTooBig(siege), "a last stand");
+            True(BreakIns.IsPlayerTooBig(foreignSiege), "the last stand of another realm");
+            Them.Fiefs = new MBList<Town>();
         });
 
         _isPart8 = false;

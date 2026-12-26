@@ -321,6 +321,22 @@ internal static partial class Program
             Us.Leader = before;
         });
 
+        Run("hearts log: counts the feelings within a realm once a day", () =>
+        {
+            Drama();
+            Hero one = Lord().LeaderHero, two = Lord().LeaderHero, three = Lord().LeaderHero, enemy = Lord(Them).LeaderHero;
+            Bonded(one, three, BondType.Spouse);
+            (Us.AliveLords, Them.AliveLords) = (new MBList<Hero> { one, two, three }, new MBList<Hero> { enemy });
+            Bonded(one, two, BondType.Lover);
+            Bonded(two, three, BondType.Friend);
+            Bonded(one, enemy, BondType.Lover);
+            Hates(three, one, 70);
+            Hates(two, one, 49);
+            _politics.DailyTick();
+            Logged("[hearts] feelings within the realms: lovers 1, couples 1, friends 1, resentments from 50 on 1 (highest 70)");
+            Us.AliveLords = Them.AliveLords = new MBList<Hero>();
+        });
+
         Run("siege log: a place that surrenders", () =>
         {
             foreach ((bool surrenders, bool isYours, string word) in new[] { (true, false, "surrendered"), (false, false, "fell"), (true, true, "fell") })

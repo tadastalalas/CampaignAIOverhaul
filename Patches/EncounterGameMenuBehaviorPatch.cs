@@ -8,7 +8,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 
 namespace CampaignAIOverhaul.Patches;
 
-// CAI-FEATURE: Most men for a break-in, for the player too: by land | gate: setting:BreakInMaxMen | Postfix: greys out the option when his party or army is too big
+// CAI-FEATURE: Most men for a break-in, for the player too: by land | gate: setting:BreakInMaxMen | Postfix: greys out the option when his party or army is too big, not as ruler, at a place of his clan or in a last stand
 // The game asks both options and the attack on the besiegers with the same method, so the limit has to be set at each option.
 [HarmonyPatch(typeof(EncounterGameMenuBehavior), "break_in_to_help_defender_side_on_condition")]
 internal class EncounterGameMenuBehaviorBreakInPatch
@@ -35,7 +35,7 @@ internal class EncounterGameMenuBehaviorBreakInPatch
     }
 }
 
-// CAI-FEATURE: Most men for a break-in, for the player too: through a blockade | gate: setting:BreakInMaxMen | Postfix: greys out the option when his party or army is too big
+// CAI-FEATURE: Most men for a break-in, for the player too: through a blockade | gate: setting:BreakInMaxMen | Postfix: greys out the option when his party or army is too big, not as ruler, at a place of his clan or in a last stand
 [HarmonyPatch(typeof(EncounterGameMenuBehavior), "attack_blockade_besieger_side_break_in_on_condition")]
 internal class EncounterGameMenuBehaviorBlockadeBreakInPatch
 {

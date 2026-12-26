@@ -3,6 +3,7 @@ using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
+using TaleWorlds.Library;
 
 namespace CampaignAIOverhaul.Diagnostics;
 
@@ -79,6 +80,39 @@ internal static class HeartsLog
     internal static void EndDay()
     {
         CaiLog.Debug($"[hearts] {CampaignTime.Now} | love and hatred: {(ModSettings.LoveAndHatred ? "on" : "off")} | so far: loved captives to free {_lovedCaptives}, resented captives left {_leftCaptives}, went in for a loved one or friend {_breakIns}, resented owners not helped {_avoidedPlaces}, not called to an army {_notCalled}");
+        CaiLog.Debug($"[hearts] {CountFeelings()}");
+    }
+
+    // Tells "nothing decided yet" from "nothing is read". Only within a realm: nearly everything they decide is about their own people.
+    private static string CountFeelings()
+    {
+        int lovers = 0, couples = 0, friends = 0, resentments = 0, highest = 0;
+        MBReadOnlyList<Kingdom> realms = Kingdom.All;
+        for (int r = 0; r < realms.Count; r++)
+        {
+            MBReadOnlyList<Hero> lords = realms[r].AliveLords;
+            for (int i = 0; i < lords.Count; i++)
+            {
+                for (int j = i + 1; j < lords.Count; j++)
+                {
+                    BondKind bond = DramalordApi.BondOf(lords[i], lords[j]);
+                    if (bond is BondKind.Betrothed or BondKind.Spouse) couples++;
+                    else if (bond == BondKind.Lover) lovers++;
+                    else if (bond is BondKind.Friend or BondKind.FriendWithBenefits) friends++;
+                    AddResentment(lords[i], lords[j]);
+                    AddResentment(lords[j], lords[i]);
+                }
+            }
+        }
+
+        return $"feelings within the realms: lovers {lovers}, couples {couples}, friends {friends}, resentments from {Balance.Hearts.Resentment} on {resentments} (highest {highest})";
+
+        void AddResentment(Hero one, Hero other)
+        {
+            int resentment = DramalordApi.ResentmentOf(one, other);
+            if (resentment >= Balance.Hearts.Resentment) resentments++;
+            if (resentment > highest) highest = resentment;
+        }
     }
 
     private static bool IsNew(object one, object other)

@@ -53,7 +53,7 @@ internal static class BreakIns
     internal static BreakInTie TieOf(Hero lord, Settlement place)
     {
         Clan? owner = place.OwnerClan;
-        BreakInTie best = lord.Clan != null && lord.Clan == owner ? BreakInTie.Owner : BreakInTie.None;
+        BreakInTie best = (lord.Clan != null && lord.Clan == owner) || (place.MapFaction?.Leader == lord && IsLastStand(place)) ? BreakInTie.Owner : BreakInTie.None;
         for (int i = 0; i < place.Parties.Count && best != BreakInTie.CloseKinInside; i++) CompareInside(lord, place.Parties[i].LeaderHero, ref best);
         for (int i = 0; i < place.HeroesWithoutParty.Count && best != BreakInTie.CloseKinInside; i++) CompareInside(lord, place.HeroesWithoutParty[i], ref best);
         if (best > BreakInTie.Friend || owner == null) return best;
@@ -107,7 +107,6 @@ internal static class BreakIns
         };
     }
 
-    // TODO-CAI: a fixed limit is too simple, it may depend on the siege. See Docs\GoalsSpec.md, section 21.
     private static bool IsRulerOrOwner(Hero lord, Settlement place) =>
         place.MapFaction?.Leader == lord || (lord.Clan != null && lord.Clan == place.OwnerClan);
 
@@ -123,11 +122,14 @@ internal static class BreakIns
         return isForFriend ? Math.Max(relation, Balance.Hearts.FriendRelation) : relation;
     }
 
-    // The player and everybody who marches with him. Through an open port he sails in without a fight, then nothing limits him.
+    // The player and everybody who marches with him. The exceptions are those of the lords, but only in his own realm. Through an open port
+    // he sails in without a fight, then nothing limits him.
     internal static bool IsPlayerTooBig(SiegeEvent? siege)
     {
         MobileParty player = MobileParty.MainParty;
         if (siege == null || (player.IsCurrentlyAtSea && !siege.IsBlockadeActive)) return false;
+        Settlement place = siege.BesiegedSettlement;
+        if (place.MapFaction == Hero.MainHero.MapFaction && (IsRulerOrOwner(Hero.MainHero, place) || IsLastStand(place))) return false;
         int men = player.Army != null && player.Army.LeaderParty == player ? player.Army.TotalManCount : player.MemberRoster.TotalManCount;
         return men > ModSettings.BreakInMaxMen;
     }
