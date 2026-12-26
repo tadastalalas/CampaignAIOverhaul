@@ -966,6 +966,7 @@ namespace TaleWorlds.CampaignSystem
         public virtual void OnSessionStart(CampaignGameStarter campaignGameStarter) { }
         public virtual void AiHourlyTick(MobileParty party, PartyThinkParams partyThinkParams) { }
         public virtual void TickPartialHourlyAi(MobileParty party) { }
+        public virtual void Tick(float dt) { }
         public virtual void OnArmyCreated(Army army) { }
         public virtual void OnArmyDispersed(Army army, Army.ArmyDispersionReason reason, bool isPlayersArmy) { }
         public virtual void OnSettlementOwnerChanged(Settlement settlement, bool openToClaim, Hero newOwner, Hero oldOwner, Hero capturerHero, ChangeOwnerOfSettlementAction.ChangeOwnerOfSettlementDetail detail) { }

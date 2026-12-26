@@ -20,7 +20,7 @@ namespace CampaignAIOverhaul.Behaviors;
 // It never gives orders. It only changes the scores of the options the game itself offers. Five things more: a clan without a kingdom gets
 // the offer to defend its own places, which the game makes only to kingdoms, an army that is called away
 // from a siege leaves its camp a moment before the game would do it, one that helped before it was complete goes on gathering, during a
-// siege the besieger stays the attacker of the place (all in GoalKeeper.Help.cs), and a lord at the walls breaks in (GoalKeeper.BreakIn.cs).
+// siege the besieger stays the attacker of the place (all in GoalKeeper.Help.cs), and a lord at the walls breaks in (GoalKeeper.BreakIn.cs, when he is chased GoalKeeper.Shelter.cs).
 internal sealed partial class GoalKeeper : CampaignEventReceiver
 {
     private readonly Dictionary<MobileParty, LordPlan> _plans = new();
@@ -47,6 +47,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
             {
                 _plans.Remove(party);
                 BreakIns.GiveUp(party); // without a plan nobody looks at him again
+                _defenders.Remove(party);
             }
         }
         catch (Exception ex)
@@ -58,9 +59,11 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
     // Every hour for every party, and right after the game has picked: look at the order the party has now.
     public override void TickPartialHourlyAi(MobileParty party)
     {
-        if (_isBroken || !_plans.TryGetValue(party, out LordPlan plan)) return;
+        if (_isBroken) return;
         try
         {
+            NoteDefender(party); // also without a plan: after loading he gets one only hours later
+            if (!_plans.TryGetValue(party, out LordPlan plan)) return;
             NoteOrder(party, plan);
             BreakInAtTheWalls(party);
         }
@@ -108,6 +111,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
         if (party.MobileParty == null) return;
         _plans.Remove(party.MobileParty);
         BreakIns.GiveUp(party.MobileParty);
+        _defenders.Remove(party.MobileParty);
         _chases.Forget(party.MobileParty);
     }
 
@@ -541,6 +545,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
     {
         _isBroken = true;
         _plans.Clear();
+        _defenders.Clear();
         CaiLog.Error("Goals are turned off for this session. The lords decide like in the unmodded game.", ex);
     }
 }

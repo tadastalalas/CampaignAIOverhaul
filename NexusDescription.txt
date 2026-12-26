@@ -38,6 +38,7 @@
 [color=#ffd966]   Tooltips also show when a lord rests, looks after his village, goes to a tournament or visits somebody.[/color]
 [color=#93c47d]   Rebels who hold a town of their own now defend it when it is besieged.[/color]
 [color=#ffd966]   Lords fight harder for the last towns and castles of their realm.[/color]
+[color=#93c47d]   A lord who waits outside his besieged castle or town now runs inside when a stronger enemy chases him.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Every feature has its own setting and is [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
@@ -216,6 +217,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
    A few small Harmony patches (the reasons in the tooltips, the limit for break-ins in the siege menu, and how new lord parties start); everything else uses the game's own calculations and campaign events.
    Works with War Sails: lords finish their crossings and can break through a blockade with their ships.
    Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/5729]Nemesis[/url], see their sections above.
+   Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/832]Diplomacy[/url], without any setup: when its civil wars, wars and peace treaties change who fights whom, lords go by it.
    Other mods that change what lords decide on the campaign map [color=#e06666]may pull them in another direction[/color].
 
 [color=#ffff00][size=4]Requirements[/size][/color]

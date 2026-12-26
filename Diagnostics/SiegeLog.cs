@@ -68,11 +68,14 @@ internal sealed class SiegeLog
         CaiLog.Debug($"[siege] {lord.LeaderHero?.Name} ({one.Tie}, relation {one.Relation}) and the break-in at {place.Name}: {Describe(answer)}{(one.IsOnHisWay && answer != BreakInAnswer.Goes ? ", gives up on his way" : "")} | odds {one.OddsWith:0.00} with him, {one.OddsWithout:0.00} without, chance {BreakInRules.Chance(one):0.00}, dice {one.Dice:0.00} | {one.Men} men, would lose {one.Losses} | there {one.ArrivalHour:0} h after the start, {one.LordsAhead} before him, food for {Days(one.FoodDays)} days with him, {Days(one.FoodDaysWithout)} without{(one.IsLastStand ? " | last stand" : "")}");
     }
 
-    internal void AddEntry(MobileParty lord, Settlement place, int losses)
+    internal void AddEntry(MobileParty lord, Settlement place, int losses, MobileParty? chaser = null)
     {
         if (_sieges.TryGetValue(place, out Record record)) record.CameIn++;
-        CaiLog.Debug($"[siege] {lord.LeaderHero?.Name} {(losses > 0 ? $"breaks into {place.Name} and loses {losses} men" : $"gets into {place.Name}")}, {lord.MemberRoster.TotalManCount} men are with him");
+        CaiLog.Debug($"[siege] {lord.LeaderHero?.Name} {(losses > 0 ? $"breaks into {place.Name} and loses {losses} men" : $"gets into {place.Name}")}, {lord.MemberRoster.TotalManCount} men are with him{(chaser == null ? "" : $" | chased by {chaser.Name}")}");
     }
+
+    internal void AddNoShelter(MobileParty lord, Settlement place, in BreakInCase one, MobileParty chaser) =>
+        CaiLog.Debug($"[siege] {lord.LeaderHero?.Name} ({one.Tie}) is chased by {chaser.Name} and finds no way into {place.Name} | odds {one.OddsWith:0.00} with him | {one.Men} men, would lose {one.Losses} | {one.LordsAhead} before him, food for {Days(one.FoodDays)} days with him");
 
     private static string Days(float days) => days > ManyDays ? "many" : days.ToString("0");
 

@@ -24,6 +24,17 @@ internal static class BreakInRules
         return one.IsOnHisWay || one.Dice < Chance(one) ? BreakInAnswer.Goes : BreakInAnswer.TooRisky;
     }
 
+    // He waits outside and a stronger enemy is about to catch him. No dice: into his own place he always runs, as long as somebody gets through.
+    // Others only when it is not about to fall anyway.
+    internal static bool FindsShelter(in BreakInCase one)
+    {
+        if (one.Tie == BreakInTie.None || one.Losses >= one.HealthyMen) return false;
+        if (one.IsLastStand) return true;
+        if (one.Men > one.MaxMen) return false;
+        if (one.Tie >= BreakInTie.Owner) return true;
+        return one.LordsAhead < Balance.BreakIn.MaxParties && one.OddsWith >= Balance.BreakIn.BadOdds && (one.Tie != BreakInTie.Friend || one.FoodDays >= Balance.BreakIn.FriendFoodDays);
+    }
+
     internal static float Chance(in BreakInCase one) => Chance(one.Tie, one.Relation, one.Valor, one.OddsWith, one.IsLastStand);
 
     internal static float Chance(BreakInTie tie, int relation, int valor, float odds, bool isLastStand = false)

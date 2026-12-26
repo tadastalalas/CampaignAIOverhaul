@@ -90,12 +90,19 @@ internal sealed partial class GoalKeeper
             return;
         }
 
-        MobileParty? besieger = place.SiegeEvent.BesiegerCamp.LeaderParty;
-        if ((party.IsCurrentlyAtSea && !place.SiegeEvent.IsBlockadeActive) || party.MapEvent != null || place.Party.MapEvent != null || besieger?.MapEvent != null || !IsAtTheWalls(party, place, besieger)) return;
+        if (!IsWayInOpen(party, place)) return;
 
         BreakInTie tie = BreakIns.TieOf(party.LeaderHero, place);
         if (Ask(party, place, tie, out BreakInCase one) == BreakInAnswer.Goes) BreakIn(party, place, one);
         else BreakIns.GiveUp(party);
+    }
+
+    // He is at the walls and nobody fights there. Through an open port the game itself lets him in.
+    private static bool IsWayInOpen(MobileParty party, Settlement place)
+    {
+        MobileParty? besieger = place.SiegeEvent.BesiegerCamp.LeaderParty;
+        if (party.IsCurrentlyAtSea && !place.SiegeEvent.IsBlockadeActive) return false;
+        return party.MapEvent == null && place.Party.MapEvent == null && besieger?.MapEvent == null && IsAtTheWalls(party, place, besieger);
     }
 
     private static bool IsAtTheWalls(MobileParty party, Settlement place, MobileParty? besieger)
@@ -105,17 +112,18 @@ internal sealed partial class GoalKeeper
         return party.Position.Distance(place.GatePosition) <= reach || (besieger != null && party.Position.Distance(besieger.Position) <= reach);
     }
 
-    private void BreakIn(MobileParty party, Settlement place, in BreakInCase one)
+    // chaser: he does not come to help, he runs from this enemy.
+    private void BreakIn(MobileParty party, Settlement place, in BreakInCase one, MobileParty? chaser = null)
     {
         party.MemberRoster.RemoveNumberOfNonHeroTroopsRandomly(one.Losses);
         if (ModSettings.LoggingEnabled) HeartsLog.NoteBreakIn(party.LeaderHero, place, one.Tie);
         BreakIns.NoteEntry(party, place); // before he enters: the game tells OnSettlementEntered at once
         EnterSettlementAction.ApplyForParty(party, place);
         party.RecalculateShortTermBehavior(); // else the game puts him out again on the next frame
-        if (ModSettings.LoggingEnabled) _sieges.AddEntry(party, place, one.Losses);
+        if (ModSettings.LoggingEnabled) _sieges.AddEntry(party, place, one.Losses, chaser);
         if (BreakIns.ConcernsPlayer(place)) Notices.BrokeIn(party.LeaderHero, place, one.Losses);
-        // Not when he came only for a friend inside.
-        if (one.Tie == BreakInTie.Friend && place.OwnerClan?.Leader is { } owner && BreakIns.IsFriendOf(party.LeaderHero, owner)) ChangeRelationAction.ApplyRelationChangeBetweenHeroes(party.LeaderHero, owner, Balance.BreakIn.Thanks);
+        // Not when he came only for a friend inside, or to save himself.
+        if (chaser == null && one.Tie == BreakInTie.Friend && place.OwnerClan?.Leader is { } owner && BreakIns.IsFriendOf(party.LeaderHero, owner)) ChangeRelationAction.ApplyRelationChangeBetweenHeroes(party.LeaderHero, owner, Balance.BreakIn.Thanks);
     }
 
     // Through an open port the game itself lets lords in. They count, too.

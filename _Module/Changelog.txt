@@ -9,6 +9,7 @@ CAI v1.5.7.1 :
 - The tooltip of a lord now also shows when he rests, looks after his village, goes to a tournament or visits somebody.
 - Rebels who hold a town of their own now defend it. Before, their lords stayed outside and watched the siege.
 - The ruler and the owner's clan now break in much more often when a realm fights for its last one or two towns and castles.
+- Lords who wait outside at the walls of their besieged town or castle now run inside when a stronger enemy chases them. Before, they rode around until they were caught.
 - Up to date with Harvest And Production v1.7.8: that mod now feeds the parties inside besieged castles itself, so this mod no longer does it, too.
 
 CAI v1.5.7.0 :

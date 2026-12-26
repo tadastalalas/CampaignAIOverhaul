@@ -253,6 +253,116 @@ internal static partial class Program
             True(rider.CurrentSettlement == null && BreakIns.TargetOf(rider) == null, "switched off on his way: he stays outside");
         });
 
+        Run("shelter: who runs into the place when he is chased at the walls", () =>
+        {
+            BreakInCase chased = GoodCase with { Dice = 0.99f, LordsAhead = 5, HealthyMen = 21, OddsWith = 0.1f, FoodDays = 0f, IsReliefPossible = true };
+            True(BreakInRules.FindsShelter(chased), "his own place: also with bad dice and odds");
+            True(BreakInRules.FindsShelter(chased with { Tie = BreakInTie.CloseKinInside }), "his wife is inside");
+            True(!BreakInRules.FindsShelter(chased with { HealthyMen = 20 }), "nobody would get through");
+            True(!BreakInRules.FindsShelter(chased with { Tie = BreakInTie.None, IsLastStand = true }), "a stranger");
+            True(!BreakInRules.FindsShelter(chased with { Men = 201 }) && BreakInRules.FindsShelter(chased with { Men = 201, IsLastStand = true }), "the limit of men, not in a last stand");
+            BreakInCase friend = GoodCase with { Tie = BreakInTie.Friend, Dice = 0.99f };
+            True(BreakInRules.FindsShelter(friend), "a friend");
+            True(!BreakInRules.FindsShelter(friend with { OddsWith = 0.49f }), "a friend, the place is about to fall");
+            True(!BreakInRules.FindsShelter(friend with { LordsAhead = 2 }), "a friend, enough others");
+            True(!BreakInRules.FindsShelter(friend with { FoodDays = 2f }), "a friend, too little food");
+        });
+
+        Run("shelter: a lord with bad dice waits outside and runs in when he is chased", () =>
+        {
+            (Settlement place, MobileParty lord, MobileParty enemy) = Waiting();
+            _keeper.Tick(0.1f);
+            True(lord.CurrentSettlement == null, "nobody chases him: he waits");
+
+            Chase(lord, enemy);
+            lord.ShortTermBehavior = AiBehavior.FleeToGate;
+            _keeper.Tick(0.1f);
+            True(lord.CurrentSettlement == null, "he reaches a free castle nearby");
+
+            lord.ShortTermBehavior = AiBehavior.FleeToPoint;
+            lord.ShortTermTargetParty = null;
+            _keeper.Tick(0.1f);
+            True(lord.CurrentSettlement == null, "he only flees from a storm");
+
+            Chase(lord, enemy);
+            place.Party.PlaceEvent = new MapEvent();
+            _keeper.Tick(0.1f);
+            True(lord.CurrentSettlement == null, "not during a battle at the walls");
+
+            place.Party.PlaceEvent = null;
+            lord.Position = new CampaignVec2(50f, 0f);
+            _keeper.Tick(0.1f);
+            True(lord.CurrentSettlement == null, "too far away");
+
+            lord.Position = new CampaignVec2(3f, 0f);
+            _keeper.Tick(0.1f);
+            True(lord.CurrentSettlement == place && lord.ShortTermTargetSettlement == place, "he is inside and stays there");
+            Equal(79, lord.MemberRoster.TotalManCount, "the way in costs the same men");
+            Logged("breaks into Home and loses 21 men, 79 men are with him | chased by party");
+            _keeper.Tick(0.1f);
+            Equal(79, lord.MemberRoster.TotalManCount, "only once");
+        });
+
+        Run("shelter: not with the setting off, in an army or with another order", () =>
+        {
+            foreach ((string what, Action<MobileParty> change) in new (string, Action<MobileParty>)[]
+                     {
+                         ("setting off", _ => ModSettings.BreakIn = false),
+                         ("in an army", lord => lord.Army = ArmyOf(lord, Lord(Us)).Army),
+                         ("another order", lord => (lord.DefaultBehavior, lord.TargetSettlement) = (AiBehavior.PatrolAroundPoint, Fort("Other", Us))),
+                         ("gone", lord => { lord.IsActive = false; _keeper.OnPartyRemoved(new PartyBase { MobileParty = lord }); }),
+                     })
+            {
+                Reset();
+                (_, MobileParty lord, MobileParty enemy) = Waiting();
+                Chase(lord, enemy);
+                change(lord);
+                _keeper.Tick(0.1f);
+                True(lord.CurrentSettlement == null && lord.MemberRoster.TotalManCount == 100, $"{what}: stays outside");
+            }
+        });
+
+        Run("shelter: who would lose all his men stays outside and is asked once an hour", () =>
+        {
+            (_, MobileParty lord, MobileParty enemy) = Waiting();
+            lord.MemberRoster.AddToCounts(lord.MemberRoster.GetCharacterAtIndex(0), 0, woundedCount: 90);
+            Chase(lord, enemy);
+            _keeper.Tick(0.1f);
+            _keeper.Tick(0.1f);
+            True(lord.CurrentSettlement == null, "he stays outside");
+            Equal(1, CaiLog.Lines.Count(l => l.Contains("finds no way into Home")), "one line for all frames");
+        });
+
+        Run("shelter: after loading he is watched before his first decision", () =>
+        {
+            Settlement place = Fort("Home", Us);
+            MobileParty lord = Owner(place, 10f);
+            Besiege(place, Army400());
+            Unlucky(lord, place);
+            (lord.DefaultBehavior, lord.TargetSettlement, lord.Position) = (AiBehavior.DefendSettlement, place, new CampaignVec2(3f, 0f));
+            _keeper.TickPartialHourlyAi(lord);
+            Chase(lord, Lord(Them));
+            _keeper.Tick(0.1f);
+            True(lord.CurrentSettlement == place, "he is inside");
+        });
+
+        Run("shelter: a friend who saves himself gets no thanks", () =>
+        {
+            Settlement place = Fort("Home", Us);
+            place.Town.GarrisonParty = Garrisoned(place, 300);
+            MobileParty friend = Friend(place, 10f), enemy = Lord(Them);
+            Besiege(place, Army400());
+            Unlucky(friend, place);
+            Think(friend, Defend(place, 1f));
+            friend.LeaderHero.Relations[place.OwnerClan.Leader] = 60;
+            _keeper.TickPartialHourlyAi(friend);
+            friend.Position = new CampaignVec2(3f, 0f);
+            Chase(friend, enemy);
+            _keeper.Tick(0.1f);
+            True(friend.CurrentSettlement == place, "he is inside");
+            Equal(60, friend.LeaderHero.Relations[place.OwnerClan.Leader], "the relation stays");
+        });
+
         Run("break-in: who stays outside", () =>
         {
             Stays("unlucky", (lord, place) => Unlucky(lord, place));
@@ -953,6 +1063,22 @@ internal static partial class Program
         (party.PartyComponent, party.TargetSettlement, party.ActualClan) = (new PatrolPartyComponent(), new Settlement { IsVillage = true }, null);
         return (party, castle);
     }
+
+    // One of the owner's clan with bad dice, who waits outside his besieged castle.
+    private static (Settlement Place, MobileParty Lord, MobileParty Enemy) Waiting()
+    {
+        Settlement place = Fort("Home", Us);
+        MobileParty lord = Owner(place, 10f);
+        Besiege(place, Army400());
+        Unlucky(lord, place);
+        Think(lord, Defend(place, 1f));
+        lord.Position = new CampaignVec2(3f, 0f);
+        _keeper.TickPartialHourlyAi(lord);
+        True(lord.CurrentSettlement == null && BreakIns.TargetOf(lord) == null, "he does not break in by himself");
+        return (place, lord, Lord(Them));
+    }
+
+    private static void Chase(MobileParty lord, MobileParty enemy) => (lord.ShortTermBehavior, lord.ShortTermTargetParty) = (AiBehavior.FleeToPoint, enemy);
 
     private static MobileParty Army400() => ArmyOf(Lord(Them), Lord(Them), Lord(Them), Lord(Them));
 
