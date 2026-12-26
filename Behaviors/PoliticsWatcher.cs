@@ -1,9 +1,9 @@
 ﻿using System;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 
-namespace CampaignAIImprovements.Behaviors;
+namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Bellum Civile log: was it found, and once a day what it says about every war | gate: setting:LoggingEnabled
 // An event receiver like GoalKeeper. It changes nothing in the game.

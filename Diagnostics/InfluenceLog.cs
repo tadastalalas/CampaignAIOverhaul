@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using CampaignAIImprovements.Core;
+using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 
-namespace CampaignAIImprovements.Diagnostics;
+namespace CampaignAIOverhaul.Diagnostics;
 
 // What other mods answered when they were asked about the targets of lords. Only called while logging is on.
 internal static class InfluenceLog

@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // When a beaten lord looks after his party first. The plan is in Docs\GoalsSpec.md, section 8. No game types.
 internal static class RecoveryRules

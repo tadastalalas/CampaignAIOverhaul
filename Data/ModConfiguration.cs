@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Data;
+﻿namespace CampaignAIOverhaul.Data;
 
 // Shape of ModConfiguration.xml and the only place where defaults and ranges live (MCMSettings uses them too).
 public class ModConfiguration

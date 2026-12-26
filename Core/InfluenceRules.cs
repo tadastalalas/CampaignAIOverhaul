@@ -1,6 +1,6 @@
 using System;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // How far other mods may shift what a lord wants. The plan is in Docs\GoalsSpec.md, section 17. No game types.
 internal static class InfluenceRules

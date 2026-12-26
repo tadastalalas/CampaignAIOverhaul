@@ -921,7 +921,7 @@ namespace TaleWorlds.CampaignSystem
 }
 
 // The mod's own services, replaced for the test.
-namespace CampaignAIImprovements.Core
+namespace CampaignAIOverhaul.Core
 {
     using TaleWorlds.CampaignSystem;
     using TaleWorlds.CampaignSystem.Settlements;
@@ -962,7 +962,7 @@ namespace CampaignAIImprovements.Core
     }
 }
 
-namespace CampaignAIImprovements.Diagnostics
+namespace CampaignAIOverhaul.Diagnostics
 {
     internal static class CaiLog
     {

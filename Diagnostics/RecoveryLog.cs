@@ -1,8 +1,8 @@
-﻿using CampaignAIImprovements.Core;
+﻿using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 
-namespace CampaignAIImprovements.Diagnostics;
+namespace CampaignAIOverhaul.Diagnostics;
 
 // How many lords are beaten and how long they need to recover. Only called while logging is on.
 internal sealed class RecoveryLog

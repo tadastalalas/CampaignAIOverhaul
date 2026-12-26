@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // One lord and one besieged place, as plain values.
 internal readonly struct BreakInCase

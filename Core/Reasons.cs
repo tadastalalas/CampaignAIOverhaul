@@ -2,7 +2,7 @@
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // Finds the reason behind the order of a lord, from the same facts that change his scores. Only reads: looking at a lord must never
 // change what he does.

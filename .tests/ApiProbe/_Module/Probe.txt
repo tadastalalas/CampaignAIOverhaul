@@ -7,5 +7,5 @@
 # land of their own, so take a realm with an enemy at its border, or all:
 #peaceful=all
 
-# Fails every time it is asked. One error line in the log of Campaign AI Improvements, everything else goes on:
+# Fails every time it is asked. One error line in the log of Campaign AI Overhaul, everything else goes on:
 #fail=yes

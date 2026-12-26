@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // Who wants to raid which village. The plan is in Docs\GoalsSpec.md, section 10. No game types.
 internal static class RaidRules

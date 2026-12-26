@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // Fixed gameplay numbers (not player settings). Start values: tune them with the daily "[orders]" line of the log.
 internal static class Balance

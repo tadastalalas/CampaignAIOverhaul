@@ -6,7 +6,7 @@ using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // How many men a town or castle can keep and how many a party can spare for it.
 // The limits are the game's own. GarrisonTroopsCampaignBehavior works them out the same way, but only in private code.

@@ -6,10 +6,10 @@ using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Serialization;
-using CampaignAIImprovements.Data;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Data;
+using CampaignAIOverhaul.Diagnostics;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // The only place mod code reads settings from. MCM loaded -> MCM. MCM not loaded -> ModConfiguration.xml.
 internal static class ModSettings

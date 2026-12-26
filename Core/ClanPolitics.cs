@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using TaleWorlds.CampaignSystem.Settlements;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // What Bellum Civile knows about one clan.
 internal sealed class ClanPolitics

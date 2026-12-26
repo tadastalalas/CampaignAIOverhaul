@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // What a lord set out to do. Never saved: after loading he goes on with the order he has.
 internal sealed class LordGoal

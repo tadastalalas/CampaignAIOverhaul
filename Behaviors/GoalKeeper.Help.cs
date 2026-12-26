@@ -1,5 +1,5 @@
 ﻿using System;
-using CampaignAIImprovements.Core;
+using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.CampaignSystem.MapEvents;
@@ -8,7 +8,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.CampaignSystem.Siege;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Behaviors;
+namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Lords help besieged places: who is called drops his goal, the army turns back from the walls or stops gathering, beaten lords help first | gate: setting:HelpBesieged
 // CAI-FEATURE: Lords help besieged places: a battle at the walls sends no helper home | gate: setting:HelpBesieged

@@ -1,10 +1,10 @@
 ﻿using System;
 using System.IO;
-using CampaignAIImprovements.Core;
+using CampaignAIOverhaul.Core;
 
-namespace CampaignAIImprovements.Diagnostics;
+namespace CampaignAIOverhaul.Diagnostics;
 
-// File logger: Modules\CampaignAIImprovements\logs\CampaignAIImprovements_<date>.log
+// File logger: Modules\CampaignAIOverhaul\logs\CampaignAIOverhaul_<date>.log
 // (ProgramData fallback when the module folder is read-only). Never writes to the screen.
 internal static class CaiLog
 {

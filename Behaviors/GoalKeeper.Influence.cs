@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using CampaignAIImprovements.Core;
+using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Behaviors;
+namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Other mods may influence lords: their opinion about the options of the game | gate: setting:OtherModsInfluence
 internal sealed partial class GoalKeeper

@@ -1,7 +1,7 @@
-﻿using CampaignAIImprovements.Core;
+﻿using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem.Party;
 
-namespace CampaignAIImprovements.Behaviors;
+namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Lords show their reasons: the reason behind the order a lord follows now | gate: setting:ShowReasons
 internal sealed partial class GoalKeeper

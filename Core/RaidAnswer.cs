@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // What an army does about a raid close by, and why it does not help.
 internal enum RaidAnswer

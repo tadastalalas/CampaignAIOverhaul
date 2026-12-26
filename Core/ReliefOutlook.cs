@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // A besieged town or castle as one lord sees it, as plain values. Strengths are the game's own (roughly healthy men).
 internal readonly struct ReliefOutlook

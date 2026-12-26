@@ -1,4 +1,4 @@
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // The names other mods see. Written out on purpose, not ToString(): renaming one of our values must never break another mod.
 internal static class ApiNames

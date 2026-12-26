@@ -1,11 +1,11 @@
 ﻿using System;
 using System.IO;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 internal static class ModInfo
 {
-    internal const string ModuleId = "CampaignAIImprovements";
+    internal const string ModuleId = "CampaignAIOverhaul";
 
     internal const string HarmonyId = ModuleId + ".Harmony";
     internal const string ConfigurationFileName = "ModConfiguration.xml";

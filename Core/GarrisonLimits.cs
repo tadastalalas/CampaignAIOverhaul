@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // What a town or castle can keep. Above any of these its men starve or desert.
 internal readonly struct GarrisonLimits

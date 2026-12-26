@@ -4,7 +4,7 @@
 		<tag language="Français" />
 	</tags>
 	<strings>
-		<string id="CAI_q7RkT2z" text="Améliorations de l'IA de campagne" />
+		<string id="CAI_q7RkT2z" text="Refonte de l'IA de campagne" />
 		<string id="CAI_Vd4mX9e" text="Paramètres techniques" />
 		<string id="CAI_bW8nJ5s" text="Journalisation pour le débogage" />
 		<string id="CAI_hY3cL6p" text="Journalisation pour le débogage (anglais uniquement). [Par défaut : désactivé]" />

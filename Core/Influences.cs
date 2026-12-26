@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // The mods that have a say in where lords go, and their answers. Registrations stay for the whole session: nobody knows which mod starts
 // first. Whatever goes wrong in their code stays in here: one exception outside would turn off all goals or all reasons.

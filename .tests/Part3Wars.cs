@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
-using CampaignAIImprovements.Models;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
+using CampaignAIOverhaul.Models;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.ComponentInterfaces;
 using TaleWorlds.CampaignSystem.Party;

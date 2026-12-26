@@ -7,12 +7,12 @@ using TaleWorlds.CampaignSystem.Settlements;
 
 namespace CaiApiProbe;
 
-// The calls of Campaign AI Improvements, found by name. Each one is null when that mod is not there or does not have it.
+// The calls of Campaign AI Overhaul, found by name. Each one is null when that mod is not there or does not have it.
 // Use it for the first time in OnGameStart or later, then all mods are loaded.
 internal static class CampaignAi
 {
     private static readonly Type? Api = AppDomain.CurrentDomain.GetAssemblies()
-        .FirstOrDefault(assembly => assembly.GetName().Name == "CampaignAIImprovements")?.GetType("CampaignAIImprovements.CampaignAIIntegration");
+        .FirstOrDefault(assembly => assembly.GetName().Name == "CampaignAIOverhaul")?.GetType("CampaignAIOverhaul.CampaignAIIntegration");
 
     internal static readonly int? Version = Api?.GetField("ApiVersion")?.GetValue(null) as int?;
 

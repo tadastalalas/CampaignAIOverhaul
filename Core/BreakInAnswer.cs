@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // Does he break in, and if not: why. The first reason that applies.
 internal enum BreakInAnswer

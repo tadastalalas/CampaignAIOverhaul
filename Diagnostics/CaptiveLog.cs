@@ -1,11 +1,11 @@
 ﻿using System.Collections.Generic;
-using CampaignAIImprovements.Core;
+using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 
-namespace CampaignAIImprovements.Diagnostics;
+namespace CampaignAIOverhaul.Diagnostics;
 
 // What happens to captured lords, and whether anybody goes after their captors. Only called while logging is on.
 internal sealed class CaptiveLog

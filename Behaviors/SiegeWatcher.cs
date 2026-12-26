@@ -1,6 +1,6 @@
 ﻿using System;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.MapEvents;
@@ -8,7 +8,7 @@ using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.CampaignSystem.Siege;
 
-namespace CampaignAIImprovements.Behaviors;
+namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Siege log: who could come to help, who came, how the siege ended | gate: setting:LoggingEnabled
 // CAI-FEATURE: War log: the main enemy of every realm and whom its sieges hit | gate: setting:LoggingEnabled

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using TaleWorlds.CampaignSystem.Settlements;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // What Bellum Civile knows about the war of one realm against one enemy, seen from that realm.
 internal sealed record WarPolitics

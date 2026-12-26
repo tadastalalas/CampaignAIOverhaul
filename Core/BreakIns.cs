@@ -10,7 +10,7 @@ using TaleWorlds.CampaignSystem.Siege;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // Who breaks into which besieged town or castle. Never saved: after loading, the lords roll the same dice again.
 internal static class BreakIns

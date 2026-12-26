@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using CampaignAIImprovements.Core;
+using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.ComponentInterfaces;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Diagnostics;
+namespace CampaignAIOverhaul.Diagnostics;
 
 // Why lords go after a captor or somebody they want revenge on, and why not. Looks at every decision, the same way with the settings off.
 // NoteOptions and NoteChoice belong together: before and after the goals have changed the scores.

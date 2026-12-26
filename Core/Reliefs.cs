@@ -9,7 +9,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.CampaignSystem.Siege;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // Who could save a besieged town or castle. The ways there are worked out once per hour and place, everything else is always
 // looked up: several lords decide within the same hour. Never saved.

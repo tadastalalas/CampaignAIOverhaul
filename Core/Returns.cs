@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Party;
@@ -9,7 +9,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // New lord parties: few men who come from somewhere, in a place of their own.
 internal static class Returns

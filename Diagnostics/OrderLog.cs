@@ -1,9 +1,9 @@
 ﻿using System;
-using CampaignAIImprovements.Core;
+using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 
-namespace CampaignAIImprovements.Diagnostics;
+namespace CampaignAIOverhaul.Diagnostics;
 
 // Every change of plan of the AI lords plus one total per day, counted the same way with the goals on and off.
 internal sealed class OrderLog

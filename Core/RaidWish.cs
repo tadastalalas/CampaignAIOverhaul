@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // How much a lord wants to raid a village: factors, 1 = like the game.
 internal readonly struct RaidWish

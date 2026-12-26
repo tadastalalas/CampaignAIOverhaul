@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // Could these attackers hold the place after the siege?
 internal readonly struct GarrisonOutlook

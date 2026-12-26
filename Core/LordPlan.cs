@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // Everything the mod remembers about one lord party. Never saved.
 internal sealed class LordPlan

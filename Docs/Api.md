@@ -1,9 +1,9 @@
 # API for other mods
 
-Your mod can ask Campaign AI Improvements what a lord is up to and why, and it can make a place more or less attractive to him.
+Your mod can ask Campaign AI Overhaul what a lord is up to and why, and it can make a place more or less attractive to him.
 The lords still decide for themselves: there are no direct orders.
 
-- Everything is in one public static class: `CampaignAIImprovements.CampaignAIIntegration`, in the assembly `CampaignAIImprovements`.
+- Everything is in one public static class: `CampaignAIOverhaul.CampaignAIIntegration`, in the assembly `CampaignAIOverhaul`.
 - You do not need our DLL. The calls only use types of the game and of .NET, so you can find them by name. Without our mod your mod just goes on.
 - Calls may be added, but none is ever changed or removed. `ApiVersion` is 1.
 - No call throws. An answer we do not have is `null`.
@@ -76,12 +76,12 @@ using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 
-// The calls of Campaign AI Improvements, found by name. Each one is null when that mod is not there or does not have it.
+// The calls of Campaign AI Overhaul, found by name. Each one is null when that mod is not there or does not have it.
 // Use it for the first time in OnGameStart or later, then all mods are loaded.
 internal static class CampaignAi
 {
     private static readonly Type? Api = AppDomain.CurrentDomain.GetAssemblies()
-        .FirstOrDefault(assembly => assembly.GetName().Name == "CampaignAIImprovements")?.GetType("CampaignAIImprovements.CampaignAIIntegration");
+        .FirstOrDefault(assembly => assembly.GetName().Name == "CampaignAIOverhaul")?.GetType("CampaignAIOverhaul.CampaignAIIntegration");
 
     internal static readonly int? Version = Api?.GetField("ApiVersion")?.GetValue(null) as int?;
 

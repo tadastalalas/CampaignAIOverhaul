@@ -1,13 +1,13 @@
 ﻿using System.Collections.Generic;
 using System.Text;
-using CampaignAIImprovements.Core;
+using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Party.PartyComponents;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Diagnostics;
+namespace CampaignAIOverhaul.Diagnostics;
 
 // Which enemy every realm fights first, and whom its sieges really hit. Written the same way with the setting on and off, to compare
 // both. Only called while logging is on.

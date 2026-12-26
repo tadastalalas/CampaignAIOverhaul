@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Reflection;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.CampaignSystem.Siege;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // What we ask the mod Harvest and Production, when it is there. It has no API for this, so its methods are looked up by name.
 // The findings about it are in Docs\HarvestAndProduction.md of the workspace. Without it everything here says no or 0.

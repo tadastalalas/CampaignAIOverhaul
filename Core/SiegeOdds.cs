@@ -4,7 +4,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.CampaignSystem.Siege;
 using TaleWorlds.Core;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // Will a besieged place hold? The game's own storm check (BesiegerCamp) turned around: at 1 or more the besiegers do not storm yet.
 // Only for places under siege.

@@ -4,7 +4,7 @@ using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // Captured lords, the player too: where they are, who has heard of it and who cares.
 // Never saved: the game itself saves who is captive, where and since when. This is only a short list of them.

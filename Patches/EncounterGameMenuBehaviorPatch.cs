@@ -1,12 +1,12 @@
 ﻿using System;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem.CampaignBehaviors;
 using TaleWorlds.CampaignSystem.GameMenus;
 using TaleWorlds.CampaignSystem.Settlements;
 
-namespace CampaignAIImprovements.Patches;
+namespace CampaignAIOverhaul.Patches;
 
 // CAI-FEATURE: Most men for a break-in, for the player too: by land | gate: setting:BreakInMaxMen | Postfix: greys out the option when his party or army is too big
 // The game asks both options and the attack on the besiegers with the same method, so the limit has to be set at each option.

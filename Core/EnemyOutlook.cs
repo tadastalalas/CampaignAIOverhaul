@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // One enemy of a realm as its ruler sees him, as plain values.
 internal readonly struct EnemyOutlook

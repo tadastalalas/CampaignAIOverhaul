@@ -2,7 +2,7 @@
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // What the politics of Bellum Civile mean for the lords. Its answers are kept for a while: the lords ask far more often than they change.
 // Without Bellum Civile everything is unknown. Never saved.

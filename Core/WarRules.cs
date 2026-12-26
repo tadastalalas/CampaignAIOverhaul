@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // Which enemy a ruler fights first, and when there are too many. The plan is in Docs\GoalsSpec.md, section 8. No game types.
 internal static class WarRules

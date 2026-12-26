@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // Decides when a lord may leave his goal. The table is in Docs\GoalsSpec.md, "When a lord changes his mind".
 internal static class GoalRules

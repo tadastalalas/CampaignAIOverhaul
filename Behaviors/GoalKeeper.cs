@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using Helpers;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
@@ -9,7 +9,7 @@ using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Behaviors;
+namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Lords finish what they start | gate: setting:KeepGoals (the order log: setting:LoggingEnabled)
 // CAI-FEATURE: Lords secure what they capture: the stay after the siege | gate: setting:SecureCastles

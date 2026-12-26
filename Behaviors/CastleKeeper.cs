@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.MapEvents;
@@ -11,7 +11,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.CampaignSystem.Siege;
 using TaleWorlds.Core;
 
-namespace CampaignAIImprovements.Behaviors;
+namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Lords secure what they capture: a solid garrison | gate: setting:SecureCastles (the castle log: setting:LoggingEnabled)
 // An event receiver like GoalKeeper: it runs after the game's own listeners, so after the game has moved its share of the men.

@@ -2,7 +2,7 @@ using System;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // Another mod that has a say in where lords go.
 internal sealed class Influencer

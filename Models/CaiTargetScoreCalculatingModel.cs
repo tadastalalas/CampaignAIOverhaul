@@ -1,12 +1,12 @@
 ﻿using System;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.ComponentInterfaces;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 
-namespace CampaignAIImprovements.Models;
+namespace CampaignAIOverhaul.Models;
 
 // CAI-FEATURE: Lords secure what they capture: fewer sieges of places they could not hold | gate: setting:SecureCastles | Wrapper: lowers the siege score by the garrison the attackers could leave behind
 // CAI-FEATURE: Lords help besieged places: they go when all together are enough | gate: setting:HelpBesieged | Wrapper: the game's own defense score, asked again with the men of everybody who could come

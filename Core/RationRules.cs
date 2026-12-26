@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // How much food a besieged place gives to a party inside. No game types.
 internal static class RationRules

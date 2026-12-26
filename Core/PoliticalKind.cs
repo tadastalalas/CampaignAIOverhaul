@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // What the politics of Bellum Civile say about a siege or raid of one place. Only one of them counts.
 internal enum PoliticalKind

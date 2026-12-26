@@ -1,12 +1,12 @@
 ﻿using System;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 
-namespace CampaignAIImprovements.Behaviors;
+namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Lords break into besieged places: the stock of the place feeds the parties inside, yours too | gate: setting:BreakIn, needs setting:HelpBesieged
 // The game feeds them from their own food only. Here they get grain from the stock when their own is about to run out, an hour before the

@@ -5,7 +5,7 @@ using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // Who wants revenge on which clan: a lord on the one that captured him, a whole clan on the one that raided its village.
 // Only the last one counts. Never saved: the game's own records hold captures for 84 days, raids and releases for 7.

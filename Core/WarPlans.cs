@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // The war plan of every realm. Worked out when somebody asks, at most every few hours. Never saved: after loading, the main enemy is
 // the one the realm's army marches against.

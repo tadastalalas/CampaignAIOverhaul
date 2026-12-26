@@ -1,4 +1,4 @@
-<!-- A test mod, never released. It binds to the API of Campaign AI Improvements by name, like any other mod would do it (Docs\Api.md).
+<!-- A test mod, never released. It binds to the API of Campaign AI Overhaul by name, like any other mod would do it (Docs\Api.md).
      Build it with: dotnet build -c Release .tests\ApiProbe\CaiApiProbe.csproj
      What it does in the game is set in Modules\CaiApiProbe\Probe.txt. Delete Modules\CaiApiProbe when the test is over. -->
 <Project Sdk="Microsoft.NET.Sdk;Bannerlord.BuildResourcesLite.Sdk/1.2.3.41">
@@ -7,7 +7,7 @@
 		<Version>1.0.0.0</Version>
 		<TargetFramework>netstandard2.0</TargetFramework>
 		<ModuleId>$(MSBuildProjectName)</ModuleId>
-		<ModuleName>Campaign AI Improvements: API test</ModuleName>
+		<ModuleName>Campaign AI Overhaul: API test</ModuleName>
 		<AssemblyName>$(ModuleId)</AssemblyName>
 	</PropertyGroup>
 

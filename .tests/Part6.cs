@@ -1,5 +1,5 @@
-using CampaignAIImprovements.Behaviors;
-using CampaignAIImprovements.Core;
+using CampaignAIOverhaul.Behaviors;
+using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.CampaignSystem.Party;

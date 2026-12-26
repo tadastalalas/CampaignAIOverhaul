@@ -1,12 +1,12 @@
 ﻿using System.Collections.Generic;
 using System.Text;
-using CampaignAIImprovements.Core;
+using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Diagnostics;
+namespace CampaignAIOverhaul.Diagnostics;
 
 // What Bellum Civile says about every war, to compare with what the lords do. Only called while logging is on.
 internal static class BellumLog

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // Who helps a besieged town or castle. The plan is in Docs\GoalsSpec.md, section 8. No game types.
 internal static class ReliefRules

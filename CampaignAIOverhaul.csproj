@@ -4,7 +4,7 @@
 		<Version>1.5.7.0</Version>
 		<TargetFramework>netstandard2.0</TargetFramework>
 		<ModuleId>$(MSBuildProjectName)</ModuleId>
-		<ModuleName>Campaign AI Improvements</ModuleName>
+		<ModuleName>Campaign AI Overhaul</ModuleName>
 		<ModuleUrl>https://www.nexusmods.com/mountandblade2bannerlord/mods/15930</ModuleUrl>
 		<AssemblyName>$(ModuleId)</AssemblyName>
 		<BuildForWindowsStore>true</BuildForWindowsStore>

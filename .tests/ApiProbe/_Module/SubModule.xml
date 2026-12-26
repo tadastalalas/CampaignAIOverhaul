@@ -13,7 +13,7 @@
     <DependedModule Id="Sandbox" />
   </DependedModules>
   <DependedModuleMetadatas>
-    <DependedModuleMetadata id="CampaignAIImprovements" order="LoadBeforeThis" optional="true" />
+    <DependedModuleMetadata id="CampaignAIOverhaul" order="LoadBeforeThis" optional="true" />
   </DependedModuleMetadatas>
   <SubModules>
     <SubModule>

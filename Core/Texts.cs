@@ -2,7 +2,7 @@
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Localization;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 internal static class Texts
 {
@@ -54,7 +54,7 @@ internal static class Texts
     internal static class Ids
     {
         #region Settings
-        public const string ModName = "{=CAI_q7RkT2z}Campaign AI Improvements";
+        public const string ModName = "{=CAI_q7RkT2z}Campaign AI Overhaul";
         public const string GroupTechnical = "{=CAI_Vd4mX9e}Technical settings";
         public const string LoggingEnabled = "{=CAI_bW8nJ5s}Logging for debugging";
         public const string LoggingEnabledHint = "{=CAI_hY3cL6p}Logging for debugging (English only). [Default: disabled]";

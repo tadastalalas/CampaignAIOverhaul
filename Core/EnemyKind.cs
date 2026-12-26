@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // Why an enemy comes before the others whatever points he has, from the weakest to the strongest reason.
 internal enum EnemyKind

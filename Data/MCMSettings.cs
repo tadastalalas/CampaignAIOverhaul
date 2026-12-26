@@ -1,9 +1,9 @@
-﻿using CampaignAIImprovements.Core;
+﻿using CampaignAIOverhaul.Core;
 using MCM.Abstractions.Attributes;
 using MCM.Abstractions.Attributes.v2;
 using MCM.Abstractions.Base.Global;
 
-namespace CampaignAIImprovements.Data;
+namespace CampaignAIOverhaul.Data;
 
 // Used only when MCM is loaded. The only file that may use MCM types.
 internal class MCMSettings : AttributeGlobalSettings<MCMSettings>

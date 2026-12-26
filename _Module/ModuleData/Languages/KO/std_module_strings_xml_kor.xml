@@ -4,7 +4,7 @@
 		<tag language="한국어" />
 	</tags>
 	<strings>
-		<string id="CAI_q7RkT2z" text="캠페인 AI 개선" />
+		<string id="CAI_q7RkT2z" text="캠페인 AI 개편" />
 		<string id="CAI_Vd4mX9e" text="기술 설정" />
 		<string id="CAI_bW8nJ5s" text="디버깅을 위한 로깅" />
 		<string id="CAI_hY3cL6p" text="디버깅을 위한 로깅(영어 전용). [기본값: 비활성화]" />

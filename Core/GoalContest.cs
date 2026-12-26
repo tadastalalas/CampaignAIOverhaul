@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // A lord's goal against one other option of the game, as plain values.
 internal readonly struct GoalContest

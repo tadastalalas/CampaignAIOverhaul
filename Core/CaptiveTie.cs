@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // What a captive means to a lord, from the weakest to the strongest reason.
 internal enum CaptiveTie

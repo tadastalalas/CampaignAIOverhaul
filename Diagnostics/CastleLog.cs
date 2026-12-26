@@ -1,11 +1,11 @@
 ﻿using System.Collections.Generic;
 using System.Text;
-using CampaignAIImprovements.Core;
+using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 
-namespace CampaignAIImprovements.Diagnostics;
+namespace CampaignAIOverhaul.Diagnostics;
 
 // What happens to towns and castles around a siege. Written the same way with the setting on and off, to compare both.
 // Only called while logging is on.

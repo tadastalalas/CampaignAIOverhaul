@@ -4,7 +4,7 @@
 		<tag language="Русский" />
 	</tags>
 	<strings>
-		<string id="CAI_q7RkT2z" text="Улучшения ИИ кампании" />
+		<string id="CAI_q7RkT2z" text="Переработка ИИ кампании" />
 		<string id="CAI_Vd4mX9e" text="Технические настройки" />
 		<string id="CAI_bW8nJ5s" text="Логирование для отладки" />
 		<string id="CAI_hY3cL6p" text="Логирование для отладки (только на английском). [По умолчанию: отключено]" />

@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 
-namespace CampaignAIImprovements.Behaviors;
+namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Heirs and the new mercenary companies of Bellum Civile start with few men | gate: setting:ReturnWithFewMen
 // All other new lords: HeroSpawnCampaignBehaviorPatch. These parties are made elsewhere.

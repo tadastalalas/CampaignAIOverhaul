@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // How many men a new lord party starts with, where they may come from, and when recruiters bring somebody. Only numbers.
 internal static class ReturnRules

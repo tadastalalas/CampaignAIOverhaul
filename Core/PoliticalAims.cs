@@ -4,7 +4,7 @@ using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // What lords and rulers make of the politics of Bellum Civile: the only place that turns its answers into our rules.
 // Without it nothing here changes anything. Owner and war are looked up on every use: some places it names may already be ours.

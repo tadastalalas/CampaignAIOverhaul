@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // Why a lord does what he does, as far as the tooltip can tell.
 internal enum ReasonKind

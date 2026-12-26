@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Party;
@@ -10,7 +10,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.CampaignSystem.Siege;
 using TaleWorlds.Core;
 
-namespace CampaignAIImprovements.Behaviors;
+namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Patrol parties slip into their besieged town or castle at night, also yours | gate: setting:BreakIn, needs setting:HelpBesieged
 // The game does not let them in, they patrol on outside. Inside they defend, and the game gives them no other order until the siege is over.

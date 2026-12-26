@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Reflection;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Settlements;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // The official calls of the mod Bellum Civile (its class BellumIntegration, version 1). They are looked up by name, because the mod may
 // not be there. A call that is missing or fails switches off only itself, and its answer is "unknown". Never call this while loading.

@@ -1,12 +1,12 @@
 using System;
-using CampaignAIImprovements.Behaviors;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Behaviors;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 
-namespace CampaignAIImprovements;
+namespace CampaignAIOverhaul;
 
 // CAI-FEATURE: API for other mods | gate: reading: always, influence: setting:OtherModsInfluence
 // The guide for authors is Docs\Api.md. Only types of the game and of .NET in the signatures, so other mods can find the calls by name and

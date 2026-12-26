@@ -4,7 +4,7 @@ using TaleWorlds.CampaignSystem.LogEntries;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Core;
+namespace CampaignAIOverhaul.Core;
 
 // Towns and castles taken by siege in the last days, with the hour of the capture.
 // Never saved: the game writes a SiegeAftermathLogEntry for every siege, saves it and keeps it for 7 days.

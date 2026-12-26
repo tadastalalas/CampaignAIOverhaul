@@ -1,4 +1,4 @@
-﻿using CampaignAIImprovements.Core;
+﻿using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Party;
@@ -6,7 +6,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.CampaignSystem.Siege;
 using TaleWorlds.Library;
 
-namespace CampaignAIImprovements.Behaviors;
+namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Lords break into besieged places when nobody can save them from outside | gate: setting:BreakIn, needs setting:HelpBesieged
 // He rides there with the game's own order to defend, so the enemy can catch him. With that order the game lets him wait outside. At the

@@ -1,9 +1,9 @@
-﻿using CampaignAIImprovements.Core;
+﻿using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 
-namespace CampaignAIImprovements.Diagnostics;
+namespace CampaignAIOverhaul.Diagnostics;
 
 // With how many men new lord parties start and where these come from, and whom recruiters bring. Only called while logging is on.
 internal static class ReturnLog

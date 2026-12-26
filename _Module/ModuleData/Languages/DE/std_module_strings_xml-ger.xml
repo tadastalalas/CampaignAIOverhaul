@@ -4,7 +4,7 @@
 		<tag language="Deutsch" />
 	</tags>
 	<strings>
-		<string id="CAI_q7RkT2z" text="Verbesserungen der Kampagnen-KI" />
+		<string id="CAI_q7RkT2z" text="Überarbeitung der Kampagnen-KI" />
 		<string id="CAI_Vd4mX9e" text="Technische Einstellungen" />
 		<string id="CAI_bW8nJ5s" text="Protokollierung für Debugging" />
 		<string id="CAI_hY3cL6p" text="Protokollierung für Debugging (nur Englisch). [Standard: deaktiviert]" />

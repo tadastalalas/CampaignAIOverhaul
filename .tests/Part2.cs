@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using CampaignAIImprovements.Behaviors;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
-using CampaignAIImprovements.Models;
+using CampaignAIOverhaul.Behaviors;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
+using CampaignAIOverhaul.Models;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.ComponentInterfaces;

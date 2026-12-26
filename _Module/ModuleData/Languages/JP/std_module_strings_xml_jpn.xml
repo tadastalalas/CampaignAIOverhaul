@@ -4,7 +4,7 @@
 		<tag language="日本語" />
 	</tags>
 	<strings>
-		<string id="CAI_q7RkT2z" text="キャンペーンAIの改善" />
+		<string id="CAI_q7RkT2z" text="キャンペーンAIの刷新" />
 		<string id="CAI_Vd4mX9e" text="技術設定" />
 		<string id="CAI_bW8nJ5s" text="デバッグ用ログ" />
 		<string id="CAI_hY3cL6p" text="デバッグ用ログ（英語のみ）。[デフォルト: 無効]" />

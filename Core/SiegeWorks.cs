@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // The finished siege engines of the besiegers, counted like the game does it for the advantage of the walls.
 internal struct SiegeWorks

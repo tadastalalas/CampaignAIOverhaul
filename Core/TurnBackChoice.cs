@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // An army at the walls of an enemy place while a place of its own realm is besieged, as plain values.
 internal readonly struct TurnBackChoice

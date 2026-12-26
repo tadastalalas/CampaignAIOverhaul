@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // What a besieged place means to a lord, from the weakest to the strongest reason to break in.
 internal enum BreakInTie

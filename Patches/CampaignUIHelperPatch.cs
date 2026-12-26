@@ -1,13 +1,13 @@
 ﻿using System;
-using CampaignAIImprovements.Behaviors;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Behaviors;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.ViewModelCollection;
 using TaleWorlds.Localization;
 
-namespace CampaignAIImprovements.Patches;
+namespace CampaignAIOverhaul.Patches;
 
 // CAI-FEATURE: Lords show their reasons | gate: setting:ShowReasons | Postfix: adds a line below the text about what a party does (party and army tooltip, party list)
 // Low priority = after other mods: Bellum Civile replaces this text for armies that support another one.

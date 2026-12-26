@@ -1,4 +1,4 @@
-﻿namespace CampaignAIImprovements.Core;
+﻿namespace CampaignAIOverhaul.Core;
 
 // How strong a party is compared to what it could be, as plain values. An army counts as a whole.
 internal readonly struct PartyShape

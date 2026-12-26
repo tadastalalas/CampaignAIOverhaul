@@ -1,13 +1,13 @@
 ﻿using System;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.CampaignSystem.Siege;
 
-namespace CampaignAIImprovements.Behaviors;
+namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Lords free captives, Lords take revenge: who is captive, who wants revenge | gate: always (what follows from it: setting:FreeCaptives, setting:TakeRevenge)
 // CAI-FEATURE: Captive log: who took whom, where he is held, how he got free, who went after him | gate: setting:LoggingEnabled

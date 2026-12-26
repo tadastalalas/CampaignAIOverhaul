@@ -1,6 +1,6 @@
 ﻿using System;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.ComponentInterfaces;
 using TaleWorlds.CampaignSystem.MapEvents;
@@ -9,7 +9,7 @@ using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
-namespace CampaignAIImprovements.Models;
+namespace CampaignAIOverhaul.Models;
 
 // CAI-FEATURE: Realms fight one war at a time: who stays at home when the army is called | gate: setting:OneWarAtATime | Wrapper: takes lords with a threatened home and unhappy lords off the list
 // CAI-FEATURE: Lords help besieged places: nobody is called away from his own clan's besieged town or castle | gate: setting:HelpBesieged | Wrapper: takes these lords off the list

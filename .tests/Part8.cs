@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Linq;
-using CampaignAIImprovements.Behaviors;
-using CampaignAIImprovements.Core;
-using CampaignAIImprovements.Diagnostics;
+using CampaignAIOverhaul.Behaviors;
+using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using HarvestAndProduction.Behaviors;
 using HarvestAndProduction.PartyComponents;
 using HarvestAndProduction.Patches;

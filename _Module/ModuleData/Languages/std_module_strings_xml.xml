@@ -4,7 +4,7 @@
 		<tag language="English" />
 	</tags>
 	<strings>
-		<string id="CAI_q7RkT2z" text="Campaign AI Improvements" />
+		<string id="CAI_q7RkT2z" text="Campaign AI Overhaul" />
 		<string id="CAI_Vd4mX9e" text="Technical settings" />
 		<string id="CAI_bW8nJ5s" text="Logging for debugging" />
 		<string id="CAI_hY3cL6p" text="Logging for debugging (English only). [Default: disabled]" />
