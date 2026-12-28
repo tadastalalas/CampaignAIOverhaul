@@ -22,7 +22,7 @@
 		<string id="CAI_LkFZg6R" text="Lordes libertam prisioneiros" />
 		<string id="CAI_mikVVAP" text="Um lorde que fica sabendo que o seu governante, um parente ou um amigo foi capturado fica duas vezes mais disposto a perseguir o captor quando ele está por perto. Os exércitos preferem sitiar a cidade ou o castelo onde um lorde do seu reino está preso, principalmente o seu governante. As notícias levam tempo para chegar. Você conta como qualquer outro prisioneiro. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
 		<string id="CAI_9lw0Tgg" text="Lordes se vingam" />
-		<string id="CAI_rpdeUpW" text="Um lorde que foi capturado, ou cujo clã teve uma aldeia saqueada, prefere perseguir e sitiar o clã responsável durante 21 dias. Isso também vale contra você. Um clã em disputa sangrenta com você faz isso enquanto a disputa durar. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_rpdeUpW" text="Um lorde que foi capturado, ou cujo clã teve uma aldeia saqueada, prefere perseguir e sitiar o clã responsável durante 21 dias. Isso também vale contra você. Um clã em disputa sangrenta com você faz isso enquanto a disputa durar. Com o mod Bonds of Calradia e “Lordes seguem o amor e o ódio”, um lorde também quer vingança contra o clã de alguém de quem guarda rancor, por exemplo por um parente morto. Isso nunca vale contra você. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
 		<string id="CAI_Yx3Rj8C" text="Saques seguem o caráter e a raiva" />
 		<string id="CAI_p6KdU0h" text="Lordes cruéis saqueiam com mais frequência, lordes misericordiosos raramente. Os lordes preferem aldeias ricas e as dos clãs que odeiam ou dos quais querem se vingar, e deixam em paz as aldeias muito pobres. Isso também vale contra você. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
 		<string id="CAI_Tq8Wz2F" text="Lordes mostram seus motivos" />
@@ -54,6 +54,8 @@
 		<string id="CAI_u8RfWm2" text="Quando ninguém consegue salvar de fora uma cidade ou castelo sitiado, lordes do mesmo reino podem abrir caminho para dentro, no máximo dois grupos: o clã do dono, parentes próximos e bons amigos. Quando restam ao reino apenas uma ou duas cidades e castelos, mais de dois podem vir, e o governante os defende como se fossem seus. Depende do laço entre eles, da coragem e de o lugar ainda poder resistir. Eles perdem homens na entrada e ficam até o fim do cerco. O estoque de um lugar sitiado passa a alimentar os grupos lá dentro, o seu também. Só funciona com “Os lordes ajudam lugares sitiados”. A patrulha de um lugar sitiado pode voltar para dentro às escondidas à noite, a sua também. Lordes e companheiros do seu clã nunca abrem caminho por conta própria. [Padrão: habilitado]" />
 		<string id="CAI_Nx5TjL4" text="Máximo de homens para forçar a entrada" />
 		<string id="CAI_y2HsVc9" text="Lordes com mais homens não forçam a entrada em um lugar sitiado. O governante e o clã do dono podem, e todos podem quando restam ao reino apenas uma ou duas cidades e castelos. O mesmo vale para você, com todos os homens do seu exército somados, mesmo quando os lordes não forçam a entrada. [Padrão: 200]" />
+		<string id="CAI_Jh7wQe3" text="Exércitos lutam contra exércitos inimigos" />
+		<string id="CAI_v4GnXs6" text="Um exército avança contra um exército inimigo a até meio dia de distância quando pode vencê-lo e alcançá-lo, em vez de passar por ele rumo a um cerco. Depois volta ao seu alvo. Líderes corajosos aceitam chances piores. Ele desiste após um dia e não abandona um cerco já iniciado. Isso também vale contra o seu exército. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
 		<string id="CAI_Wd6PaE1" text="Motivo: ninguém consegue salvar este lugar de fora, por isso querem forçar a entrada." />
 		<string id="CAI_g7ZtKo5" text="{LORD} forçou a entrada em {PLACE} e perdeu {MEN} homens no caminho." />
 		<string id="CAI_Qe4LbX8" text="Você tem homens demais para forçar a entrada. No máximo {MEN} conseguem passar." />
@@ -64,12 +66,12 @@
 		<string id="CAI_Lm9sYc4" text="Outros mods podem influenciar os lordes" />
 		<string id="CAI_a7VrJt3" text="Outros mods podem tornar um lugar mais ou menos atraente para os lordes, ou impedi-los de iniciar um novo cerco ou saque. Os lordes continuam decidindo por si mesmos. Só importa se você usa um mod que faz isso. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
 		<string id="CAI_Kd2hNw8" text="Motivo: {TEXT}" />
-		<string id="CAI_Dr5mWq8" text="Dramalord" />
+		<string id="CAI_Dr5mWq8" text="Amor e ódio (Dramalord, Bonds of Calradia)" />
 		<string id="CAI_Lv2xHt6" text="Lordes seguem o amor e o ódio" />
-		<string id="CAI_s9EbKc3" text="Só funciona com o mod Dramalord. Os lordes tratam amantes, noivos e cônjuges secretos como marido ou esposa: libertam-nos e forçam a entrada em um lugar sitiado por eles. Amigos também contam. Um lorde com profundo ressentimento por alguém não o liberta, não ajuda seus lugares sitiados e não marcha no mesmo exército. Governantes, família e o próprio clã são exceções. Um lorde que odeia você não pode ser chamado para o seu exército, a menos que você governe. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_s9EbKc3" text="Só funciona com o mod Dramalord ou Bonds of Calradia. Os lordes tratam amantes, noivos e cônjuges secretos como marido ou esposa: libertam-nos e forçam a entrada em um lugar sitiado por eles. Amigos também contam. Um lorde com profundo ressentimento por alguém não o liberta, não ajuda seus lugares sitiados e não marcha no mesmo exército. Governantes, família e o próprio clã são exceções. Um lorde que odeia você não pode ser chamado para o seu exército, a menos que você governe. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
 		<string id="CAI_Zn7uYf4" text="{LORD} odeia você e não se juntará ao seu exército." />
 		<string id="CAI_Cw6tLm3" text="Lordes aproveitam tempos calmos" />
-		<string id="CAI_h2VqRz8" text="Em paz, e em uma guerra longe das próprias terras, os lordes não têm pressa quando seu grupo está forte o bastante. Ficam em casa por alguns dias, sempre no mesmo lugar, depois patrulham suas terras e depois vão a um torneio ou visitam um amigo. Isso termina na hora quando um lugar precisa de ajuda, um exército chama ou a comida acaba. Com o mod Dramalord, um amigo ou amante também pode visitar você quando você fica em uma cidade ou castelo do reino dele. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_h2VqRz8" text="Em paz, e em uma guerra longe das próprias terras, os lordes não têm pressa quando seu grupo está forte o bastante. Ficam em casa por alguns dias, sempre no mesmo lugar, depois patrulham suas terras e depois vão a um torneio ou visitam um amigo. Isso termina na hora quando um lugar precisa de ajuda, um exército chama ou a comida acaba. Com o mod Dramalord ou Bonds of Calradia, um amigo ou amante também pode visitar você quando você fica em uma cidade ou castelo do reino dele. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
 		<string id="CAI_Wy5dKp1" text="Perguntar aos lordes o que estão fazendo" />
 		<string id="CAI_m8XsBn4" text="Adiciona a pergunta 'O que você está fazendo no momento?' às conversas com lordes que lideram um grupo. Amigos e lordes do seu reino contam tudo, estranhos só um pouco. Não é possível perguntar a inimigos e a lordes que não gostam de você. [Padrão: habilitado]" />
 		<string id="CAI_Ut3gFx9" text="Motivo: tempos calmos, por isso descansam em casa." />
@@ -77,6 +79,7 @@
 		<string id="CAI_Ns4hQv6" text="Motivo: o torneio em {PLACE}." />
 		<string id="CAI_z1PkYw5" text="Motivo: uma visita a {LORD}." />
 		<string id="CAI_Ob9cTd7" text="Motivo: tempos calmos, por isso descansam em uma cidade amiga." />
+		<string id="CAI_Eq8zUk2" text="Motivo: podem vencer este exército inimigo." />
 		<string id="CAI_Rt5vHj2" text="O que você está fazendo no momento?" />
 		<string id="CAI_a4LpXc8" text="Estamos marchando contra {PLACE} e pretendemos tomar o lugar." />
 		<string id="CAI_Gk9wSz3" text="Estamos sitiando {PLACE}." />
@@ -112,5 +115,8 @@
 		<string id="CAI_Hs4vCq7" text="Estou descansando, nada mais." />
 		<string id="CAI_l3TgMr5" text="Estou mantendo as estradas seguras." />
 		<string id="CAI_Bt8xWn2" text="Nada que interesse a você." />
+		<string id="CAI_Nf5kTq8" text="Estou a caminho para me juntar ao exército de {LORD}." />
+		<string id="CAI_x7RwJb3" text="Estou a caminho para me juntar ao seu exército." />
+		<string id="CAI_Vq3nRb7" text="Motivo: vingança contra o clã {CLAN} por um parente morto." />
 	</strings>
 </base>

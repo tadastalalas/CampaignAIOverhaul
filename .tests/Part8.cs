@@ -227,32 +227,6 @@ internal static partial class Program
             }
         });
 
-        Run("break-in: works with goals off, not with its own option or 'help besieged' off", () =>
-        {
-            foreach ((bool goals, bool help, bool breakIn, bool goes) in new[] { (false, true, true, true), (true, false, true, false), (true, true, false, false) })
-            {
-                (ModSettings.KeepGoals, ModSettings.HelpBesieged, ModSettings.BreakIn) = (goals, help, breakIn);
-                Settlement place = Fort("Home", Us);
-                MobileParty lord = Owner(place, 10f);
-                Besiege(place, Army400());
-                Lucky(lord, place);
-                Think(lord, Defend(place, 1f), Patrol(Fort("Other", Us), 9f));
-                True(BreakIns.TargetOf(lord) == place == goes, $"goals {goals}, help {help}, break-in {breakIn}");
-                ((MBList<TaleWorlds.CampaignSystem.Party.PartyComponents.WarPartyComponent>)Us.WarPartyComponents).Clear();
-            }
-
-            ModSettings.BreakIn = true;
-            Settlement home = Fort("Home2", Us);
-            MobileParty rider = Owner(home, 10f);
-            Besiege(home, Army400());
-            Lucky(rider, home);
-            Think(rider, Defend(home, 1f));
-            ModSettings.BreakIn = false;
-            rider.Position = home.GatePosition;
-            _keeper.TickPartialHourlyAi(rider);
-            True(rider.CurrentSettlement == null && BreakIns.TargetOf(rider) == null, "switched off on his way: he stays outside");
-        });
-
         Run("shelter: who runs into the place when he is chased at the walls", () =>
         {
             BreakInCase chased = GoodCase with { Dice = 0.99f, LordsAhead = 5, HealthyMen = 21, OddsWith = 0.1f, FoodDays = 0f, IsReliefPossible = true };
@@ -333,19 +307,6 @@ internal static partial class Program
             Equal(1, CaiLog.Lines.Count(l => l.Contains("finds no way into Home")), "one line for all frames");
         });
 
-        Run("shelter: after loading he is watched before his first decision", () =>
-        {
-            Settlement place = Fort("Home", Us);
-            MobileParty lord = Owner(place, 10f);
-            Besiege(place, Army400());
-            Unlucky(lord, place);
-            (lord.DefaultBehavior, lord.TargetSettlement, lord.Position) = (AiBehavior.DefendSettlement, place, new CampaignVec2(3f, 0f));
-            _keeper.TickPartialHourlyAi(lord);
-            Chase(lord, Lord(Them));
-            _keeper.Tick(0.1f);
-            True(lord.CurrentSettlement == place, "he is inside");
-        });
-
         Run("shelter: a friend who saves himself gets no thanks", () =>
         {
             Settlement place = Fort("Home", Us);
@@ -386,25 +347,6 @@ internal static partial class Program
                 place.SiegeEvent.BesiegerCamp.LeaderParty.MapEvent = new MapEvent();
             }, byPort: true);
             Stays("somebody can save it", (_, _) => { for (int i = 0; i < 4; i++) At(5f); Wait(1); }); // the lords of a realm are looked up once an hour
-        });
-
-        Run("break-in: the limit of men is not for the ruler, the owner's clan and a last stand", () =>
-        {
-            foreach ((string who, int places, bool goes) in new[] { ("friend", 3, false), ("ruler", 3, true), ("owner", 3, true), ("friend", 2, true) })
-            {
-                Reset();
-                Settlement place = Fort("Home", Us);
-                Us.Fiefs = Places(places);
-                MobileParty lord = who == "owner" ? Owner(place, 10f) : Friend(place, 10f);
-                Hero before = Us.Leader;
-                if (who == "ruler") Us.Leader = lord.LeaderHero;
-                Besiege(place, Army400());
-                Lucky(lord, place);
-                ModSettings.BreakInMaxMen = 99;
-                Think(lord, Defend(place, 1f));
-                Us.Leader = before;
-                True(BreakIns.TargetOf(lord) == place == goes, $"{who}, {places} places left: goes {goes}");
-            }
         });
 
         Run("rebels without a kingdom defend their only town, too", () =>
@@ -553,27 +495,6 @@ internal static partial class Program
             True(Notices.Shown.SequenceEqual(new[] { "Lord broke into Home, 21 men lost" }), string.Join("; ", Notices.Shown));
         });
 
-        Run("break-in: waits during a battle, gives up with another order or when the siege is over", () =>
-        {
-            Settlement place = Fort("Home", Us);
-            MobileParty lord = Owner(place, 10f), second = Owner(place, 10f);
-            Besiege(place, Army400());
-            foreach (MobileParty one in new[] { lord, second }) { Lucky(one, place); Think(one, Defend(place, 1f)); one.Position = new CampaignVec2(50f, 0f); }
-            lord.Position = place.GatePosition;
-            place.Party.PlaceEvent = new MapEvent();
-            _keeper.TickPartialHourlyAi(lord);
-            True(lord.CurrentSettlement == null && BreakIns.TargetOf(lord) == place, "the storm has begun: he waits");
-            place.Party.PlaceEvent = null;
-            Set(lord, AiBehavior.PatrolAroundPoint, place, false);
-            _keeper.TickPartialHourlyAi(lord);
-            True(lord.CurrentSettlement == null && BreakIns.TargetOf(lord) == null, "another order");
-            EndSiege(place);
-            second.Position = place.GatePosition;
-            _keeper.TickPartialHourlyAi(second);
-            True(second.CurrentSettlement == null && BreakIns.TargetOf(second) == null, "the siege is over");
-            Equal(100, second.MemberRoster.TotalManCount, "nobody is lost");
-        });
-
         Run("break-in: who no longer decides for himself makes room for others", () =>
         {
             foreach ((string what, Action<MobileParty> change) in new (string, Action<MobileParty>)[]
@@ -620,20 +541,6 @@ internal static partial class Program
                 _keeper.TickPartialHourlyAi(lord);
                 True(lord.CurrentSettlement == place == !isHelping, $"rides there to help already {isHelping}: inside");
             }
-        });
-
-        Run("break-in: takes the place he is closest to", () =>
-        {
-            Settlement friendly = Fort("Friendly", Us), own = Fort("Own", Us);
-            friendly.OwnerClan = new Clan { Leader = new Hero { Name = "Friend" } };
-            MobileParty lord = Owner(own, 10f);
-            lord.LeaderHero.Relations[friendly.OwnerClan.Leader] = 100;
-            Besiege(friendly, Army400());
-            Besiege(own, Army400());
-            string id = Enumerable.Range(0, 100000).Select(i => "l" + i).First(i => new[] { friendly, own }.All(p => BreakInRules.Dice(i, p.StringId, (long)CampaignTime.Hour) < 0.02f));
-            lord.LeaderHero.StringId = id;
-            Think(lord, Defend(friendly, 5f), Defend(own, 1f));
-            Is(lord, AiBehavior.DefendSettlement, own);
         });
 
         Run("break-in: who sails in counts, after loading everybody close who is inside", () =>
@@ -757,22 +664,6 @@ internal static partial class Program
             Near(12f, Reliefs.HoursLeft(siege), "they no longer wait");
             place.Parties[0].MemberRoster.AddToCounts(CharacterObject.Recruit, 100); // 200 x 3.18 x 0.9 / 400
             Near(36f, Reliefs.HoursLeft(siege), "the walls hold for the next days");
-        });
-
-        Run("break-in: a strong garrison without food does not hold, whatever he brings", () =>
-        {
-            foreach ((float stock, bool goes) in new[] { (100f, true), (400f, false) }) // 2.5 and 10 days
-            {
-                Settlement place = Fort("Home" + stock, Us);
-                Garrisoned(place, 210);
-                (place.Town.FoodStocks, place.Town.FoodChange) = (stock, -40f);
-                MobileParty lord = Owner(place, 10f);
-                lord.Food = 300f;
-                Besiege(place, Army400());
-                Lucky(lord, place);
-                Think(lord, Defend(place, 1f), Patrol(Fort("Other", Us), 9f));
-                True(BreakIns.TargetOf(lord) == place == goes, $"{stock} in stock");
-            }
         });
 
         Run("food on the market of a besieged town", () =>

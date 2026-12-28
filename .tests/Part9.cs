@@ -138,29 +138,6 @@ internal static partial class Program
             Few(sailor, 7);
         });
 
-        Run("return: minor clans bring their own troops", () =>
-        {
-            MobileParty lord = Returning();
-            lord.ActualClan.IsMinorFaction = true;
-            Settlement home = Home(lord, "home", 10f, 200);
-            Hero notable = Notable(home, 6);
-            Returns.Start(lord);
-            Few(lord, 12);
-            True(home.Town.GarrisonParty.MemberRoster.TotalManCount == 200 && Left(notable) == 6 && lord.LeaderHero.Gold == 60000, "no garrison, no volunteers");
-            True(lord.MemberRoster.NumberOf(Low) == 9 && lord.MemberRoster.NumberOf(Better) == 3, "mostly the lowest troop");
-
-            // In nobody's service: the closest place he is not at war with.
-            MobileParty free = Returning();
-            free.ActualClan.IsMinorFaction = true;
-            free.ActualClan.Kingdom = null;
-            free.MapFaction = new Kingdom();
-            Settlement hostile = Place(Them, "hostile", 1f, true), friendly = Place(Us, "friendly", 50f, true);
-            Them.Enemies.Add(free.MapFaction);
-            ((MBList<Settlement>)Settlement.All).AddRange(new[] { friendly, hostile });
-            True(StartOf(free) == friendly, "not in the hostile town");
-            Them.Enemies.Remove(free.MapFaction);
-        });
-
         Run("return: who is left alone", () =>
         {
             ModSettings.ReturnWithFewMen = false;

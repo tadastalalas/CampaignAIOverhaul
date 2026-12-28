@@ -1,4 +1,6 @@
-﻿namespace CampaignAIOverhaul.Core;
+﻿using TaleWorlds.CampaignSystem.Party;
+
+namespace CampaignAIOverhaul.Core;
 
 // Everything the mod remembers about one lord party. Never saved.
 internal sealed class LordPlan
@@ -46,6 +48,20 @@ internal sealed class LordPlan
         Calm = null;
         NextCalmStep = null;
         IsLoaded = false;
+    }
+
+    // The enemy army he goes after before he returns to his goal. Null = none.
+    internal Hunt? Hunt { get; private set; }
+
+    // The last one came to nothing: he goes after nobody before this hour.
+    internal double NextHuntHour { get; private set; }
+
+    internal void StartHunt(MobileParty enemy, double hour) => Hunt = new Hunt(enemy, hour);
+
+    internal void EndHunt(double nextHour)
+    {
+        Hunt = null;
+        NextHuntHour = nextHour;
     }
 
     // Results of his last decision.

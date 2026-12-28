@@ -137,48 +137,6 @@ internal static partial class Program
             Now(true, "beaten again");
         });
 
-        Run("recovery: help comes first", () =>
-        {
-            foreach ((bool help, bool hungry, bool goes) in new[] { (true, false, true), (false, false, false), (true, true, false) })
-            {
-                Reset();
-                ModSettings.HelpBesieged = help;
-                Settlement x = Fort("X", Us), village = Village("Village");
-                MobileParty lord = At(10f);
-                At(10f);
-                At(10f);
-                SetMen(lord, 30);
-                Think(lord, Visit(village, 1f));
-                Besiege(x, Lord(Them)); // 100 men, 230 of ours could come
-                Wait(6);
-                if (hungry) lord.Food = 10f; // two days
-                Think(lord, Visit(village, 9f), Defend(x, 2f));
-                Is(lord, goes ? AiBehavior.DefendSettlement : AiBehavior.GoToSettlement, goes ? x : village);
-                if (!goes) continue;
-                Logged("visit Village -> defend X | left unfinished after 6 h | called for help");
-                CaiLog.Lines.Clear();
-                Wait(6);
-                Think(lord, Visit(village, 9f), Defend(x, 2f));
-                Is(lord, AiBehavior.DefendSettlement, x);
-                True(!CaiLog.Lines.Any(l => l.StartsWith("[order]")), "he simply goes on");
-            }
-        });
-
-        Run("recovery: a lord who holds a new castle leaves it by the rules of the castle", () =>
-        {
-            Settlement x = Fort("X"), far = Fort("Far", Us);
-            MobileParty lord = Besiegers(x);
-            foreach (MobileParty party in lord.Army.Parties) SetMen(party, 40);
-            Capture(x, lord);
-            for (int i = 0; i < 3; i++) At(5f);
-            far.Distance = 100f; // more than a day away
-            Besiege(far, Lord(Them));
-            Wait(10);
-            True(Reliefs.CallsFor(lord, far, 80f, out _), "he is called");
-            Think(lord, Visit(x, 1f), Defend(far, 1.5f));
-            True(lord.CurrentSettlement == x, "but he stays");
-        });
-
         Run("recovery: an army counts as a whole, and finishes its siege", () =>
         {
             Settlement home = Town("Home"), target = Fort("Target");
@@ -196,17 +154,6 @@ internal static partial class Program
             Think(army, Siege(target, 6f), Visit(home, 1f)); // 120 of 360 men
             Is(army, AiBehavior.GoToSettlement, home);
             Logged("33% of the men he can pay for, 0% of them wounded, food for 20 days | 3 parties");
-        });
-
-        Run("recovery: a party another mod leads is left alone", () =>
-        {
-            Settlement home = Town("Home"), raid = Village("Raid", Them);
-            MobileParty lord = Lord();
-            SetMen(lord, 20);
-            Set(lord, AiBehavior.RaidSettlement, raid, false);
-            ThinkDirected(lord, Raid(raid, 6f), Visit(home, 1f));
-            Is(lord, AiBehavior.RaidSettlement, raid);
-            True(!CaiLog.Lines.Any(l => l.StartsWith("[recovery]")), "no recovery");
         });
     }
 

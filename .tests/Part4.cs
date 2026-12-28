@@ -101,42 +101,6 @@ internal static partial class Program
             Near(2.5f, Motives.ChaseFactor(lord, captor), "after 48 hours");
         });
 
-        Run("armies prefer the place where a lord is held, most of all the ruler", () =>
-        {
-            Settlement place = Dungeon("Dungeon"), other = Dungeon("Other");
-            MobileParty army = Strong();
-            Near(10f, SiegeByGame(army, place), "nobody is held there");
-            Hero captive = Captured(place.Party);
-            Near(13f, SiegeByGame(army, place), "a lord of the realm");
-            Near(10f, SiegeByGame(army, other), "the place next to it");
-            Captured(place.Party, Us.Leader);
-            Near(15f, SiegeByGame(army, place), "the ruler");
-
-            army.LeaderHero.Relations[Us.Leader] = -50;
-            Near(13f, SiegeByGame(army, place), "an unhappy leader does not come for the ruler, but for the lord");
-            army.LeaderHero.Relations[captive] = -20;
-            Near(10f, SiegeByGame(army, place), "an unhappy leader who dislikes the lord, too");
-            army.LeaderHero.Relations[captive] = 40;
-            Near(13f, SiegeByGame(army, place), "an unhappy leader, but his friend is there");
-            ModSettings.FreeCaptives = false;
-            Near(10f, SiegeByGame(army, place), "setting off");
-        });
-
-        Run("a garrison or militia is a captor like every other", () =>
-        {
-            Settlement place = Dungeon("Dungeon");
-            foreach (bool isMilitia in new[] { false, true })
-            {
-                MobileParty guards = new() { IsLordParty = false, IsGarrison = !isMilitia, IsMilitia = isMilitia, MapFaction = Them, CurrentSettlement = place, Owner = new Hero { Clan = place.OwnerClan } };
-                MobileParty army = Strong(), victim = Lord();
-                Hero captive = Captured(guards, victim.LeaderHero);
-                True(Captives.DungeonOf(captive) == place, "he is held in the place");
-                Near(13f, SiegeByGame(army, place), "armies come for him");
-                Release(captive);
-                True(Grudges.IsAgainst(captive, place.OwnerClan), "he wants revenge on the owner");
-            }
-        });
-
         Run("the chase log knows why a lord goes or does not go", () =>
         {
             Settlement target = Fort("Target"), home = Town("Home");

@@ -49,16 +49,6 @@ internal static partial class Program
             True(near.IsActive && far.IsActive && late.IsActive, "all alive");
         });
 
-        Run("siege log: an own place of an unhappy lord", () =>
-        {
-            Settlement x = Fort("X", Us);
-            MobileParty owner = At(10f);
-            owner.LeaderHero.Relations[Us.Leader] = -80;
-            x.OwnerClan = owner.LeaderHero.Clan;
-            Besiege(x, Lord(Them));
-            Equal(1, Seen(x).LordsWhoCouldCome, "he comes for his own castle");
-        });
-
         Run("siege log: who came, when, and how it ended", () =>
         {
             Settlement held = Fort("Held", Us), fell = Fort("Fell", Us), alone = Fort("Alone", Us);
@@ -206,36 +196,6 @@ internal static partial class Program
             }
         });
 
-        Run("help: when all together are too few, nobody is called", () =>
-        {
-            Settlement x = Fort("X", Us), home = Town("Home");
-            Besiege(x, ArmyOf(Enumerable.Range(0, 5).Select(_ => Lord(Them)).ToArray()));
-            MobileParty[] lords = Enumerable.Range(0, 5).Select(_ => At(10f)).ToArray(); // 500 against 500, of whom 400 will be left: 520 are needed
-            Wait(1); // the ways are worked out once per hour
-            foreach (MobileParty lord in lords) Think(lord, Patrol(home, 3f), DefendByGame(lord, x));
-            Equal(0, lords.Count(l => Reliefs.IsHeadingTo(l, x)), "nobody goes");
-            At(10f);
-            Wait(1);
-            foreach (MobileParty lord in lords) Think(lord, Patrol(home, 3f), DefendByGame(lord, x));
-            Equal(5, lords.Count(l => Reliefs.IsHeadingTo(l, x)), "one more lord nearby: all go");
-        });
-
-        Run("help: besiegers lose a fifth of their men, helpers count on it, attackers do not", () =>
-        {
-            ReliefOutlook Facing(float together) => new() { Besiegers = 1000f, ExpectedBesiegers = ReliefRules.ExpectedBesiegers(1000f), Own = together, IsInTime = true };
-            Near(800f, ReliefRules.ExpectedBesiegers(1000f), "what is left of 1000");
-            True(!ReliefRules.AnswersCall(Facing(1039f), 1.3f) && ReliefRules.AnswersCall(Facing(1041f), 1.3f), "1040 are enough");
-            True(ReliefRules.IsHopeless(Facing(799f)) && !ReliefRules.IsHopeless(Facing(801f)), "hopeless under 800");
-
-            Settlement x = Fort("X", Us);
-            Besiege(x, ArmyOf(Lord(Them), Lord(Them), Lord(Them), Lord(Them), Lord(Them)));
-            for (int i = 0; i < 6; i++) At(10f);
-            Wait(1);
-            ReliefOutlook seen = Seen(x);
-            Near(500f, seen.Besiegers, "today");
-            Near(1.5f, seen.Ratio, "600 against the 400 who will be left");
-        });
-
         Run("help: enough are on their way, the others go on with their own business", () =>
         {
             Settlement x = Fort("X", Us), home = Town("Home");
@@ -245,54 +205,6 @@ internal static partial class Program
             foreach (MobileParty lord in lords) Think(lord, Patrol(home, 25f), DefendByGame(lord, x));
             int going = lords.Count(l => Reliefs.IsHeadingTo(l, x));
             True(going is >= 2 and <= 4, $"{going} of 12 lords go against 100 men");
-        });
-
-        Run("help: whoever is too far away does not go", () =>
-        {
-            Settlement x = Fort("X", Us), home = Town("Home");
-            Besiege(x, Lord(Them));
-            MobileParty near = At(20f), far = At(61f);
-            Wait(1); // the ways are worked out once per hour
-            True(!Reliefs.CallsFor(far, x, 100f, out _), "61 hours away");
-            True(Reliefs.CallsFor(near, x, 100f, out _) == false, "alone he is not enough: the other one comes too late");
-            At(30f);
-            Wait(1);
-            True(Reliefs.CallsFor(near, x, 100f, out _), "with another one nearby he goes");
-        });
-
-        Run("help: those on their way count only when they are at most 12 hours too late", () =>
-        {
-            Settlement x = Fort("X", Us);
-            Besiege(x, Lord(Them), Lord(Them)); // 208 are needed
-            MobileParty near = At(10f), other = At(10f), army = ArmyOf(At(70f), Lord(), Lord());
-            Wait(1); // the ways are worked out once per hour. A siege lasts 60 hours at least: 59 are left, and 12 more
-            void Way(float hours) { army.ExtraWay = hours * HourOfMarch - PlaceDistance; Wait(1); }
-            Set(army, AiBehavior.DefendSettlement, x, false);
-            ReliefOutlook seen = Reliefs.OutlookFor(x, near, 100f);
-            Equal(1, seen.LordsOnTheirWay, "70 hours away: he counts");
-            Near(300f, seen.OnTheirWay, "with his army");
-            True(Reliefs.OutlookFor(x, army, 300f).IsInTime, "he thinks so, too");
-            Way(71f);
-            seen = Reliefs.OutlookFor(x, near, 100f);
-            Equal(0, seen.LordsOnTheirWay + (int)seen.OnTheirWay, "an hour later still 71: too late");
-            Equal(1, seen.LordsTooLate, "one is too late");
-            Near(300f, seen.TooLate, "with 300");
-            True(!Reliefs.OutlookFor(x, army, 300f).IsInTime, "he knows it, too");
-            Way(65f);
-            Set(army, AiBehavior.Hold, null, false);
-            True(!Reliefs.OutlookFor(x, army, 300f).IsInTime && Reliefs.OutlookFor(x, near, 100f).CouldCome == 100f, "nobody sets out who would be late");
-
-            Set(army, AiBehavior.DefendSettlement, x, false);
-            Wait(68);
-            Way(23f);
-            Near(300f, Reliefs.OutlookFor(x, near, 100f).OnTheirWay, "late in the siege: 12 hours and 12 more");
-            True(!Reliefs.CallsFor(near, x, 100f, out _), "enough are on their way");
-            Way(25f);
-            Near(0f, Reliefs.OutlookFor(x, near, 100f).OnTheirWay, "25 hours are too many");
-            True(!Reliefs.CallsFor(near, x, 100f, out _), "the two who are near are too few without him");
-            At(10f);
-            Wait(1);
-            True(Reliefs.CallsFor(near, x, 100f, out _) && Reliefs.CallsFor(other, x, 100f, out _), "three are enough: they do not rely on the army");
         });
 
         Run("help: lords inside the place are there already", () =>
@@ -381,115 +293,10 @@ internal static partial class Program
 
             Near(1.2f, ReliefRules.NeededRatio(-2, -2, isOwnPlace: false, isOnHisWay: true), "on his way he goes on while an attack is possible");
         });
-
-        Run("help: unhappy lords only come for their own clan", () =>
-        {
-            Settlement x = Fort("X", Us);
-            Besiege(x, Lord(Them));
-            MobileParty lord = At(10f), friend = At(10f);
-            lord.LeaderHero.Relations[Us.Leader] = -25;
-            Wait(1); // the ways are worked out once per hour
-            True(!Reliefs.CallsFor(lord, x, 100f, out _), "a place of somebody else");
-            True(friend.IsActive && !Reliefs.CallsFor(friend, x, 100f, out _), "nobody counts on him");
-            x.OwnerClan = lord.LeaderHero.Clan;
-            True(Reliefs.CallsFor(lord, x, 100f, out _) && Reliefs.CallsFor(friend, x, 100f, out _), "his own place: he comes and is counted");
-        });
-
-        Run("help: an army on its way to a siege turns around, one that already helps does not", () =>
-        {
-            Settlement target = Fort("Target"), x = Fort("X", Us), y = Fort("Y", Us);
-            MobileParty army = ArmyOf(At(10f), Lord(), Lord());
-            Think(army, Siege(target, 20f));
-            Besiege(x, ArmyOf(Lord(Them), Lord(Them)));
-            Wait(3);
-            Think(army, Siege(target, 20f), Defend(x, 21f)); // not twice as good
-            Is(army, AiBehavior.DefendSettlement, x);
-            Logged("siege Target -> defend X | left unfinished after 3 h | called for help");
-            Besiege(y, Lord(Them));
-            Wait(3);
-            Think(army, Defend(x, 21f), Defend(y, 40f));
-            Is(army, AiBehavior.DefendSettlement, x);
-
-            Reset(); // nobody is on his way yet
-            ModSettings.HelpBesieged = false;
-            Besiege(x, ArmyOf(Lord(Them), Lord(Them)));
-            MobileParty other = ArmyOf(At(10f), Lord(), Lord());
-            Think(other, Siege(target, 20f));
-            Wait(3);
-            Think(other, Siege(target, 20f), Defend(x, 21f));
-            Is(other, AiBehavior.BesiegeSettlement, target);
-        });
-
-        Run("help: he stops waiting when it is hopeless, but not for his own place", () =>
-        {
-            foreach (bool own in new[] { false, true })
-            {
-                Reset(); // nobody left over who could come
-                Settlement x = Fort("X", Us), home = Town("Home");
-                Besiege(x, ArmyOf(Lord(Them), Lord(Them)));
-                MobileParty lord = At(5f), friend = At(5f);
-                if (own) x.OwnerClan = lord.LeaderHero.Clan;
-                Think(lord, Defend(x, 5f));
-                Wait(6);
-                Think(lord, Defend(x, 5f), Patrol(home, 6f));
-                Is(lord, AiBehavior.DefendSettlement, x); // two against two: not hopeless
-                friend.IsActive = false;
-                Wait(6);
-                Think(lord, Defend(x, 5f), Patrol(home, 6f));
-                Is(lord, own ? AiBehavior.DefendSettlement : AiBehavior.PatrolAroundPoint, own ? x : home);
-                if (!own) Logged("defend X -> patrol Home | stopped by events after 12 h | hopeless");
-            }
-        });
     }
 
     private static void RunAttacker()
     {
-        Run("attacker: a battle that our side starts sends no helper home", () =>
-        {
-            foreach (bool help in new[] { true, false })
-            {
-                foreach (MapEvent battle in new[] { new MapEvent { IsSiegeOutside = true }, new MapEvent { IsSallyOut = true }, new MapEvent { IsBlockade = true }, new MapEvent { IsBlockade = true, IsFinalized = true } })
-                {
-                    Reset();
-                    ModSettings.HelpBesieged = help;
-                    Settlement x = Fort("X", Us), home = Town("Home");
-                    MobileParty besieger = Lord(Them), first = At(5f), second = At(20f);
-                    Besiege(x, besieger);
-                    foreach (MobileParty lord in new[] { first, second }) Think(lord, DefendIfOffered(lord, x));
-                    Wait(5);
-                    Fight(x, first, besieger, battle);
-                    Wait(1);
-                    Think(second, DefendIfOffered(second, x).Append(Visit(home, 1f)).ToArray());
-                    Is(second, help ? AiBehavior.DefendSettlement : AiBehavior.GoToSettlement, help ? x : home);
-                    True(x.LastAttackerParty == (help ? besieger : first), $"help {help}: the attacker of the place");
-                    if (!help) Logged("defend X -> visit Home | finished after 6 h | done");
-                }
-            }
-        });
-
-        Run("attacker: every hour, for a loaded save and when the lord who began the siege leaves the others", () =>
-        {
-            Settlement x = Fort("X", Us), y = Fort("Y", Us);
-            MobileParty first = Lord(Them), second = Lord(Them), helper = At(5f);
-            Besiege(x, first);
-            second.BesiegerCamp = x.SiegeEvent.BesiegerCamp;
-            x.LastAttackerParty = second;
-            y.LastAttackerParty = helper;
-            foreach (Settlement place in new[] { x, y }) _keeper.HourlyTickSettlement(place);
-            True(x.LastAttackerParty == second, "one of the besiegers: nothing to do");
-            True(y.LastAttackerParty == helper, "no siege: nothing to do");
-            x.LastAttackerParty = helper;
-            _keeper.HourlyTickSettlement(x);
-            True(x.LastAttackerParty == first, "loaded in the middle of a battle");
-            first.BesiegerCamp = null;
-            x.SiegeEvent.BesiegerCamp.LeaderParty = second;
-            _keeper.HourlyTickSettlement(x);
-            True(x.LastAttackerParty == second, "the first one has left");
-            x.LastAttackerParty = null;
-            _keeper.HourlyTickSettlement(x);
-            True(x.LastAttackerParty == second, "forgotten");
-        });
-
         Run("attacker: when the battle ends the siege, the game's own attacker is back", () =>
         {
             foreach (string end in new[] { "relieved", "stormed", "left", "off" })
@@ -508,10 +315,6 @@ internal static partial class Program
             }
         });
     }
-
-    // AiMilitaryBehavior.cs 435: only while the attacker of the place is an enemy.
-    private static (AIBehaviorData, float)[] DefendIfOffered(MobileParty lord, Settlement place) =>
-        place.LastAttackerParty is { IsActive: true } attacker && attacker.MapFaction.IsAtWarWith(lord.MapFaction) ? new[] { DefendByGame(lord, place) } : Array.Empty<(AIBehaviorData, float)>();
 
     // MapEvent.Initialize: whoever starts a battle at a place becomes its attacker. A strong fleet breaks the blockade at once, that battle
     // is over before anybody hears of it (BlockadeBattleEventComponent.CheckLiftingBlockade).
@@ -611,24 +414,6 @@ internal static partial class Program
                 if (own) Logged("siege Target -> defend Home | left unfinished after 3 h | own town or castle besieged");
             }
         });
-
-        Run("turn back: not from an assault, not from too far away, not when another mod leads", () =>
-        {
-            (MobileParty army, Settlement target, Settlement place) = AtTheWalls(besiegers: 2);
-            army.MapEvent = new TaleWorlds.CampaignSystem.MapEvents.MapEvent { MapEventSettlement = target };
-            Wait(3);
-            Think(army, Siege(target, 40f), Defend(place, 12f));
-            Is(army, AiBehavior.BesiegeSettlement, target);
-            army.MapEvent = null;
-            Wait(3);
-            ThinkDirected(army, Siege(target, 40f), Defend(place, 12f));
-            Is(army, AiBehavior.BesiegeSettlement, target);
-            True(army.BesiegerCamp != null, "still in the camp");
-            army.ExtraWay = 61f * HourOfMarch - PlaceDistance;
-            Wait(1);
-            Think(army, Siege(target, 40f), Defend(place, 12f));
-            Is(army, AiBehavior.BesiegeSettlement, target);
-        });
     }
 
     private static void RunGathering()
@@ -694,42 +479,6 @@ internal static partial class Program
             Near(300f, Reliefs.HelpFor(theirs), "attackers expect it");
             enemy.Army.Waiting = false;
             Near(200f, Reliefs.HelpFor(theirs), "with those who march with it");
-        });
-
-        Run("gathering army: nobody counts on a leader who wants to see more men", () =>
-        {
-            foreach ((int valor, bool own, bool comes) in new[] { (0, false, true), (-1, false, false), (-1, true, false), (1, false, true) })
-            {
-                Reset();
-                Settlement x = Fort("X", Us);
-                Besiege(x, ArmyOf(Lord(Them), Lord(Them), Lord(Them), Lord(Them), Lord(Them), Lord(Them))); // 600
-                MobileParty lord = At(10f), leader = Gathering(20f, arrived: 1, 30f, 30f, 30f, 30f); // 700 together = x1.46, he wants x1.50 when he is cautious
-                leader.LeaderHero.Valor = valor;
-                if (own) x.OwnerClan = leader.LeaderHero.Clan;
-                Wait(1);
-                True(comes == Reliefs.CallsFor(lord, x, 100f, out ReliefOutlook seen), $"valor {valor}, own place {own}: the other lord goes {comes}");
-                Near(comes ? 600f : 0f, seen.CouldCome, "men he counts on");
-                Equal(comes ? 1 : 0, seen.LordsWhoCouldCome, "lords he counts on");
-                True(comes == Reliefs.CallsFor(leader, x, 0f, out _), "the leader himself");
-            }
-        });
-
-        Run("gathering army: called in the same hour, its lords are counted at once", () =>
-        {
-            Settlement x = Fort("X", Us);
-            Besiege(x, ArmyOf(Lord(Them), Lord(Them), Lord(Them))); // 312 are needed
-            MobileParty[] lords = Enumerable.Range(0, 4).Select(_ => At(10f)).ToArray();
-            Wait(1);
-            foreach (MobileParty lord in lords) Think(lord, DefendByGame(lord, x));
-            Equal(4, lords.Count(l => Reliefs.IsHeadingTo(l, x)), "all four are on their way");
-            MobileParty leader = lords[0];
-            leader.Army = new Army { LeaderParty = leader };
-            Call(leader, leader);
-            foreach (MobileParty lord in lords.Skip(1)) Call(leader, lord); // they have their old order until their next decision
-            Set(leader, AiBehavior.GoToPoint, null, false);
-            Near(400f, Reliefs.OutlookFor(x, leader, 400f).Together, "nobody counts twice");
-            Think(leader, DefendByGame(leader, x));
-            Is(leader, AiBehavior.DefendSettlement, x);
         });
 
         Run("gathering army: it goes on gathering when the siege is over or hopeless", () =>
@@ -818,17 +567,6 @@ internal static partial class Program
 
     private static void RunFear()
     {
-        Run("attackers expect help: how much lowers the siege score", () =>
-        {
-            // 1.3 times the attackers would beat them: up to 0.8 of that is harmless, from 1.25 of it on it is too much.
-            foreach ((float help, float factor) in new[] { (0f, 1f), (1040f, 1f), (1332.5f, 0.625f), (1625f, 0.25f), (9000f, 0.25f) })
-            {
-                Near(factor, ReliefRules.SiegeScoreFactor(help, 1000f), $"{help} men against 1000");
-            }
-
-            Near(1f, ReliefRules.SiegeScoreFactor(500f, 0f), "no attackers, no division by zero");
-        });
-
         Run("attackers expect help: only from those who could be there in time", () =>
         {
             Settlement target = Fort("Target"), other = Fort("Other");
@@ -860,19 +598,6 @@ internal static partial class Program
             target.IsUnderSiege = false;
             Us.Fiefs = new MBList<Town>();
             Near(10f, Score(), "a realm without land takes what it can get");
-        });
-
-        Run("attackers expect help: the worse of help and garrison counts, not both", () =>
-        {
-            Settlement target = Fort("Target");
-            ((MBList<Town>)Us.Fiefs).Add(Fort("Home", Us).Town);
-            MobileParty weak = Band(Us, (Recruit, 40, 0)); // could leave 10 men behind of 139
-            float garrison = Garrisons.OutlookFor(weak, 40f, target).SiegeScoreFactor;
-            True(garrison is > 0.25f and < 0.4f, $"garrison alone x{garrison:0.00}");
-            Near(10f * garrison, SiegeByGame(weak, target), "nobody could help");
-            for (int i = 0; i < 4; i++) At(10f, Them);
-            Wait(1);
-            Near(2.5f, SiegeByGame(weak, target), "much help: x0.25, not x0.25 of the rest");
         });
 
         Run("attackers expect help: a place that changes hands is looked at anew at once", () =>

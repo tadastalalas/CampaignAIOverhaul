@@ -46,30 +46,6 @@ internal static partial class Program
             }
         });
 
-        Run("politics, sieges: what has begun goes on, an aim that is ours changes nothing, settings off", () =>
-        {
-            UseBellum();
-            Settlement place = Dungeon("Place"), claimed = Fort("Claimed"), ours = Fort("Ours", Us);
-            MobileParty army = Strong();
-            Aim(Us, Them, "Conquest", place, ours);
-            Bellum.Claims[army.LeaderHero.Clan] = new() { claimed };
-            Bellum.Will[army.LeaderHero.Clan] = 5f;
-            True(PoliticalAims.KindOf(army, ours, isSiege: true) == PoliticalKind.None, "ours");
-            Near(1f, PatrolScore(army, ours), "no better patrol for an aim");
-            ModSettings.WarWill = false;
-            Near(15f, SiegeByGame(army, place), "war will off");
-            ModSettings.FollowWarAims = false;
-            Near(10f, SiegeByGame(army, place), "war aims off");
-            Near(10f, SiegeByGame(army, claimed), "claims, too");
-            ModSettings.WarWill = ModSettings.FollowWarAims = true;
-            Besiege(place, army);
-            Near(10f, SiegeByGame(army, place), "it goes on");
-            place.SiegeEvent = null;
-            army.BesiegerCamp = null;
-            BellumApi.Connect(null);
-            Near(10f, SiegeByGame(army, place), "no Bellum Civile");
-        });
-
         Run("politics, raids: villages of the aim, those that already brought war score", () =>
         {
             UseBellum();
@@ -108,16 +84,6 @@ internal static partial class Program
                 Is(army, isAllowed ? AiBehavior.BesiegeSettlement : AiBehavior.PatrolAroundPoint, isAllowed ? border.Theirs : home);
                 ResetAll();
             }
-        });
-
-        Run("war aims: rebels take what their aim names, also with too many enemies", () =>
-        {
-            UseBellum();
-            Border border = TwoEnemies(1100f);
-            Bellum.Parents[Us] = Them;
-            Aim(Us, Them, "Independence", border.Theirs);
-            True(WarPlans.PlanOf(Us).IsOverrun && !WarPlans.Forbids(Strong(), border.Theirs), "their aim");
-            True(WarPlans.Forbids(Strong(), border.Norths), "a conquest");
         });
 
         Run("war aims: an aim next to our land and the war score count for the main enemy", () =>
@@ -260,38 +226,6 @@ internal static partial class Program
             }
         });
 
-        Run("main enemy: invader, rebels with land, points; a higher one at once", () =>
-        {
-            UseBellum();
-            Border border = TwoEnemies(2000f);
-            True(WarPlans.PlanOf(Us).MainEnemy == Them, "points");
-            True(WarPlans.PlanOf(Us).BorderClans.Contains(Us.Leader.Clan), "the border clan stays at home");
-            Bellum.Parents[border.North] = Us;
-            Wait(7);
-            True(WarPlans.PlanOf(Us).MainEnemy == border.North, "rebels at once");
-            True(WarPlans.PlanOf(Us).BorderClans.Count == 0, "in a rebellion nobody stays at home for a border");
-            Logged("main enemy North (rebels)");
-
-            Besiege(border.Ours, Lord(Them));
-            Wait(7);
-            True(WarPlans.PlanOf(Us).MainEnemy == Them, "invader at once");
-            Logged("main enemy Them (invader)");
-            True(WarPlans.IsHomeThreatened(Us, Us.Leader.Clan) == WarPlans.IsHomeThreatened(Us, border.Ours.OwnerClan), "same clan");
-            border.Ours.SiegeEvent = null;
-            Wait(7);
-            True(WarPlans.PlanOf(Us).MainEnemy == border.North, "he leaves, the rebels again");
-
-            MobileParty army = Marching(5f);
-            Set(army, AiBehavior.BesiegeSettlement, border.Norths, false);
-            GiveOrder(army, AiBehavior.BesiegeSettlement, border.Norths);
-            Why(army, ReasonKind.AgainstRebels, "tooltip");
-
-            ModSettings.FeudsAndRebellions = false;
-            WarPlans.Clear();
-            True(WarPlans.PlanOf(Us).BorderClans.Count > 0, "setting off");
-            Why(army, WarPlans.PlanOf(Us).MainEnemy == border.North ? ReasonKind.MainEnemy : ReasonKind.None, "setting off: no rebels");
-        });
-
         Run("main enemy: rebels far away count, rebels without land do not", () =>
         {
             UseBellum();
@@ -307,15 +241,6 @@ internal static partial class Program
             Us.CurrentTotalStrength = 500f;
             Wait(7);
             True(WarPlans.PlanOf(Us).IsOverrun && !WarPlans.Forbids(Strong(), far), "their places are no conquest");
-        });
-
-        Run("main enemy: an invader has no special place in a realm without a war at home", () =>
-        {
-            UseBellum();
-            Border border = TwoEnemies(2000f);
-            True(WarPlans.PlanOf(Us).MainEnemy == Them, "first");
-            Besiege(border.Ours, Lord(border.North));
-            True(PoliticalAims.EnemyKindOf(Us, border.North) == EnemyKind.Ordinary, "the points of the siege count, as before");
         });
 
         Run("main enemy: in a feud the opponent, then whoever besieges us or our liege", () =>
@@ -370,78 +295,6 @@ internal static partial class Program
             Bellum.Parleys.Add((Us, east));
             Wait(1);
             True(WarPlans.PlanOf(Us).MainEnemy == east, "setting off");
-        });
-
-        Run("peace talks: with rebels while another enemy is at the border", () =>
-        {
-            UseBellum();
-            Border border = TwoEnemies(2000f);
-            Bellum.Parents[border.North] = Us;
-            True(WarPlans.PlanOf(Us).MainEnemy == border.North, "rebels");
-            Bellum.Parleys.Add((Us, border.North));
-            Wait(1);
-            True(WarPlans.PlanOf(Us).MainEnemy == null, "no main enemy");
-            Near(10f, SiegeByGame(Strong(), border.Theirs), "the foreign war goes on");
-            Near(0.1f, SiegeByGame(Strong(), border.Norths), "not against the rebels");
-        });
-
-        Run("peace talks: nobody begins a siege or raid, with the goals on and off", () =>
-        {
-            foreach (bool keepGoals in new[] { true, false })
-            {
-                UseBellum();
-                ModSettings.KeepGoals = keepGoals;
-                Settlement place = Dungeon("Place"), home = Town("Home", Us), village = Village("Village", Them);
-                village.OwnerClan.Leader = new Hero { Name = "Owner", Clan = village.OwnerClan, MapFaction = Them };
-                village.Village.Settlement = village;
-                Bellum.Parleys.Add((Us, Them));
-                MobileParty army = Strong(), raider = Lord();
-                Think(army, Siege(place, 5f), Patrol(home, 0.05f));
-                Is(army, AiBehavior.PatrolAroundPoint, home);
-                Think(raider, Raid(village, 5f), Patrol(home, 0.05f));
-                Is(raider, AiBehavior.PatrolAroundPoint, home);
-                Near(0.1f, SiegeByGame(army, place), "never 0");
-
-                Bellum.Orders.Add(army.Army);
-                Think(army, Siege(place, 5f), Patrol(home, 0.05f));
-                Is(army, AiBehavior.BesiegeSettlement, place); // the ruler's order
-                Bellum.Orders.Clear();
-                Besiege(place, army);
-                Think(army, Siege(place, 5f), Patrol(home, 0.05f));
-                Is(army, AiBehavior.BesiegeSettlement, place); // it goes on
-                raider = Lord();
-                raider.MapEvent = new MapEvent { IsRaid = true, MapEventSettlement = village };
-                Near(10f, SiegeByGame(raider, village, Army.ArmyTypes.Raider), "a raid goes on");
-
-                ModSettings.WarWill = false;
-                raider = Lord();
-                Think(raider, Raid(village, 5f), Patrol(home, 0.05f));
-                Is(raider, AiBehavior.RaidSettlement, village);
-                ResetAll();
-            }
-        });
-
-        Run("a realm without land: its politics count, the other rules do not", () =>
-        {
-            UseBellum();
-            Settlement place = Fort("Place"), other = Fort("Other");
-            Equal(0, Us.Fiefs.Count, "land");
-            Aim(Us, Them, "Conquest", place);
-            Near(15f, SiegeByGame(Strong(), place), "aim");
-            Near(10f, SiegeByGame(Strong(), other), "other place");
-            Bellum.Parleys.Add((Us, Them));
-            Wait(1);
-            Near(0.1f, SiegeByGame(Strong(), place), "peace talks");
-        });
-
-        Run("a client realm and a private war without politics: as before", () =>
-        {
-            UseBellum();
-            Border border = TwoEnemies(2000f);
-            True(WarPlans.PlanOf(Us).MainEnemy == Them, "main enemy");
-            Near(13f, SiegeByGame(Strong(), border.Theirs), "main");
-            Near(6.5f, SiegeByGame(Strong(), border.Norths), "other");
-            True(CaiLog.Lines.Any(l => l.Contains("[war] Us: main enemy Them |")), "the log names no kind");
         });
     }
 

@@ -130,11 +130,11 @@ internal sealed partial class GoalKeeper
         return chosen;
     }
 
-    // 0 = no reason to visit him. To you only those come who have a bond with you in Dramalord.
+    // 0 = no reason to visit him. To you only those come who have a bond with you in Dramalord or Bonds of Calradia.
     private static int LevelOf(Hero lord, Hero host)
     {
         bool isPlayer = host == Hero.MainHero;
-        if (isPlayer && DramalordApi.BondOf(lord, host) == BondKind.None) return 0;
+        if (isPlayer && !Hearts.HasBond(lord, host)) return 0;
         if (Hearts.IsLoved(lord, host)) return LovedLevel;
         if (Hearts.IsFriend(lord, host)) return FriendLevel;
         return !isPlayer && !host.IsChild && host.Clan != lord.Clan && !Hearts.Resents(lord, host) && Relations.Between(lord, host) >= Balance.Calm.FriendRelation ? GoodRelationLevel : 0;

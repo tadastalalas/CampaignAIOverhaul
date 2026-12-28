@@ -10,6 +10,7 @@ public class ModConfiguration
     public const int BreakInMaxMenDefault = 200;
     public const int BreakInMaxMenMin = 50;
     public const int BreakInMaxMenMax = 1000;
+    public const bool FightArmiesDefault = true;
     public const bool OneWarAtATimeDefault = true;
     public const bool RecoverFirstDefault = true;
     public const bool ReturnWithFewMenDefault = true;
@@ -43,6 +44,7 @@ public class ModConfiguration
         public bool HelpBesieged { get; set; } = HelpBesiegedDefault;
         public bool BreakIn { get; set; } = BreakInDefault;
         public int BreakInMaxMen { get; set; } = BreakInMaxMenDefault;
+        public bool FightArmies { get; set; } = FightArmiesDefault;
         public bool OneWarAtATime { get; set; } = OneWarAtATimeDefault;
         public bool RecoverFirst { get; set; } = RecoverFirstDefault;
         public bool ReturnWithFewMen { get; set; } = ReturnWithFewMenDefault;
@@ -64,7 +66,7 @@ public class ModConfiguration
         public bool WarWill { get; set; } = WarWillDefault;
     }
 
-    // Only works with the mod Dramalord.
+    // Only works with the mod Dramalord or Bonds of Calradia. The name stays: it is in the files of the players.
     public class DramalordSection
     {
         public bool LoveAndHatred { get; set; } = LoveAndHatredDefault;

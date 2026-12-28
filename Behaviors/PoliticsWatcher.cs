@@ -6,7 +6,7 @@ using TaleWorlds.CampaignSystem;
 namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Bellum Civile log: was it found, and once a day what it says about every war | gate: setting:LoggingEnabled
-// CAI-FEATURE: Dramalord log: was it found, and once a day how often love and hatred decided | gate: setting:LoggingEnabled
+// CAI-FEATURE: Dramalord and Bonds of Calradia log: were they found, and once a day how often love and hatred decided | gate: setting:LoggingEnabled
 // An event receiver like GoalKeeper. It changes nothing in the game.
 internal sealed class PoliticsWatcher : CampaignEventReceiver
 {
@@ -34,7 +34,7 @@ internal sealed class PoliticsWatcher : CampaignEventReceiver
         try
         {
             if (BellumApi.IsPresent) BellumLog.EndDay();
-            if (DramalordApi.IsPresent) HeartsLog.EndDay();
+            if (Hearts.IsPresent) HeartsLog.EndDay();
         }
         catch (Exception ex)
         {
@@ -45,6 +45,6 @@ internal sealed class PoliticsWatcher : CampaignEventReceiver
     private void TurnOff(Exception ex)
     {
         _isBroken = true;
-        CaiLog.Error("The log about Bellum Civile and Dramalord is turned off for this session. Everything else goes on.", ex);
+        CaiLog.Error("The log about Bellum Civile, Dramalord and Bonds of Calradia is turned off for this session. Everything else goes on.", ex);
     }
 }

@@ -74,6 +74,7 @@ internal sealed class RaidLog
         NoteArmies(raid);
         _raidCount++;
         _raidsBy[(int)raid.Kind]++;
+        if (raid.Kind <= RaiderKind.Merciful) HeartsLog.NoteRevenge(raider.LeaderHero, place.OwnerClan);
         CaiLog.Debug($"[raid] {place.Name} ({place.OwnerClan?.Name}, {place.MapFaction?.Name}) raided by {raid.Name} ({raider.MapFaction?.Name}), {Describe(raid.Kind)}, strength {raider.Party.EstimatedStrength:0}"
                      + $" | hearths {raid.Hearths:0}, average {Raids.AverageHearths():0}{DescribeWish(raider, raid.Kind, place)}{BellumLog.FactorText(raider, place, isSiege: false)}{(isStartKnown ? "" : " | already going on when loaded")}");
     }

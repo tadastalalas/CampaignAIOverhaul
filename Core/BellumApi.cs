@@ -12,8 +12,6 @@ namespace CampaignAIOverhaul.Core;
 internal static class BellumApi
 {
     private const string ApiType = "BellumCivile.BellumIntegration";
-    private const string ClientsType = "BellumCivile.Behaviors.ClientKingdomBehavior";
-
     private const string LordshipsType = "BellumCivile.Behaviors.LordshipBehavior";
     private const string LordshipVillageCall = "GetLordshipVillage";
 
@@ -48,10 +46,10 @@ internal static class BellumApi
     internal static void Connect()
     {
         Type? api = Find();
-        Connect(api, api?.Assembly.GetType(ClientsType, throwOnError: false), api?.Assembly.GetType(LordshipsType, throwOnError: false));
+        Connect(api, api?.Assembly.GetType(LordshipsType, throwOnError: false));
     }
 
-    internal static void Connect(Type? api, Type? clients = null, Type? lordships = null)
+    internal static void Connect(Type? api, Type? lordships = null)
     {
         MissingCalls.Clear();
         IsPresent = api != null;
@@ -62,7 +60,7 @@ internal static class BellumApi
         _hasActiveRoyalOrders = Bind<Func<Army, bool>>(api, "HasActiveRoyalOrders");
         _isTemporaryWarRealm = Bind<Func<Kingdom, bool>>(api, "IsTemporaryWarRealm");
         _getParentRealm = Bind<Func<Kingdom, Kingdom?>>(api, "GetParentRealm");
-        _getSuzerain = BindSuzerain(api, clients);
+        _getSuzerain = Bind<Func<Kingdom, Kingdom?>>(api, "GetSuzerain");
         _getLordshipVillage = BindLordshipVillage(api, lordships);
         _getRealmHeir = Bind<Func<Kingdom, Hero?>>(api, "GetRealmHeir");
         _controlsFeudTargets = Bind<Func<Kingdom, bool?>>(api, "ControlsFeudTargets");
@@ -87,7 +85,7 @@ internal static class BellumApi
 
     internal static Kingdom? GetParentRealm(Kingdom realm) => Ask(ref _getParentRealm, "GetParentRealm", realm);
 
-    // Null: no client kingdom.
+    // Null: no client kingdom. The call is new in Bellum Civile 1.5.10.
     internal static Kingdom? GetSuzerain(Kingdom realm) => Ask(ref _getSuzerain, "GetSuzerain", realm);
 
     // The village this lord was given in person. Null: none.
@@ -133,25 +131,8 @@ internal static class BellumApi
         return null;
     }
 
-    // TODO-CAI: Bellum Civile has no official call for this yet, so its internal code is asked. Once BellumIntegration.GetSuzerain exists
-    // it is used by itself: then replace this method with a normal Bind and remove ClientsType.
-    private static Func<Kingdom, Kingdom?>? BindSuzerain(Type? api, Type? clients)
-    {
-        if (api == null) return null;
-        if (Find<Func<Kingdom, Kingdom?>>(api, "GetSuzerain") is { } official) return official;
-        PropertyInfo? instance = clients?.GetProperty("Instance", BindingFlags.Public | BindingFlags.Static);
-        MethodInfo? method = clients?.GetMethod("GetSuzerain", new[] { typeof(Kingdom) });
-        if (instance == null || method is not { IsStatic: false } || method.ReturnType != typeof(Kingdom))
-        {
-            MissingCalls.Add("GetSuzerain");
-            return null;
-        }
-
-        // The instance is a new one in every campaign.
-        return realm => instance.GetValue(null) is { } behavior ? (Kingdom?)method.Invoke(behavior, new object[] { realm }) : null;
-    }
-
-    // TODO-CAI: no official call for this yet either, only for the village of the player. So: LordshipBehavior.GetGrant(lord)?.Village.
+    // TODO-CAI: no official call for this yet, only for the village of the player. So its internal code is asked:
+    // LordshipBehavior.GetGrant(lord)?.Village, on an instance that is a new one in every campaign.
     // Once BellumIntegration.GetLordshipVillage exists: a normal Bind, and remove LordshipsType.
     private static Func<Hero, Settlement?>? BindLordshipVillage(Type? api, Type? lordships)
     {

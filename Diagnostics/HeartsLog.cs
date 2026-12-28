@@ -7,7 +7,8 @@ using TaleWorlds.Library;
 
 namespace CampaignAIOverhaul.Diagnostics;
 
-// Where love and hatred of the mod Dramalord decide something, and how often. Writes only while logging is on and Dramalord is there.
+// Where love and hatred of the mods Dramalord and Bonds of Calradia decide something, and how often. Writes only while logging is on and one of
+// them is there. Unlike the texts for the player it also names secret lovers.
 internal static class HeartsLog
 {
     // Lords decide every few hours, but the same thing is written once in this time. Sieges and captures are shorter.
@@ -20,23 +21,29 @@ internal static class HeartsLog
     private static int _breakIns;
     private static int _avoidedPlaces;
     private static int _notCalled;
+    private static int _revenges;
 
-    private static bool IsOn => ModSettings.LoggingEnabled && ModSettings.LoveAndHatred && DramalordApi.IsPresent;
+    private static bool IsOn => ModSettings.LoggingEnabled && ModSettings.LoveAndHatred && Hearts.IsPresent;
 
     internal static void Clear()
     {
         Written.Clear();
-        _lovedCaptives = _leftCaptives = _breakIns = _avoidedPlaces = _notCalled = 0;
+        _lovedCaptives = _leftCaptives = _breakIns = _avoidedPlaces = _notCalled = _revenges = 0;
     }
 
     internal static void AddStart()
     {
-        if (!DramalordApi.IsPresent) return;
-        if (DramalordApi.Missing.Count == 0) CaiLog.Debug($"[hearts] Dramalord {DramalordApi.Version} found, all calls are there.");
-        else CaiLog.Warn($"[hearts] Dramalord {DramalordApi.Version} found. Missing, the mod goes on without them: {string.Join(", ", DramalordApi.Missing)}");
+        if (DramalordApi.IsPresent) AddStart("Dramalord", DramalordApi.Version, DramalordApi.Missing);
+        if (BondsApi.IsPresent) AddStart("Bonds of Calradia", BondsApi.Version, BondsApi.Missing);
     }
 
-    // tie: what he does about this captive. Only what would be different without Dramalord, or without love for a wife of a hated clan.
+    private static void AddStart(string mod, string version, IReadOnlyList<string> missing)
+    {
+        if (missing.Count == 0) CaiLog.Debug($"[hearts] {mod} {version} found, all calls are there.");
+        else CaiLog.Warn($"[hearts] {mod} {version} found. Missing, the mod goes on without them: {string.Join(", ", missing)}");
+    }
+
+    // tie: what he does about this captive. Only what would be different without the two mods, or without love for a wife of a hated clan.
     internal static void NoteCaptive(Hero lord, Hero captive, CaptiveTie tie)
     {
         if (!IsOn || !ModSettings.FreeCaptives) return;
@@ -77,10 +84,19 @@ internal static class HeartsLog
         CaiLog.Debug($"[hearts] {leader.Name} does not call {lord.Name} to his army: {(Hearts.Resents(lord, leader) ? Hatred(lord, leader) : Hatred(leader, lord))}");
     }
 
+    // He chases, besieges or raids this clan now. Only grudges of Bonds of Calradia: the others are in the other logs.
+    internal static void NoteRevenge(Hero lord, Clan? enemy)
+    {
+        if (!IsOn || enemy == null || !Grudges.FindBondsGrudge(lord, enemy, out BondsGrudge grudge) || !IsNew(lord, enemy)) return;
+        _revenges++;
+        CaiLog.Debug($"[hearts] {lord.Name} wants revenge on the clan {enemy.Name}: a grudge against {grudge.Target.Name} ({grudge.Strength}{(grudge.IsForRelative ? ", for a dead relative" : "")})");
+    }
+
     internal static void EndDay()
     {
-        CaiLog.Debug($"[hearts] {CampaignTime.Now} | love and hatred: {(ModSettings.LoveAndHatred ? "on" : "off")} | so far: loved captives to free {_lovedCaptives}, resented captives left {_leftCaptives}, went in for a loved one or friend {_breakIns}, resented owners not helped {_avoidedPlaces}, not called to an army {_notCalled}");
-        CaiLog.Debug($"[hearts] {CountFeelings()}");
+        CaiLog.Debug($"[hearts] {CampaignTime.Now} | love and hatred: {(ModSettings.LoveAndHatred ? "on" : "off")} | so far: loved captives to free {_lovedCaptives}, resented captives left {_leftCaptives}, went in for a loved one or friend {_breakIns}, resented owners not helped {_avoidedPlaces}, not called to an army {_notCalled}, revenge for a grudge {_revenges}");
+        if (DramalordApi.IsPresent) CaiLog.Debug($"[hearts] {CountFeelings()}");
+        if (BondsApi.IsPresent) CaiLog.Debug($"[hearts] {CountBonds()}");
     }
 
     // Tells "nothing decided yet" from "nothing is read". Only within a realm: nearly everything they decide is about their own people.
@@ -115,6 +131,37 @@ internal static class HeartsLog
         }
     }
 
+    // Courting is not counted: that mod walks through its whole list for every pair.
+    private static string CountBonds()
+    {
+        int affairs = 0, friends = 0, grudges = 0, revenges = 0, relatives = 0, hatreds = 0, highest = 0;
+        MBReadOnlyList<Kingdom> realms = Kingdom.All;
+        for (int r = 0; r < realms.Count; r++)
+        {
+            MBReadOnlyList<Hero> lords = realms[r].AliveLords;
+            for (int i = 0; i < lords.Count; i++)
+            {
+                if (BondsApi.LoverOf(lords[i]) != null) affairs++;
+                BondsGrudge[] held = BondsGrudges.Of(lords[i]);
+                for (int g = 0; g < held.Length; g++)
+                {
+                    grudges++;
+                    if (held[g].Strength >= Balance.Hearts.BondsRevenge) revenges++;
+                    if (held[g].Strength >= Balance.Hearts.BondsHatred) hatreds++;
+                    if (held[g].IsForRelative) relatives++;
+                    if (held[g].Strength > highest) highest = held[g].Strength;
+                }
+
+                for (int j = i + 1; j < lords.Count; j++)
+                {
+                    if (BondsApi.RapportBetween(lords[i], lords[j]) >= Balance.Hearts.BondsRapport) friends++;
+                }
+            }
+        }
+
+        return $"Bonds of Calradia: lords with an affair {affairs}, pairs within a realm with a rapport from {Balance.Hearts.BondsRapport:0} on {friends}, grudges {grudges} (from {Balance.Hearts.BondsRevenge} on {revenges}, from {Balance.Hearts.BondsHatred} on {hatreds}, for a dead relative {relatives}, highest {highest})";
+    }
+
     private static bool IsNew(object one, object other)
     {
         double now = CampaignTime.Now.ToHours;
@@ -144,10 +191,17 @@ internal static class HeartsLog
         return clan.Leader is { } owner && IsDear(lord, owner) ? owner : null;
     }
 
-    // Only what Dramalord knows: a wife inside was a reason before.
+    // Only what the two mods know: a wife inside was a reason before.
     private static bool IsDear(Hero lord, Hero other) => !other.IsPrisoner && lord.Spouse != other && (Hearts.IsLoved(lord, other) || Hearts.IsFriend(lord, other));
 
-    private static string Bond(Hero one, Hero other) => one.Spouse == other ? "Spouse" : DramalordApi.BondOf(one, other).ToString();
+    private static string Bond(Hero one, Hero other)
+    {
+        if (one.Spouse == other) return "Spouse";
+        if (DramalordApi.BondOf(one, other) is not BondKind.None and var bond) return bond.ToString();
+        return BondsApi.LoverOf(one) == other ? "Affair" : BondsApi.AreInLove(one, other) ? "In love" : $"Rapport {BondsApi.RapportBetween(one, other):0}";
+    }
 
-    private static string Hatred(Hero one, Hero other) => $"{one.Name} resents {other.Name} ({DramalordApi.ResentmentOf(one, other)})";
+    private static string Hatred(Hero one, Hero other) => DramalordApi.ResentmentOf(one, other) is >= Balance.Hearts.Resentment and int resentment
+        ? $"{one.Name} resents {other.Name} ({resentment})"
+        : $"{one.Name} holds a grudge against {other.Name} ({BondsGrudges.Against(one, other)})";
 }

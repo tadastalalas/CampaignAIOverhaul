@@ -41,47 +41,51 @@ internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public int BreakInMaxMen { get; set; } = ModConfiguration.BreakInMaxMenDefault;
 
-    [SettingPropertyBool(Texts.Ids.OneWarAtATime, Order = 5, RequireRestart = false, HintText = Texts.Ids.OneWarAtATimeHint)]
+    [SettingPropertyBool(Texts.Ids.FightArmies, Order = 5, RequireRestart = false, HintText = Texts.Ids.FightArmiesHint)]
+    [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
+    public bool FightArmies { get; set; } = ModConfiguration.FightArmiesDefault;
+
+    [SettingPropertyBool(Texts.Ids.OneWarAtATime, Order = 6, RequireRestart = false, HintText = Texts.Ids.OneWarAtATimeHint)]
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool OneWarAtATime { get; set; } = ModConfiguration.OneWarAtATimeDefault;
 
-    [SettingPropertyBool(Texts.Ids.RecoverFirst, Order = 6, RequireRestart = false, HintText = Texts.Ids.RecoverFirstHint)]
+    [SettingPropertyBool(Texts.Ids.RecoverFirst, Order = 7, RequireRestart = false, HintText = Texts.Ids.RecoverFirstHint)]
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool RecoverFirst { get; set; } = ModConfiguration.RecoverFirstDefault;
 
-    [SettingPropertyBool(Texts.Ids.ReturnWithFewMen, Order = 7, RequireRestart = false, HintText = Texts.Ids.ReturnWithFewMenHint)]
+    [SettingPropertyBool(Texts.Ids.ReturnWithFewMen, Order = 8, RequireRestart = false, HintText = Texts.Ids.ReturnWithFewMenHint)]
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool ReturnWithFewMen { get; set; } = ModConfiguration.ReturnWithFewMenDefault;
 
-    [SettingPropertyBool(Texts.Ids.HireOwnTroops, Order = 8, RequireRestart = false, HintText = Texts.Ids.HireOwnTroopsHint)]
+    [SettingPropertyBool(Texts.Ids.HireOwnTroops, Order = 9, RequireRestart = false, HintText = Texts.Ids.HireOwnTroopsHint)]
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool HireOwnTroops { get; set; } = ModConfiguration.HireOwnTroopsDefault;
 
-    [SettingPropertyBool(Texts.Ids.FreeCaptives, Order = 9, RequireRestart = false, HintText = Texts.Ids.FreeCaptivesHint)]
+    [SettingPropertyBool(Texts.Ids.FreeCaptives, Order = 10, RequireRestart = false, HintText = Texts.Ids.FreeCaptivesHint)]
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool FreeCaptives { get; set; } = ModConfiguration.FreeCaptivesDefault;
 
-    [SettingPropertyBool(Texts.Ids.TakeRevenge, Order = 10, RequireRestart = false, HintText = Texts.Ids.TakeRevengeHint)]
+    [SettingPropertyBool(Texts.Ids.TakeRevenge, Order = 11, RequireRestart = false, HintText = Texts.Ids.TakeRevengeHint)]
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool TakeRevenge { get; set; } = ModConfiguration.TakeRevengeDefault;
 
-    [SettingPropertyBool(Texts.Ids.RaidsFollowCharacter, Order = 11, RequireRestart = false, HintText = Texts.Ids.RaidsFollowCharacterHint)]
+    [SettingPropertyBool(Texts.Ids.RaidsFollowCharacter, Order = 12, RequireRestart = false, HintText = Texts.Ids.RaidsFollowCharacterHint)]
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool RaidsFollowCharacter { get; set; } = ModConfiguration.RaidsFollowCharacterDefault;
 
-    [SettingPropertyBool(Texts.Ids.CalmTimes, Order = 12, RequireRestart = false, HintText = Texts.Ids.CalmTimesHint)]
+    [SettingPropertyBool(Texts.Ids.CalmTimes, Order = 13, RequireRestart = false, HintText = Texts.Ids.CalmTimesHint)]
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool CalmTimes { get; set; } = ModConfiguration.CalmTimesDefault;
 
-    [SettingPropertyBool(Texts.Ids.AskLords, Order = 13, RequireRestart = false, HintText = Texts.Ids.AskLordsHint)]
+    [SettingPropertyBool(Texts.Ids.AskLords, Order = 14, RequireRestart = false, HintText = Texts.Ids.AskLordsHint)]
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool AskLords { get; set; } = ModConfiguration.AskLordsDefault;
 
-    [SettingPropertyBool(Texts.Ids.ShowReasons, Order = 14, RequireRestart = false, HintText = Texts.Ids.ShowReasonsHint)]
+    [SettingPropertyBool(Texts.Ids.ShowReasons, Order = 15, RequireRestart = false, HintText = Texts.Ids.ShowReasonsHint)]
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool ShowReasons { get; set; } = ModConfiguration.ShowReasonsDefault;
 
-    [SettingPropertyBool(Texts.Ids.OtherModsInfluence, Order = 15, RequireRestart = false, HintText = Texts.Ids.OtherModsInfluenceHint)]
+    [SettingPropertyBool(Texts.Ids.OtherModsInfluence, Order = 16, RequireRestart = false, HintText = Texts.Ids.OtherModsInfluenceHint)]
     [SettingPropertyGroup(Texts.Ids.GroupGoals, GroupOrder = 0)]
     public bool OtherModsInfluence { get; set; } = ModConfiguration.OtherModsInfluenceDefault;
 
@@ -98,7 +102,7 @@ internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
     public bool WarWill { get; set; } = ModConfiguration.WarWillDefault;
 
     [SettingPropertyBool(Texts.Ids.LoveAndHatred, Order = 0, RequireRestart = false, HintText = Texts.Ids.LoveAndHatredHint)]
-    [SettingPropertyGroup(Texts.Ids.GroupDramalord, GroupOrder = 2)]
+    [SettingPropertyGroup(Texts.Ids.GroupLoveAndHatred, GroupOrder = 2)]
     public bool LoveAndHatred { get; set; } = ModConfiguration.LoveAndHatredDefault;
 
     // "Technical settings" is always the last group and "Logging for debugging" its last entry.

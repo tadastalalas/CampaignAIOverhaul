@@ -13,7 +13,7 @@ namespace CampaignAIOverhaul.Models;
 
 // CAI-FEATURE: Realms fight one war at a time: who stays at home when the army is called | gate: setting:OneWarAtATime | Wrapper: takes lords with a threatened home and unhappy lords off the list
 // CAI-FEATURE: Lords help besieged places: nobody is called away from his own clan's besieged town or castle | gate: setting:HelpBesieged | Wrapper: takes these lords off the list
-// CAI-FEATURE: Dramalord: nobody marches with someone he hates | gate: setting:LoveAndHatred | Wrapper: takes these lords off the list of AI armies; in your army screen a lord who hates you cannot be called, unless you rule
+// CAI-FEATURE: Dramalord and Bonds of Calradia: nobody marches with someone he hates | gate: setting:LoveAndHatred | Wrapper: takes these lords off the list of AI armies; in your army screen a lord who hates you cannot be called, unless you rule
 // Bellum Civile's army model asks the earlier one and takes everybody off the list who refuses to come. This mod loads after it
 // (_Module\SubModule.xml), so ours only shortens that list.
 internal sealed class CaiArmyManagementCalculationModel : ArmyManagementCalculationModel

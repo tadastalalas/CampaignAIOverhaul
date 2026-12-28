@@ -12,6 +12,8 @@ internal enum TalkTopic
     Recover,
     Chase,
     GathersArmy,
+    JoinsArmy, // on his way to it
+    JoinsYou,
     WithArmy,
     WithYou,
     AtHome,

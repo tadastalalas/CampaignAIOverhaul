@@ -10,6 +10,7 @@ namespace CampaignAIOverhaul.Core;
 // Who wants revenge on which clan: a lord on the one that captured him, a whole clan on the one that raided its village.
 // Only the last one counts. Never saved: the game's own records hold captures for 84 days, raids and releases for 7.
 // A clan with a blood feud with the player wants revenge on his clan as long as the feud lasts. The game itself starts, saves and ends it.
+// With Bonds of Calradia a lord also wants revenge on the clan of whoever he holds a grudge against there, as long as it lasts. Never on yours.
 internal static class Grudges
 {
     private static readonly Dictionary<Hero, (Clan Enemy, double Hour)> Captures = new();
@@ -54,7 +55,19 @@ internal static class Grudges
         enemy != null
         && (HasBloodFeud(lord.Clan, enemy)
             || (Captures.TryGetValue(lord, out (Clan Enemy, double Hour) capture) && capture.Enemy == enemy && IsFresh(capture.Hour))
-            || (lord.Clan != null && Raids.TryGetValue(lord.Clan, out (Clan Enemy, double Hour) raid) && raid.Enemy == enemy && IsFresh(raid.Hour)));
+            || (lord.Clan != null && Raids.TryGetValue(lord.Clan, out (Clan Enemy, double Hour) raid) && raid.Enemy == enemy && IsFresh(raid.Hour))
+            || FindBondsGrudge(lord, enemy, out _));
+
+    // For the tooltip. A dead relative says more than a prison or a village.
+    internal static LordReason ReasonAgainst(Hero lord, Clan? enemy) =>
+        new(enemy != null && FindBondsGrudge(lord, enemy, out BondsGrudge grudge) && grudge.IsForRelative ? ReasonKind.RevengeForRelative : ReasonKind.Revenge, enemy);
+
+    // The raids ask for a grudge without the setting for revenge, so this one looks at it itself.
+    internal static bool FindBondsGrudge(Hero lord, Clan enemy, out BondsGrudge grudge)
+    {
+        grudge = default;
+        return !_isOff && ModSettings.TakeRevenge && ModSettings.LoveAndHatred && enemy != Clan.PlayerClan && enemy != lord.Clan && BondsGrudges.FindRevenge(lord, enemy, out grudge);
+    }
 
     private static bool HasBloodFeud(Clan? clan, Clan enemy) => !_isOff && enemy == Clan.PlayerClan && clan is { HasBloodFeudWithPlayer: true };
 

@@ -31,7 +31,11 @@ internal static class LordTalk
     internal static LordAnswer AnswerOf(MobileParty party, LordPlan? plan)
     {
         if (party.Army is { } army && army.LeaderParty != party)
-            return army.LeaderParty.IsMainParty ? new LordAnswer { Topic = TalkTopic.WithYou } : new LordAnswer { Topic = TalkTopic.WithArmy, Hero = army.LeaderParty.LeaderHero };
+        {
+            bool hasArrived = party.AttachedTo != null; // called lords belong to the army before they reach it
+            if (army.LeaderParty.IsMainParty) return new LordAnswer { Topic = hasArrived ? TalkTopic.WithYou : TalkTopic.JoinsYou };
+            return new LordAnswer { Topic = hasArrived ? TalkTopic.WithArmy : TalkTopic.JoinsArmy, Hero = army.LeaderParty.LeaderHero };
+        }
 
         LordOrder order = LordOrder.Of(party);
         if (order.Kind == GoalKind.Chase) return new LordAnswer { Topic = party.TargetParty == null ? TalkTopic.Nothing : TalkTopic.Chase, Enemy = party.TargetParty };
@@ -62,10 +66,11 @@ internal static class LordTalk
 
         Hero lord = party.LeaderHero;
         bool isThere = party.CurrentSettlement == calm.Place;
+        Hero? host = calm.Host != null && !Hearts.IsSecretVisit(lord, calm.Host) ? calm.Host : null; // nobody tells you about an affair
         TalkTopic topic = calm.Step switch
         {
             CalmStep.Tournament => TalkTopic.Tournament,
-            _ when calm.Host != null => calm.Host == Hero.MainHero ? TalkTopic.VisitsYou : TalkTopic.VisitsLord,
+            _ when host != null => host == Hero.MainHero ? TalkTopic.VisitsYou : TalkTopic.VisitsLord,
             CalmStep.Patrol or CalmStep.Home when calm.Place.IsVillage && Politics.VillageOf(lord) == calm.Place => TalkTopic.OwnVillage,
             CalmStep.Patrol => TalkTopic.Patrol,
             CalmStep.Home when calm.Place.OwnerClan == lord.Clan => isThere ? TalkTopic.AtHome : TalkTopic.Homeward,
@@ -83,7 +88,7 @@ internal static class LordTalk
         {
             Topic = topic,
             Place = calm.Place,
-            Hero = calm.Host,
+            Hero = host,
             Days = calm.EndHour is { } end ? Math.Max(1, (int)Math.Round((end - CampaignTime.Now.ToHours) / CampaignTime.HoursInDay)) : 0,
             Next = next,
             NextPlace = next == TalkNext.Home ? home : null,

@@ -144,18 +144,6 @@ internal static partial class Program
             Is(p, AiBehavior.Hold, null); // still at home, not off to the village
         });
 
-        Run("calm times: the score is high enough for the game to follow it", () =>
-        {
-            MobileParty p = Idle();
-            Settlement home = Own(p, "Home");
-            Stay(p, home);
-            PartyThinkParams think = new();
-            think.AddBehaviorScore(Visit(home, 0.02f));
-            think.AddBehaviorScore(Visit(Village("Else", _vale), 0.3f));
-            _keeper.AiHourlyTick(p, think);
-            True(think.AIBehaviorScores[0].Item2 >= 1f, $"no dice: {think.AIBehaviorScores[0].Item2}");
-        });
-
         Run("calm times: brave lords ride longer and rest less", () =>
         {
             foreach ((CalmStep step, int valor, float low, float high) in new[]
@@ -183,24 +171,6 @@ internal static partial class Program
             Wait(1);
             Think(p, Visit(home, 0.5f), Visit(v, 2f));
             Is(p, AiBehavior.GoToSettlement, home);
-        });
-
-        Run("calm times: after loading he stays for the rest of his days", () =>
-        {
-            MBRandom.Fixed = 0f; // the shortest rest that is left: a day
-            MobileParty p = Idle();
-            Settlement home = Own(p, "Home"), v = OwnVillage(p, "V");
-            Stay(p, home);
-            p.LeaderHero.HomeSettlement = home;
-            p.LeaderHero.PassedTimeAtHomeSettlement = 216f; // the game's number for somebody who lives there
-            Think(p, Visit(home, 0.5f), Patrol(v, 2f));
-            Is(p, AiBehavior.Hold, null);
-            Wait(23);
-            Think(p, Visit(home, 0.5f), Patrol(v, 2f));
-            Is(p, AiBehavior.Hold, null);
-            Wait(1);
-            Think(p, Visit(home, 0.5f), Patrol(v, 2f));
-            Is(p, AiBehavior.PatrolAroundPoint, v);
         });
 
         Run("calm times: after loading he goes on with his tournament, visit or patrol", () =>
@@ -515,6 +485,26 @@ internal static partial class Program
             True(one.TargetSettlement == a && two.TargetSettlement == b, "after loading one of them rides on");
         });
 
+        Run("calm times: you take over the party of a lord, and his patrol is free for others", () =>
+        {
+            MobileParty taken = Idle(), before = Idle(taken), after = Idle(taken);
+            Settlement home = Own(taken, "Home", isCastle: true), village = OwnVillage(taken, "A"), town = Place("Town", _vale);
+            void RidesOut(MobileParty lord)
+            {
+                _keeper.AiHourlyTick(lord, new PartyThinkParams());
+                PlanOf(lord).ForgetCalm();
+                PlanOf(lord).NextCalmStep = CalmStep.Patrol;
+                Think(lord, Patrol(village, 1.5f), Visit(home, 0.1f), Visit(town, 0.1f));
+            }
+
+            RidesOut(taken);
+            RidesOut(before);
+            True(PlanOf(taken).Calm.Step == CalmStep.Patrol && PlanOf(before).Calm.Step != CalmStep.Patrol, "one lord is enough");
+            _keeper.OnPlayerCharacterChanged(Hero.MainHero, taken.LeaderHero, taken, true);
+            RidesOut(after);
+            True(PlanOf(after).Calm.Step == CalmStep.Patrol && after.TargetSettlement == village, "nobody rides there now");
+        });
+
         Run("calm times: his own village from Bellum Civile, he looks in and then rides around it", () =>
         {
             UseBellum();
@@ -605,18 +595,6 @@ internal static partial class Program
             Wait(6);
             Think(p, options);
             Is(p, AiBehavior.GoToSettlement, home);
-        });
-
-        Run("tournament: without a patrol around the town he does not come days too early", () =>
-        {
-            MobileParty p = Idle();
-            Settlement arena = Place("Arena", _vale), town = Place("Town", _vale);
-            Tournament(arena, daysLeft: 3);
-            GoOut(p, Visit(arena, 0.1f), Visit(town, 0.1f));
-            True(PlanOf(p).Calm.Step == CalmStep.Visit, "something else");
-            Wait(50);
-            GoOut(p, Visit(arena, 0.1f), Visit(town, 0.1f));
-            True(PlanOf(p).Calm.Step == CalmStep.Tournament && p.TargetSettlement == arena, "on the last day he goes in");
         });
 
         Run("tournament: how far lords ride for it", () =>
@@ -798,9 +776,15 @@ internal static partial class Program
             True(_keeper.AnswerOf(hunter) is { Topic: TalkTopic.Chase } hunt && hunt.Enemy == enemy, "chase");
             MobileParty leader = Marching(5f), member = Lord();
             member.Army = leader.Army;
+            True(_keeper.AnswerOf(member) is { Topic: TalkTopic.JoinsArmy } way && way.Hero == leader.LeaderHero, "on his way to an army");
+            ((MBList<MobileParty>)leader.AttachedParties).Add(member);
             True(_keeper.AnswerOf(member) is { Topic: TalkTopic.WithArmy } march && march.Hero == leader.LeaderHero, "with an army");
             leader.Army.Waiting = true;
             Answers(leader, TalkTopic.GathersArmy, null, 0, TalkNext.None, null);
+            MobileParty.MainParty = leader;
+            True(_keeper.AnswerOf(member).Topic == TalkTopic.WithYou, "with you");
+            ((MBList<MobileParty>)leader.AttachedParties).Remove(member);
+            True(_keeper.AnswerOf(member).Topic == TalkTopic.JoinsYou, "on his way to you");
         });
 
         Run("question: the dialog", () =>

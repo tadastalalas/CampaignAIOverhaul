@@ -1,11 +1,25 @@
+CAI v1.5.7.2 :
+
+- Added "Armies fight enemy armies": an army now goes for an enemy army close by when it can win and catch it, instead of marching past it to a siege. Afterwards it returns to its target.
+   Weaker armies are often faster. Those still get away.
+   This also works against your army.
+   Can be turned off with the new setting of the same name (on by default).
+- Added support for Bonds of Calradia, as for Dramalord: lords free and visit those they love and their friends, break into besieged places for them, and leave alone whom they hate.
+   Lords also take revenge in war on the clan of whoever killed their relatives, as long as the grudge lasts. Never on your clan.
+   The tooltip names a killed relative. Affairs stay secret.
+   Can be turned off with "Lords follow love and hatred" (on by default).
+- The setting "Lords follow love and hatred" is now in the group "Love and hatred (Dramalord, Bonds of Calradia)". Before, the group was called "Dramalord". Your choice is kept.
+- Up to date with Bellum Civile v1.5.10. Client kingdoms only follow the war of their suzerain with this version or a newer one, so update it.
+- Fixed lords saying they ride with an army while they were still on their way to it.
+
 CAI v1.5.7.1 :
 
 - Added "Lords enjoy calm times": in peace, and in a war far away from their land, lords stay at home for some days, ride around their land, go to tournaments and visit friends.
-	- A lord always has the same home, so you can learn where to find him.
-	- With the mod Dramalord, friends and lovers may also visit you when you stay in a town or castle of their realm.
-	- Can be turned off with the new setting of the same name (on by default).
+   A lord always has the same home, so you can learn where to find him.
+   With the mod Dramalord, friends and lovers may also visit you when you stay in a town or castle of their realm.
+   Can be turned off with the new setting of the same name (on by default).
 - Added "Ask lords what they are doing": a new question in conversations with lords who lead a party. Friends and lords of your realm tell you their plans, strangers only a little.
-	- Can be turned off with the new setting of the same name (on by default).
+   Can be turned off with the new setting of the same name (on by default).
 - The tooltip of a lord now also shows when he rests, looks after his village, goes to a tournament or visits somebody.
 - Rebels who hold a town of their own now defend it. Before, their lords stayed outside and watched the siege.
 - The ruler and the owner's clan now break in much more often when a realm fights for its last one or two towns and castles.

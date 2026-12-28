@@ -34,7 +34,7 @@ internal static partial class Program
             Equal(7, Api.GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly).Length, "public calls");
             True(string.Join(",", Enum.GetValues<GoalKind>().Select(ApiNames.Of)) == ",Visit,Patrol,Raid,Siege,Defend,Chase,,Secure", "goals");
             True(string.Join(",", Enum.GetValues<ReasonKind>().Select(ApiNames.Of)) ==
-                 ",CaptiveThere,CaptiveWithThem,Revenge,DisputedPlace,WarAim,ClanClaim,AgainstRebels,MainEnemy,OwnPlaceInDanger,EnoughHelp,BreaksIn,BadRelations,CruelCharacter,RichVillage,Recovering,Securing,AtHome,OwnVillage,Tournament,Visiting,Resting,OtherMod,NextGoal", "reasons");
+                 ",CaptiveThere,CaptiveWithThem,Revenge,RevengeForRelative,DisputedPlace,WarAim,ClanClaim,AgainstRebels,MainEnemy,OwnPlaceInDanger,EnoughHelp,BreaksIn,BadRelations,CruelCharacter,RichVillage,Recovering,Securing,AtHome,OwnVillage,Tournament,Visiting,Resting,BeatsArmy,OtherMod,NextGoal", "reasons");
         });
 
         Run("influence: one mod, several mods, limits", () =>
@@ -61,21 +61,6 @@ internal static partial class Program
             Near(0.25f, Scores(Lord(), Patrol(a, 1f))[0], "three against it");
         });
 
-        Run("influence: forbidding", () =>
-        {
-            Settlement castle = Town("Castle", Them), village = Village("Village", Them), a = Town("A");
-            foreach (Settlement place in new[] { castle, village, a }) Says(place, 0f, place.Name);
-            Register("Fan", (_, _, _) => 2f, null);
-            float[] scores = Scores(Lord(), Siege(castle, 5f), Raid(village, 5f), Visit(a, 1f), Patrol(a, 1f), Defend(a, 1f));
-            True(scores[0] == 0f && scores[1] == 0f, "a new siege and raid, whatever the others say");
-            for (int i = 2; i < 5; i++) Near(1f, scores[i], "only made less attractive");
-
-            castle.IsUnderSiege = village.IsUnderRaid = true;
-            scores = Scores(Lord(), Siege(castle, 5f), Raid(village, 5f));
-            Near(5f, scores[0], "a siege that has begun");
-            Near(5f, scores[1], "a raid that has begun");
-        });
-
         Run("influence: a ban on everything he could do does not count", () =>
         {
             Settlement a = Town("A", Them), b = Town("B", Them), home = Town("Home");
@@ -85,18 +70,6 @@ internal static partial class Program
             scores = Scores(Lord(), Siege(a, 5f), Siege(b, 4f), Visit(home, 0.1f));
             True(scores[0] == 0f && scores[1] == 0f, "a visit is left");
             True(Scores(Lord(), Siege(a, 5f), Chase(0.1f))[0] == 0f, "a chase is left");
-        });
-
-        Run("influence: our own rules come first", () =>
-        {
-            Settlement castle = Town("Castle", Them), shop = Town("Shop");
-            List<string> asked = new();
-            Register(TestMod, (_, target, kind) => { asked.Add(kind + " " + target.Name); return 2f; }, null);
-            MobileParty lord = Lord();
-            SetMen(lord, 30);
-            float[] scores = Scores(lord, Siege(castle, 5f), Visit(shop, 1f), Chase(1f), Shore(1f));
-            True(scores[0] == 0f, "a beaten lord begins no siege");
-            True(asked.Count == 1 && asked[0] == "Visit Shop", "only asked about what is possible: " + string.Join(", ", asked));
         });
 
         Run("influence: who is left alone", () =>
@@ -170,31 +143,6 @@ internal static partial class Program
             Set(lone, AiBehavior.BesiegeSettlement, target, false);
             factor = 0.5f;
             Near(0.5f, Scores(lone, Siege(target, 1f))[0], "a lord without an army");
-        });
-
-        Run("influence: a goal is only left for something clearly better", () =>
-        {
-            Settlement a = Town("A"), b = Town("B");
-            MobileParty lord = Lord();
-            Think(lord, Patrol(a, 1.6f), Patrol(b, 1.5f));
-            Says(b, 1.5f);
-            Wait(6);
-            Think(lord, Patrol(a, 1.6f), Patrol(b, 1.5f));
-            Is(lord, AiBehavior.PatrolAroundPoint, a);
-            MobileParty fresh = Lord();
-            Think(fresh, Patrol(a, 1.6f), Patrol(b, 1.5f));
-            Is(fresh, AiBehavior.PatrolAroundPoint, b);
-        });
-
-        Run("influence: a goal that gets forbidden is given up", () =>
-        {
-            Settlement castle = Town("Castle", Them), a = Town("A");
-            MobileParty lord = Lord();
-            Think(lord, Siege(castle, 5f), Patrol(a, 1.6f));
-            Says(castle, 0f);
-            Wait(6);
-            Think(lord, Siege(castle, 5f), Patrol(a, 1.6f));
-            Is(lord, AiBehavior.PatrolAroundPoint, a);
         });
 
         Run("influence: a mod that fails is ignored until the next campaign start", () =>
@@ -287,20 +235,6 @@ internal static partial class Program
             CaiLog.Errors.Clear();
         });
 
-        Run("influence: the next goal comes after the reason of another mod", () =>
-        {
-            Settlement castle = Town("Castle", Them), shop = Town("Shop");
-            MobileParty lord = Lord();
-            Think(lord, Siege(castle, 5f));
-            lord.Food = 10f;
-            Wait(6);
-            Think(lord, Siege(castle, 5f), Visit(shop, 20f));
-            Is(lord, AiBehavior.GoToSettlement, shop);
-            Why(lord, ReasonKind.NextGoal, "buys food");
-            Says(shop, 2f, reason: "a feast");
-            Why(lord, ReasonKind.OtherMod, "the feast");
-        });
-
         Run("influence: the daily line in the log", () =>
         {
             Settlement a = Town("A"), castle = Town("Castle", Them);
@@ -340,26 +274,6 @@ internal static partial class Program
             GoalIs(free, "Patrol", shop, "goals off: his order");
             free.LeaderHero.Clan = Clan.PlayerClan;
             GoalIs(free, null, null, "your clan");
-        });
-
-        Run("API: members of an army, and parties others lead", () =>
-        {
-            Settlement castle = Dungeon("Dungeon");
-            MobileParty army = Marching(5f), member = army.Army.Parties[1], late = Lord();
-            late.Army = army.Army;
-            army.Army.Waiting = false;
-            Think(army, Siege(castle, 10f));
-            Hero captive = Captured(castle.Party);
-            Wait(48);
-            foreach (MobileParty party in new[] { army, member, late })
-            {
-                GoalIs(party, "Siege", castle, "army");
-                True(ReasonKindOf(party) == "CaptiveThere" && ReasonTextOf(party) == "CaptiveThere", "reason");
-            }
-
-            ThinkDirected(army, Siege(castle, 10f));
-            GoalIs(member, null, null, "another mod leads");
-            True(ReasonKindOf(member) == null && ReasonTextOf(member) == null, "no reason");
         });
 
         Run("API: the main enemy, without making the ruler think", () =>

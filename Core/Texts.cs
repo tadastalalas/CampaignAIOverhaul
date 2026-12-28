@@ -17,6 +17,7 @@ internal static class Texts
         ReasonKind.CaptiveThere => new TextObject(Ids.ReasonCaptiveThere).SetTextVariable(LordToken, reason.Hero?.Name),
         ReasonKind.CaptiveWithThem => new TextObject(Ids.ReasonCaptiveWithThem).SetTextVariable(LordToken, reason.Hero?.Name),
         ReasonKind.Revenge => new TextObject(Ids.ReasonRevenge).SetTextVariable(ClanToken, reason.Clan?.Name),
+        ReasonKind.RevengeForRelative => new TextObject(Ids.ReasonRevengeForRelative).SetTextVariable(ClanToken, reason.Clan?.Name),
         ReasonKind.DisputedPlace => new TextObject(Ids.ReasonDisputedPlace),
         ReasonKind.WarAim => new TextObject(Ids.ReasonWarAim),
         ReasonKind.ClanClaim => new TextObject(Ids.ReasonClanClaim),
@@ -35,6 +36,7 @@ internal static class Texts
         ReasonKind.Tournament => new TextObject(Ids.ReasonTournament).SetTextVariable(PlaceToken, reason.Place?.Name),
         ReasonKind.Visiting => new TextObject(Ids.ReasonVisiting).SetTextVariable(LordToken, reason.Hero?.Name),
         ReasonKind.Resting => new TextObject(Ids.ReasonResting),
+        ReasonKind.BeatsArmy => new TextObject(Ids.ReasonBeatsArmy),
         ReasonKind.OtherMod => new TextObject(Ids.ReasonOtherMod).SetTextVariable(TextToken, reason.Text),
         ReasonKind.NextGoal => new TextObject(Ids.NextGoal).SetTextVariable(PlaceToken, reason.Place?.Name),
         _ => null,
@@ -77,6 +79,8 @@ internal static class Texts
         TalkTopic.Recover => new TextObject(Ids.AnswerRecover),
         TalkTopic.Chase => new TextObject(Ids.AnswerChase).SetTextVariable(EnemyToken, answer.Enemy?.Name),
         TalkTopic.GathersArmy => new TextObject(Ids.AnswerGathersArmy),
+        TalkTopic.JoinsArmy => new TextObject(Ids.AnswerJoinsArmy).SetTextVariable(LordToken, answer.Hero?.Name),
+        TalkTopic.JoinsYou => new TextObject(Ids.AnswerJoinsYou),
         TalkTopic.WithArmy => new TextObject(Ids.AnswerWithArmy).SetTextVariable(LordToken, answer.Hero?.Name),
         TalkTopic.WithYou => new TextObject(Ids.AnswerWithYou),
         TalkTopic.AtHome => new TextObject(Ids.AnswerAtHome).SetTextVariable(PlaceToken, answer.Place?.Name),
@@ -95,7 +99,7 @@ internal static class Texts
     // No names, no places, no days.
     private static TextObject ForStranger(TalkTopic topic) => topic switch
     {
-        TalkTopic.Siege or TalkTopic.AtTheWalls or TalkTopic.Raid or TalkTopic.Defend or TalkTopic.Secure or TalkTopic.GathersArmy or TalkTopic.WithArmy => new TextObject(Ids.StrangerWar),
+        TalkTopic.Siege or TalkTopic.AtTheWalls or TalkTopic.Raid or TalkTopic.Defend or TalkTopic.Secure or TalkTopic.GathersArmy or TalkTopic.JoinsArmy or TalkTopic.WithArmy => new TextObject(Ids.StrangerWar),
         TalkTopic.Homeward or TalkTopic.Tournament or TalkTopic.Supplies or TalkTopic.Travel => new TextObject(Ids.StrangerTravel),
         TalkTopic.Recover or TalkTopic.AtHome or TalkTopic.VisitsYou or TalkTopic.VisitsLord or TalkTopic.Rest => new TextObject(Ids.StrangerRest),
         TalkTopic.OwnVillage or TalkTopic.Patrol or TalkTopic.Chase => new TextObject(Ids.StrangerPatrol),
@@ -145,6 +149,8 @@ internal static class Texts
         public const string BreakInHint = "{=CAI_u8RfWm2}When nobody can save a besieged town or castle from outside, lords of its realm may fight their way in, two parties at most: the owner's clan, close family and good friends. When their realm has only one or two towns and castles left, more than two may come, and its ruler defends them like his own. It depends on their bond, their courage and whether the place can still hold. They lose men on the way in and stay until the siege is over. The stock of a besieged place then feeds the parties inside, yours too. Only works with 'Lords help besieged places'. The patrol party of a besieged place may slip back in at night, yours too. Lords and companions of your clan never break in by themselves. [Default: enabled]";
         public const string BreakInMaxMen = "{=CAI_Nx5TjL4}Most men for a break-in";
         public const string BreakInMaxMenHint = "{=CAI_y2HsVc9}Lords with more men do not break into a besieged place. The ruler and the owner's clan may, and so may everybody when the realm has only one or two towns and castles left. The same goes for you, with all men of your army together, even when lords do not break in. [Default: 200]";
+        public const string FightArmies = "{=CAI_Jh7wQe3}Armies fight enemy armies";
+        public const string FightArmiesHint = "{=CAI_v4GnXs6}An army goes for an enemy army up to half a day away when it can win and catch it, instead of marching past it to a siege. Then it returns to its target. Brave leaders accept worse odds. It gives up after a day and does not leave a siege that has begun. This also works against your army. Parties of your own clan are not affected. [Default: enabled]";
         public const string OneWarAtATime = "{=CAI_IEIP9om}Realms fight one war at a time";
         public const string OneWarAtATimeHint = "{=CAI_E8H23br}A ruler with several enemies at his borders picks one main enemy and attacks him first. Against too many enemies his realm only defends itself and retakes places of its own culture. Lords whose home is threatened and unhappy lords do not join the armies of others. If you rule, your war strategy in the kingdom screen decides whom to attack. Parties of your own clan are not affected. [Default: enabled]";
         public const string RecoverFirst = "{=CAI_HyyQ0D7}Beaten lords recover first";
@@ -156,11 +162,11 @@ internal static class Texts
         public const string FreeCaptives = "{=CAI_LkFZg6R}Lords free captives";
         public const string FreeCaptivesHint = "{=CAI_mikVVAP}A lord who hears that his ruler, a relative or a friend was captured is twice as eager to chase the captor when he is close by. Armies prefer to besiege the town or castle where a lord of their realm is held, most of all their ruler. News takes time to travel. You count like every other captive. Parties of your own clan are not affected. [Default: enabled]";
         public const string TakeRevenge = "{=CAI_9lw0Tgg}Lords take revenge";
-        public const string TakeRevengeHint = "{=CAI_rpdeUpW}A lord who was captured, or whose clan had a village raided, prefers to chase and besiege the clan that did it, for 21 days. This also works against you. A clan that has a blood feud with you does so as long as the feud lasts. Parties of your own clan are not affected. [Default: enabled]";
+        public const string TakeRevengeHint = "{=CAI_rpdeUpW}A lord who was captured, or whose clan had a village raided, prefers to chase and besiege the clan that did it, for 21 days. This also works against you. A clan that has a blood feud with you does so as long as the feud lasts. With the mod Bonds of Calradia and 'Lords follow love and hatred', a lord also wants revenge on the clan of somebody he holds a grudge against, for example for a killed relative. That never works against you. Parties of your own clan are not affected. [Default: enabled]";
         public const string RaidsFollowCharacter = "{=CAI_Yx3Rj8C}Raids follow character and anger";
         public const string RaidsFollowCharacterHint = "{=CAI_p6KdU0h}Cruel lords raid more often, merciful lords seldom. Lords prefer rich villages and those of clans they hate or want revenge on, and leave very poor villages alone. This also works against you. Parties of your own clan are not affected. [Default: enabled]";
         public const string CalmTimes = "{=CAI_Cw6tLm3}Lords enjoy calm times";
-        public const string CalmTimesHint = "{=CAI_h2VqRz8}In peace, and in a war far away from their own land, lords take their time once their party is strong enough. They stay at home for some days, always in the same place, then ride around their land, then go to a tournament or visit a friend. It ends at once when a place needs help, an army calls or their food runs out. With the mod Dramalord, a friend or lover may also visit you when you stay in a town or castle of their realm. Parties of your own clan are not affected. [Default: enabled]";
+        public const string CalmTimesHint = "{=CAI_h2VqRz8}In peace, and in a war far away from their own land, lords take their time once their party is strong enough. They stay at home for some days, always in the same place, then ride around their land, then go to a tournament or visit a friend. It ends at once when a place needs help, an army calls or their food runs out. With the mod Dramalord or Bonds of Calradia, a friend or lover may also visit you when you stay in a town or castle of their realm. Parties of your own clan are not affected. [Default: enabled]";
         public const string AskLords = "{=CAI_Wy5dKp1}Ask lords what they are doing";
         public const string AskLordsHint = "{=CAI_m8XsBn4}Adds the question 'What are you doing at the moment?' to conversations with lords who lead a party. Friends and lords of your realm tell you everything, strangers only a little. Enemies and lords who dislike you cannot be asked. [Default: enabled]";
         public const string ShowReasons = "{=CAI_Tq8Wz2F}Lords show their reasons";
@@ -174,15 +180,16 @@ internal static class Texts
         public const string FeudsAndRebellionsHint = "{=CAI_P6rvxCJ}Only works with the mod Bellum Civile. In a private feud both sides fight for the disputed place and mostly leave the others alone. In a rebellion the realm fights the rebels first. A foreign realm that besieges it comes before both. Parties of your own clan are not affected. [Default: enabled]";
         public const string WarWill = "{=CAI_5TEOnEq}Lords tire of war";
         public const string WarWillHint = "{=CAI_uZjVqy6}Only works with the mod Bellum Civile. Lords whose clan has a war will under 25 begin fewer sieges and raids. While peace is being negotiated, nobody begins a siege or raid against that enemy. Lords still defend and help. Parties of your own clan are not affected. [Default: enabled]";
-        public const string GroupDramalord = "{=CAI_Dr5mWq8}Dramalord";
+        public const string GroupLoveAndHatred = "{=CAI_Dr5mWq8}Love and hatred (Dramalord, Bonds of Calradia)";
         public const string LoveAndHatred = "{=CAI_Lv2xHt6}Lords follow love and hatred";
-        public const string LoveAndHatredHint = "{=CAI_s9EbKc3}Only works with the mod Dramalord. Lords treat lovers, betrothed and secret spouses like a wife or husband: they free them, and break into a besieged place for them. Friends count, too. A lord who deeply resents someone does not free him, does not help his besieged places and does not march in one army with him. Rulers, family and the own clan are exceptions. A lord who hates you cannot be called to your army, unless you rule. Parties of your own clan are not affected. [Default: enabled]";
+        public const string LoveAndHatredHint = "{=CAI_s9EbKc3}Only works with the mod Dramalord or Bonds of Calradia. Lords treat lovers, betrothed and secret spouses like a wife or husband: they free them, and break into a besieged place for them. Friends count, too. A lord who deeply resents someone does not free him, does not help his besieged places and does not march in one army with him. Rulers, family and the own clan are exceptions. A lord who hates you cannot be called to your army, unless you rule. Parties of your own clan are not affected. [Default: enabled]";
         #endregion
 
         #region Reasons
         public const string ReasonCaptiveThere = "{=CAI_Zb6RgP1}Reason: {LORD} is held captive there.";
         public const string ReasonCaptiveWithThem = "{=CAI_j9VtEa3}Reason: {LORD} is a captive of the chased party.";
         public const string ReasonRevenge = "{=CAI_Mw5Hc0Y}Reason: revenge on the clan {CLAN}.";
+        public const string ReasonRevengeForRelative = "{=CAI_Vq3nRb7}Reason: revenge on the clan {CLAN} for a killed relative.";
         public const string ReasonMainEnemy = "{=CAI_x2LfQo8}Reason: {REALM} is the main enemy of the realm.";
         public const string ReasonOwnPlaceInDanger = "{=CAI_B7yUdS4}Reason: a place of their own clan is in danger.";
         public const string ReasonEnoughHelp = "{=CAI_r1KnJi6}Reason: enough lords can be there in time to save this place.";
@@ -197,6 +204,7 @@ internal static class Texts
         public const string ReasonClanClaim = "{=CAI_P7Bl5DB}Reason: their clan has a claim to this place.";
         public const string ReasonAgainstRebels = "{=CAI_udwagox}Reason: the rebels are fought first.";
         public const string ReasonBreaksIn = "{=CAI_Wd6PaE1}Reason: nobody can save this place from outside, so they want to break in.";
+        public const string ReasonBeatsArmy = "{=CAI_Eq8zUk2}Reason: they can beat this enemy army.";
         public const string ReasonOtherMod = "{=CAI_Kd2hNw8}Reason: {TEXT}";
         public const string ReasonAtHome = "{=CAI_Ut3gFx9}Reason: calm times, so they rest at home.";
         public const string ReasonOwnVillage = "{=CAI_e7JrMc2}Reason: they look after their own village.";
@@ -206,7 +214,6 @@ internal static class Texts
         #endregion
 
         #region Question to a lord
-        // TODO-CAI: not in the 13 language files yet, on purpose: the user wants to read them in the game first.
         public const string AskPlans = "{=CAI_Rt5vHj2}What are you doing at the moment?";
         public const string AnswerSiege = "{=CAI_a4LpXc8}We are marching on {PLACE}, and we mean to take it.";
         public const string AnswerAtTheWalls = "{=CAI_Gk9wSz3}We are laying siege to {PLACE}.";
@@ -216,6 +223,8 @@ internal static class Texts
         public const string AnswerRecover = "{=CAI_Jd8nWq4}My party has seen better days. I am looking for men, food and some rest.";
         public const string AnswerChase = "{=CAI_i5ZgPv9}I am after this party: {ENEMY}.";
         public const string AnswerGathersArmy = "{=CAI_Ex1cYu6}I am gathering an army. We set out when everybody is here.";
+        public const string AnswerJoinsArmy = "{=CAI_Nf5kTq8}I am on my way to join the army of {LORD}.";
+        public const string AnswerJoinsYou = "{=CAI_x7RwJb3}I am on my way to join your army.";
         public const string AnswerWithArmy = "{=CAI_o7KsNh2}I am riding with the army of {LORD}.";
         public const string AnswerWithYou = "{=CAI_Mb4tFl8}I am riding with you, as you well know.";
         public const string AnswerAtHome = "{=CAI_y9RdVw3}I am at home here in {PLACE}, looking after my affairs.";

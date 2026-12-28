@@ -30,6 +30,8 @@ internal static class ModSettings
 
     internal static int BreakInMaxMen => _useMcm ? McmBreakInMaxMen() : _xml.Goals.BreakInMaxMen;
 
+    internal static bool FightArmies => _useMcm ? McmFightArmies() : _xml.Goals.FightArmies;
+
     internal static bool OneWarAtATime => _useMcm ? McmOneWarAtATime() : _xml.Goals.OneWarAtATime;
 
     internal static bool RecoverFirst => _useMcm ? McmRecoverFirst() : _xml.Goals.RecoverFirst;
@@ -116,6 +118,9 @@ internal static class ModSettings
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static int McmBreakInMaxMen() => MCMSettings.Instance?.BreakInMaxMen ?? ModConfiguration.BreakInMaxMenDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool McmFightArmies() => MCMSettings.Instance?.FightArmies ?? ModConfiguration.FightArmiesDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmOneWarAtATime() => MCMSettings.Instance?.OneWarAtATime ?? ModConfiguration.OneWarAtATimeDefault;

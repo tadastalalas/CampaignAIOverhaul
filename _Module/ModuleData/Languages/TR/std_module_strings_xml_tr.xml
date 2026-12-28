@@ -22,7 +22,7 @@
 		<string id="CAI_LkFZg6R" text="Lordlar tutsakları kurtarır" />
 		<string id="CAI_mikVVAP" text="Hükümdarının, bir akrabasının veya bir dostunun tutsak düştüğünü duyan bir lord, onu tutsak alan kişi yakındaysa onu takip etmeye iki kat daha istekli olur. Ordular, krallıklarından bir lordun, özellikle de hükümdarlarının tutulduğu şehri veya kaleyi kuşatmayı tercih eder. Haberlerin yayılması zaman alır. Siz de diğer tutsaklar gibi sayılırsınız. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
 		<string id="CAI_9lw0Tgg" text="Lordlar intikam alır" />
-		<string id="CAI_rpdeUpW" text="Tutsak düşmüş veya klanının bir köyü yağmalanmış bir lord, 21 gün boyunca bunu yapan klanı takip etmeyi ve kuşatmayı tercih eder. Bu size karşı da geçerlidir. Sizinle kan davası olan bir klan, dava sürdüğü sürece böyle davranır. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_rpdeUpW" text="Tutsak düşmüş veya klanının bir köyü yağmalanmış bir lord, 21 gün boyunca bunu yapan klanı takip etmeyi ve kuşatmayı tercih eder. Bu size karşı da geçerlidir. Sizinle kan davası olan bir klan, dava sürdüğü sürece böyle davranır. Bonds of Calradia moduyla ve “Lordlar sevgi ve nefretin peşinden gider” açıkken bir lord, kin beslediği birinin klanından da intikam almak ister, örneğin öldürülen bir akrabası için. Bu size karşı asla geçerli değildir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
 		<string id="CAI_Yx3Rj8C" text="Yağmalar karaktere ve öfkeye bağlıdır" />
 		<string id="CAI_p6KdU0h" text="Zalim lordlar daha sık yağmalar, merhametli lordlar nadiren. Lordlar zengin köyleri ve nefret ettikleri ya da intikam almak istedikleri klanların köylerini tercih eder, çok yoksul köylere dokunmaz. Bu size karşı da geçerlidir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
 		<string id="CAI_Tq8Wz2F" text="Lordlar nedenlerini gösterir" />
@@ -54,6 +54,8 @@
 		<string id="CAI_u8RfWm2" text="Kuşatılan bir şehri veya kaleyi dışarıdan kimse kurtaramıyorsa, aynı krallığın lordları kuşatmayı yarıp içeri girebilir; en fazla iki birlik: sahibinin klanı, yakın akrabaları ve iyi dostları. Krallığın yalnızca bir veya iki şehri ve kalesi kaldığında ikiden fazlası gelebilir ve hükümdar buraları kendi yeri gibi savunur. Bu, aralarındaki bağa, cesaretlerine ve yerin hâlâ dayanıp dayanamayacağına bağlıdır. İçeri girerken adam kaybederler ve kuşatma bitene kadar kalırlar. Kuşatılan yerin erzağı o zaman içerideki birlikleri de besler, seninkini de. Yalnızca “Lordlar kuşatılan yerlere yardım eder” ile çalışır. Kuşatılan yerin devriye birliği gece gizlice içeri dönebilir, seninki de. Klanının lordları ve yoldaşları asla kendiliğinden içeri girmeye çalışmaz. [Varsayılan: etkin]" />
 		<string id="CAI_Nx5TjL4" text="Yarıp girmek için en fazla adam" />
 		<string id="CAI_y2HsVc9" text="Daha fazla adamı olan lordlar kuşatılan bir yere yarıp girmez. Hükümdar ve sahibinin klanı girebilir; krallığın yalnızca bir veya iki şehri ve kalesi kaldığında herkes girebilir. Aynı kurallar senin için de geçerlidir; ordundaki bütün adamlar birlikte sayılır, lordlar yarıp girmese bile. [Varsayılan: 200]" />
+		<string id="CAI_Jh7wQe3" text="Ordular düşman ordularıyla savaşır" />
+		<string id="CAI_v4GnXs6" text="Bir ordu, en fazla yarım günlük mesafedeki bir düşman ordusunu yenebilecek ve yakalayabilecekse, yanından geçip kuşatmaya gitmek yerine ona yönelir. Ardından hedefine döner. Cesur komutanlar daha kötü ihtimalleri kabul eder. Bir gün sonra vazgeçer ve başlamış bir kuşatmayı bırakmaz. Bu, sizin ordunuza karşı da geçerlidir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
 		<string id="CAI_Wd6PaE1" text="Neden: bu yeri dışarıdan kimse kurtaramıyor, bu yüzden yarıp girmek istiyorlar." />
 		<string id="CAI_g7ZtKo5" text="{LORD} kuşatmayı yarıp içeri girdi: {PLACE}. Yolda kaybedilen adam: {MEN}." />
 		<string id="CAI_Qe4LbX8" text="Yarıp girmek için çok fazla adamın var. En fazla {MEN} kişi geçebilir." />
@@ -64,12 +66,12 @@
 		<string id="CAI_Lm9sYc4" text="Diğer modlar lordları etkileyebilir" />
 		<string id="CAI_a7VrJt3" text="Diğer modlar bir yeri lordlar için daha çok veya daha az çekici yapabilir ya da onları yeni bir kuşatma veya yağmadan alıkoyabilir. Lordlar yine kendileri karar verir. Yalnızca bunu yapan bir mod kullanıyorsanız önemlidir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
 		<string id="CAI_Kd2hNw8" text="Neden: {TEXT}" />
-		<string id="CAI_Dr5mWq8" text="Dramalord" />
+		<string id="CAI_Dr5mWq8" text="Sevgi ve nefret (Dramalord, Bonds of Calradia)" />
 		<string id="CAI_Lv2xHt6" text="Lordlar sevgi ve nefretin peşinden gider" />
-		<string id="CAI_s9EbKc3" text="Yalnızca Dramalord moduyla çalışır. Lordlar sevgililerine, nişanlılarına ve gizli eşlerine karı koca gibi davranır: onları kurtarır ve onlar için kuşatılmış yerlere zorla girer. Dostlar da sayılır. Birine derin kin besleyen bir lord onu kurtarmaz, kuşatılmış yerlerine yardım etmez ve onunla aynı orduda yürümez. Hükümdarlar, aile ve kendi klanı istisnadır. Senden nefret eden bir lord, hükümdar olmadığın sürece orduna çağrılamaz. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_s9EbKc3" text="Yalnızca Dramalord veya Bonds of Calradia moduyla çalışır. Lordlar sevgililerine, nişanlılarına ve gizli eşlerine karı koca gibi davranır: onları kurtarır ve onlar için kuşatılmış yerlere zorla girer. Dostlar da sayılır. Birine derin kin besleyen bir lord onu kurtarmaz, kuşatılmış yerlerine yardım etmez ve onunla aynı orduda yürümez. Hükümdarlar, aile ve kendi klanı istisnadır. Senden nefret eden bir lord, hükümdar olmadığın sürece orduna çağrılamaz. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
 		<string id="CAI_Zn7uYf4" text="{LORD} senden nefret ediyor ve orduna katılmayacak." />
 		<string id="CAI_Cw6tLm3" text="Lordlar sakin günlerin tadını çıkarır" />
-		<string id="CAI_h2VqRz8" text="Barışta ve kendi topraklarından uzak bir savaşta lordlar, birlikleri yeterince güçlüyse acele etmez. Birkaç gün hep aynı yerdeki evlerinde kalır, sonra topraklarını dolaşır, ardından bir turnuvaya gider veya bir dostu ziyaret ederler. Bir yerin yardıma ihtiyacı olduğunda, bir ordu çağırdığında veya yiyecekleri tükendiğinde bu hemen sona erer. Dramalord moduyla, bir dost veya sevgili, kendi krallığının bir şehrinde veya kalesinde kaldığınızda sizi de ziyaret edebilir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
+		<string id="CAI_h2VqRz8" text="Barışta ve kendi topraklarından uzak bir savaşta lordlar, birlikleri yeterince güçlüyse acele etmez. Birkaç gün hep aynı yerdeki evlerinde kalır, sonra topraklarını dolaşır, ardından bir turnuvaya gider veya bir dostu ziyaret ederler. Bir yerin yardıma ihtiyacı olduğunda, bir ordu çağırdığında veya yiyecekleri tükendiğinde bu hemen sona erer. Dramalord veya Bonds of Calradia moduyla, bir dost veya sevgili, kendi krallığının bir şehrinde veya kalesinde kaldığınızda sizi de ziyaret edebilir. Kendi klanınızın birlikleri etkilenmez. [Varsayılan: etkin]" />
 		<string id="CAI_Wy5dKp1" text="Lordlara ne yaptıklarını sor" />
 		<string id="CAI_m8XsBn4" text="Bir birliğe önderlik eden lordlarla konuşmalara 'Şu anda ne yapıyorsun?' sorusunu ekler. Dostlar ve krallığınızın lordları her şeyi anlatır, yabancılar yalnızca biraz. Düşmanlara ve sizi sevmeyen lordlara sorulamaz. [Varsayılan: etkin]" />
 		<string id="CAI_Ut3gFx9" text="Neden: Sakin günler, evde dinleniyorlar." />
@@ -77,6 +79,7 @@
 		<string id="CAI_Ns4hQv6" text="Neden: Turnuva, yer: {PLACE}." />
 		<string id="CAI_z1PkYw5" text="Neden: Ziyaret, ev sahibi: {LORD}." />
 		<string id="CAI_Ob9cTd7" text="Neden: Sakin günler, dost bir şehirde dinleniyorlar." />
+		<string id="CAI_Eq8zUk2" text="Neden: Bu düşman ordusunu yenebilirler." />
 		<string id="CAI_Rt5vHj2" text="Şu anda ne yapıyorsunuz?" />
 		<string id="CAI_a4LpXc8" text="{PLACE} üzerine yürüyoruz ve orayı almaya kararlıyız." />
 		<string id="CAI_Gk9wSz3" text="{PLACE} kuşatmasını sürdürüyoruz." />
@@ -112,5 +115,8 @@
 		<string id="CAI_Hs4vCq7" text="Dinleniyorum, hepsi bu." />
 		<string id="CAI_l3TgMr5" text="Yolları güvende tutuyorum." />
 		<string id="CAI_Bt8xWn2" text="Sizi ilgilendirecek bir şey yok." />
+		<string id="CAI_Nf5kTq8" text="{LORD} komutasındaki orduya katılmaya gidiyorum." />
+		<string id="CAI_x7RwJb3" text="Ordunuza katılmaya gidiyorum." />
+		<string id="CAI_Vq3nRb7" text="Neden: öldürülen bir akraba için {CLAN} klanından intikam." />
 	</strings>
 </base>

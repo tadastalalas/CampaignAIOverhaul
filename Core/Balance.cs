@@ -393,13 +393,21 @@ internal static class Balance
         internal const int FriendRelation = 20;
     }
 
-    // Love and hatred of the mod Dramalord.
+    // Love and hatred of the mods Dramalord and Bonds of Calradia.
     internal static class Hearts
     {
-        // Resentment there goes from 0 to 100. From this on it is hatred. Old anger fades day by day.
+        // Resentment in Dramalord goes from 0 to 100. From this on it is hatred. Old anger fades day by day.
         internal const int Resentment = 50;
 
-        // A friend there counts like this relation at least when lords think about breaking in.
+        // Grudges in Bonds of Calradia go from 0 to 100, too, but they start lower (12 for a death in battle, 30 for an execution) and fade
+        // slower. From the first number on a lord takes revenge in a war, from the second on it is hatred.
+        internal const int BondsRevenge = 10;
+        internal const int BondsHatred = 30;
+
+        // What two lords went through together there, 0 to 100. From this on they are friends.
+        internal const float BondsRapport = 40f;
+
+        // A friend of one of the two mods counts like this relation at least when lords think about breaking in.
         internal const int FriendRelation = 75;
     }
 
@@ -440,6 +448,39 @@ internal static class Balance
 
         // Friends of the raider count within this many times the distance at which parties join a battle.
         internal const float FriendRadiusFactor = 2f;
+    }
+
+    // Armies that go after enemy armies.
+    internal static class Hunt
+    {
+        // How far away the enemy may be, in hours of march. On his way a lord follows him this many times as far.
+        internal const float MaxHours = 12f;
+        internal const float LeashFactor = 1.5f;
+
+        // He gives up after this time, and goes after nobody for the next one.
+        internal const double MaxChaseHours = 24;
+        internal const double RestHours = 24;
+
+        // Strength he wants, as a share of the enemy's, before his courage counts. Below 1 the game itself does not attack (MobilePartyAi).
+        internal const float Ratio = 1.2f;
+        internal const float LeastRatio = 1.05f;
+        internal const float UnderWayFactor = 0.9f;
+        internal const float LeastRatioUnderWay = 1f;
+
+        // Below this cohesion the game disbands an army on the march (a fixed number in Army.HourlyTick, not the one of the model).
+        internal const float LeastCohesion = 30f;
+
+        // Parties this close to the enemy are in time for the battle, in hours of march.
+        internal const float FriendHours = 3f;
+
+        // Nobody else joins when armies with this many times the enemy's strength go after him already.
+        internal const float EnoughOthersRatio = 2f;
+
+        // This close, in hours of march, a weaker army runs away (DefaultMobilePartyAIModel: 10 on the map). Before that it goes its own way.
+        internal const float FleeHours = 3f;
+
+        // The game always follows an order with this score (AiPartyThinkBehavior).
+        internal const float Score = 1f;
     }
 
     // The question "What are you doing?".

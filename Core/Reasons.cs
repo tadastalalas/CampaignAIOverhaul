@@ -25,7 +25,7 @@ internal static class Reasons
         LordOrder order = LordOrder.Of(lord);
         if (plan.IsSecuring && (order.Serves(plan.Goal!.Order) || lord.CurrentSettlement == plan.Goal.Order.Target)) return new LordReason(ReasonKind.Securing);
         if (plan.Calm is { Supplies: null } calm && (order.IsSameAs(LordOrder.Visit(calm.Place)) || order.IsSameAs(LordOrder.Patrol(calm.Place)) || lord.CurrentSettlement == calm.Place)) return OfCalm(lord, calm);
-        if (order.Kind == GoalKind.Chase) return lord.TargetParty is { } enemy && AreAtWar(lord, enemy.MapFaction) ? Motives.ChaseReason(lord, enemy) : default;
+        if (order.Kind == GoalKind.Chase) return lord.TargetParty is { } enemy && AreAtWar(lord, enemy.MapFaction) ? OfChase(lord, enemy, plan) : default;
         if (order.Target is not { } place) return default;
         return order.Kind switch
         {
@@ -37,11 +37,18 @@ internal static class Reasons
         };
     }
 
+    private static LordReason OfChase(MobileParty lord, MobileParty enemy, LordPlan plan)
+    {
+        LordReason personal = Motives.ChaseReason(lord, enemy);
+        return personal.Kind == ReasonKind.None && plan.Hunt?.Enemy == enemy ? new LordReason(ReasonKind.BeatsArmy) : personal;
+    }
+
     // An ordinary patrol speaks for itself.
     private static LordReason OfCalm(MobileParty lord, CalmPlan calm) => calm.Step switch
     {
         CalmStep.Tournament => new LordReason(ReasonKind.Tournament, calm.Place),
-        _ when calm.Host != null => new LordReason(ReasonKind.Visiting, calm.Host),
+        _ when calm.Host != null && !Hearts.IsSecretVisit(lord.LeaderHero, calm.Host) => new LordReason(ReasonKind.Visiting, calm.Host),
+        _ when calm.Host != null && calm.Place.IsCastle => default, // the text for a rest names a town
         CalmStep.Patrol or CalmStep.Home when calm.Place.IsVillage => Politics.VillageOf(lord.LeaderHero) == calm.Place ? new LordReason(ReasonKind.OwnVillage) : default,
         CalmStep.Patrol => default,
         CalmStep.Home when calm.Place.OwnerClan == lord.LeaderHero.Clan => new LordReason(ReasonKind.AtHome),
@@ -66,7 +73,7 @@ internal static class Reasons
             if (wish.Anger > best)
             {
                 best = wish.Anger;
-                reason = Grudges.IsAgainst(hero, village.OwnerClan) ? new LordReason(ReasonKind.Revenge, village.OwnerClan) : new LordReason(ReasonKind.BadRelations, village.OwnerClan?.Leader);
+                reason = Grudges.IsAgainst(hero, village.OwnerClan) ? Grudges.ReasonAgainst(hero, village.OwnerClan) : new LordReason(ReasonKind.BadRelations, village.OwnerClan?.Leader);
             }
 
             if (wish.Character > best)

@@ -22,6 +22,15 @@ internal sealed partial class GoalKeeper
     public override void OnMapEventStarted(MapEvent mapEvent, PartyBase attackerParty, PartyBase defenderParty)
     {
         if (mapEvent.MapEventSettlement is { } place) KeepAttacker(place);
+        if (_isBroken) return;
+        try
+        {
+            NoteBattle(mapEvent, attackerParty, defenderParty);
+        }
+        catch (Exception ex)
+        {
+            TurnOff(ex);
+        }
     }
 
     // For a save from the middle of such a battle, and when the lord who began the siege leaves the others.

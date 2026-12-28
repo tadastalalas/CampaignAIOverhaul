@@ -119,6 +119,7 @@ internal sealed class CaptiveLog
         if (isCaptor) _captorChases++;
         if (isRevenge) _revengeChases++;
         if (!isCaptor && !isRevenge) return;
+        HeartsLog.NoteRevenge(party.LeaderHero, enemy.LeaderHero?.Clan);
         CaiLog.Debug($"[captive] {party.LeaderHero.Name} chases {enemy.LeaderHero?.Name} ({enemy.MapFaction?.Name}){Reasons(isCaptor ? captive : null, tie, isRevenge)} | chase score x{Motives.ChaseFactor(party, enemy):0.00}, strength {LordParties.StrengthOf(party):0} against {LordParties.StrengthOf(enemy):0}");
     }
 
@@ -130,6 +131,7 @@ internal sealed class CaptiveLog
         if (captive != null) _captiveSieges++;
         if (isRevenge) _revengeSieges++;
         if (captive == null && !isRevenge) return;
+        HeartsLog.NoteRevenge(leader.LeaderHero, place.OwnerClan);
         CaiLog.Debug($"[captive] {leader.LeaderHero.Name} besieges {place.Name} ({place.MapFaction?.Name}){Reasons(captive, tie, isRevenge)} | siege score x{Motives.SiegeFactor(leader, place):0.00}");
     }
 

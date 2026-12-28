@@ -28,9 +28,16 @@ internal static class Motives
     private static LordReason Stronger(float captiveFactor, LordReason captive, Hero hero, Clan? enemy)
     {
         float revengeFactor = RevengeFactor(hero, enemy);
-        if (captiveFactor > 1f && captiveFactor >= revengeFactor) return captive;
-        return revengeFactor > 1f ? new LordReason(ReasonKind.Revenge, enemy) : default;
+        if (captiveFactor > 1f && captiveFactor >= revengeFactor && !GivesLoveAway(captive, hero)) return captive;
+        return revengeFactor > 1f ? Grudges.ReasonAgainst(hero, enemy) : default;
     }
+
+    // Armies free every lord of their realm, so naming him tells nothing. A chase, or a captive of another realm, would.
+    private static bool GivesLoveAway(LordReason reason, Hero hero) =>
+        reason.Hero is { } captive
+        && !(reason.Kind == ReasonKind.CaptiveThere && captive.MapFaction == hero.MapFaction)
+        && Captives.TieOf(hero, captive) == CaptiveTie.Relative
+        && Hearts.IsSecretLove(hero, captive);
 
     internal static float SiegeFactor(MobileParty attackers, Settlement place)
     {

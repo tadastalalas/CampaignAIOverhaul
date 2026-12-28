@@ -22,7 +22,7 @@
 		<string id="CAI_LkFZg6R" text="Les seigneurs libèrent les captifs" />
 		<string id="CAI_mikVVAP" text="Un seigneur qui apprend que son souverain, un parent ou un ami a été capturé est deux fois plus enclin à poursuivre le ravisseur lorsque celui-ci est proche. Les armées préfèrent assiéger la ville ou le château où un seigneur de leur royaume est détenu, surtout s'il s'agit de leur souverain. Les nouvelles mettent du temps à circuler. Vous comptez comme n'importe quel autre captif. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
 		<string id="CAI_9lw0Tgg" text="Les seigneurs se vengent" />
-		<string id="CAI_rpdeUpW" text="Un seigneur qui a été capturé, ou dont le clan a eu un village pillé, préfère poursuivre et assiéger le clan responsable pendant 21 jours. Cela vaut aussi contre vous. Un clan qui a une querelle sanglante avec vous agit ainsi tant que la querelle dure. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_rpdeUpW" text="Un seigneur qui a été capturé, ou dont le clan a eu un village pillé, préfère poursuivre et assiéger le clan responsable pendant 21 jours. Cela vaut aussi contre vous. Un clan qui a une querelle sanglante avec vous agit ainsi tant que la querelle dure. Avec le mod Bonds of Calradia et « Les seigneurs suivent l'amour et la haine », un seigneur veut aussi se venger du clan de quelqu'un à qui il garde rancune, par exemple pour un parent tué. Cela ne vaut jamais contre vous. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
 		<string id="CAI_Yx3Rj8C" text="Les pillages suivent le caractère et la colère" />
 		<string id="CAI_p6KdU0h" text="Les seigneurs cruels pillent plus souvent, les miséricordieux rarement. Les seigneurs préfèrent les villages riches et ceux des clans qu'ils détestent ou dont ils veulent se venger, et laissent tranquilles les villages très pauvres. Cela vaut aussi contre vous. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
 		<string id="CAI_Tq8Wz2F" text="Les seigneurs montrent leurs raisons" />
@@ -54,6 +54,8 @@
 		<string id="CAI_u8RfWm2" text="Quand personne ne peut sauver de l'extérieur une ville ou un château assiégé, des seigneurs du royaume peuvent s'y frayer un chemin, deux groupes au plus : le clan du propriétaire, la famille proche et les bons amis. Quand il ne reste au royaume qu'une ou deux villes et châteaux, plus de deux peuvent venir, et le souverain les défend comme les siens. Cela dépend de leurs liens, de leur courage et des chances que le lieu tienne encore. Ils perdent des hommes en entrant et restent jusqu'à la fin du siège. Les réserves d'un lieu assiégé nourrissent alors les groupes à l'intérieur, le vôtre aussi. Ne fonctionne qu'avec « Les seigneurs secourent les lieux assiégés ». La patrouille d'un lieu assiégé peut y rentrer discrètement la nuit, la vôtre aussi. Les seigneurs et compagnons de votre clan ne forcent jamais le passage d'eux-mêmes. [Par défaut : activé]" />
 		<string id="CAI_Nx5TjL4" text="Nombre maximal d'hommes pour forcer l'entrée" />
 		<string id="CAI_y2HsVc9" text="Les seigneurs qui ont plus d'hommes ne forcent pas l'entrée d'un lieu assiégé. Le souverain et le clan du propriétaire le peuvent, et tous le peuvent quand il ne reste au royaume qu'une ou deux villes et châteaux. Il en va de même pour vous, avec tous les hommes de votre armée réunis, même quand les seigneurs ne forcent pas l'entrée. [Par défaut : 200]" />
+		<string id="CAI_Jh7wQe3" text="Les armées combattent les armées ennemies" />
+		<string id="CAI_v4GnXs6" text="Une armée marche sur une armée ennemie à une demi-journée au plus quand elle peut la vaincre et la rattraper, au lieu de passer à côté pour aller assiéger. Ensuite, elle reprend son objectif. Les chefs courageux acceptent de moins bonnes chances. Elle renonce au bout d'un jour et ne quitte pas un siège déjà commencé. Cela vaut aussi contre votre armée. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
 		<string id="CAI_Wd6PaE1" text="Raison : personne ne peut sauver ce lieu de l'extérieur, ils veulent donc forcer l'entrée." />
 		<string id="CAI_g7ZtKo5" text="{LORD} a forcé l'entrée de {PLACE} et perdu {MEN} hommes en chemin." />
 		<string id="CAI_Qe4LbX8" text="Vous avez trop d'hommes pour forcer l'entrée. {MEN} au plus peuvent passer." />
@@ -64,12 +66,12 @@
 		<string id="CAI_Lm9sYc4" text="Les autres mods peuvent influencer les seigneurs" />
 		<string id="CAI_a7VrJt3" text="D'autres mods peuvent rendre un lieu plus ou moins attrayant pour les seigneurs, ou les empêcher de commencer un nouveau siège ou pillage. Les seigneurs décident toujours eux-mêmes. N'a d'effet que si vous utilisez un mod qui le fait. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
 		<string id="CAI_Kd2hNw8" text="Raison : {TEXT}" />
-		<string id="CAI_Dr5mWq8" text="Dramalord" />
+		<string id="CAI_Dr5mWq8" text="Amour et haine (Dramalord, Bonds of Calradia)" />
 		<string id="CAI_Lv2xHt6" text="Les seigneurs suivent l'amour et la haine" />
-		<string id="CAI_s9EbKc3" text="Ne fonctionne qu'avec le mod Dramalord. Les seigneurs traitent leurs amants, fiancés et conjoints secrets comme un époux ou une épouse : ils les libèrent et forcent l'entrée d'un lieu assiégé pour eux. Les amis comptent aussi. Un seigneur qui éprouve un profond ressentiment envers quelqu'un ne le libère pas, n'aide pas ses lieux assiégés et ne marche pas dans la même armée que lui. Les souverains, la famille et le propre clan font exception. Un seigneur qui vous hait ne peut pas être appelé dans votre armée, sauf si vous régnez. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_s9EbKc3" text="Ne fonctionne qu'avec le mod Dramalord ou Bonds of Calradia. Les seigneurs traitent leurs amants, fiancés et conjoints secrets comme un époux ou une épouse : ils les libèrent et forcent l'entrée d'un lieu assiégé pour eux. Les amis comptent aussi. Un seigneur qui éprouve un profond ressentiment envers quelqu'un ne le libère pas, n'aide pas ses lieux assiégés et ne marche pas dans la même armée que lui. Les souverains, la famille et le propre clan font exception. Un seigneur qui vous hait ne peut pas être appelé dans votre armée, sauf si vous régnez. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
 		<string id="CAI_Zn7uYf4" text="{LORD} vous hait et ne rejoindra pas votre armée." />
 		<string id="CAI_Cw6tLm3" text="Les seigneurs profitent des temps calmes" />
-		<string id="CAI_h2VqRz8" text="En paix, et lors d'une guerre loin de leurs propres terres, les seigneurs prennent leur temps dès que leur groupe est assez fort. Ils restent chez eux quelques jours, toujours au même endroit, puis parcourent leurs terres, puis vont à un tournoi ou rendent visite à un ami. Cela s'arrête aussitôt quand un lieu a besoin d'aide, qu'une armée les appelle ou que la nourriture manque. Avec le mod Dramalord, un ami ou un amant peut aussi vous rendre visite quand vous restez dans une ville ou un château de son royaume. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
+		<string id="CAI_h2VqRz8" text="En paix, et lors d'une guerre loin de leurs propres terres, les seigneurs prennent leur temps dès que leur groupe est assez fort. Ils restent chez eux quelques jours, toujours au même endroit, puis parcourent leurs terres, puis vont à un tournoi ou rendent visite à un ami. Cela s'arrête aussitôt quand un lieu a besoin d'aide, qu'une armée les appelle ou que la nourriture manque. Avec le mod Dramalord ou Bonds of Calradia, un ami ou un amant peut aussi vous rendre visite quand vous restez dans une ville ou un château de son royaume. Les groupes de votre propre clan ne sont pas concernés. [Par défaut : activé]" />
 		<string id="CAI_Wy5dKp1" text="Demander aux seigneurs ce qu'ils font" />
 		<string id="CAI_m8XsBn4" text="Ajoute la question « Que faites-vous en ce moment ? » aux conversations avec les seigneurs qui mènent un groupe. Les amis et les seigneurs de votre royaume vous disent tout, les inconnus très peu. On ne peut pas interroger les ennemis ni les seigneurs qui ne vous aiment pas. [Par défaut : activé]" />
 		<string id="CAI_Ut3gFx9" text="Raison : les temps sont calmes, repos à la maison." />
@@ -77,6 +79,7 @@
 		<string id="CAI_Ns4hQv6" text="Raison : le tournoi à {PLACE}." />
 		<string id="CAI_z1PkYw5" text="Raison : une visite à {LORD}." />
 		<string id="CAI_Ob9cTd7" text="Raison : les temps sont calmes, repos dans une ville amie." />
+		<string id="CAI_Eq8zUk2" text="Raison : ils peuvent vaincre cette armée ennemie." />
 		<string id="CAI_Rt5vHj2" text="Que faites-vous en ce moment ?" />
 		<string id="CAI_a4LpXc8" text="Nous marchons sur {PLACE}, et nous comptons bien nous en emparer." />
 		<string id="CAI_Gk9wSz3" text="Nous assiégeons {PLACE}." />
@@ -112,5 +115,8 @@
 		<string id="CAI_Hs4vCq7" text="Je me repose, rien de plus." />
 		<string id="CAI_l3TgMr5" text="Je veille à la sûreté des routes." />
 		<string id="CAI_Bt8xWn2" text="Rien qui puisse vous intéresser." />
+		<string id="CAI_Nf5kTq8" text="Je suis en route pour rejoindre l'armée que mène {LORD}." />
+		<string id="CAI_x7RwJb3" text="Je suis en route pour rejoindre votre armée." />
+		<string id="CAI_Vq3nRb7" text="Raison : vengeance contre le clan {CLAN} pour un parent tué." />
 	</strings>
 </base>

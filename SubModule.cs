@@ -25,6 +25,7 @@ public class SubModule : MBSubModuleBase
         WarPlans.Clear();
         Captives.Clear();
         Grudges.Clear();
+        BondsGrudges.Clear();
         Raids.Clear();
         Politics.Clear();
         CalmTimes.Clear();
@@ -34,6 +35,7 @@ public class SubModule : MBSubModuleBase
         HarvestApi.Connect();
         HeartsLog.Clear();
         DramalordApi.Connect();
+        BondsApi.Connect();
         SiegeLog sieges = new();
         starter.AddModel(new CaiTargetScoreCalculatingModel());
         starter.AddModel(new CaiArmyManagementCalculationModel());

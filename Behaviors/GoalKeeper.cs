@@ -17,10 +17,11 @@ namespace CampaignAIOverhaul.Behaviors;
 // - The game calls the listeners of an event newest first, so a mod's AiHourlyTickEvent listener runs before the game has
 //   added its options. Receivers run after all listeners.
 // - A behavior always writes an entry into the save, a receiver writes nothing.
-// It never gives orders. It only changes the scores of the options the game itself offers. Five things more: a clan without a kingdom gets
+// It never gives orders. It only changes the scores of the options the game itself offers. Six things more: a clan without a kingdom gets
 // the offer to defend its own places, which the game makes only to kingdoms, an army that is called away
 // from a siege leaves its camp a moment before the game would do it, one that helped before it was complete goes on gathering, during a
-// siege the besieger stays the attacker of the place (all in GoalKeeper.Help.cs), and a lord at the walls breaks in (GoalKeeper.BreakIn.cs, when he is chased GoalKeeper.Shelter.cs).
+// siege the besieger stays the attacker of the place (all in GoalKeeper.Help.cs), a lord at the walls breaks in (GoalKeeper.BreakIn.cs, when he is chased GoalKeeper.Shelter.cs),
+// and the leader of an army gets the offer to go after an enemy army close by (GoalKeeper.Hunt.cs).
 internal sealed partial class GoalKeeper : CampaignEventReceiver
 {
     private readonly Dictionary<MobileParty, LordPlan> _plans = new();
@@ -43,12 +44,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
         try
         {
             if (LordParties.DecidesForHimself(party)) DecideAndLog(party, partyThinkParams);
-            else
-            {
-                _plans.Remove(party);
-                BreakIns.GiveUp(party); // without a plan nobody looks at him again
-                _defenders.Remove(party);
-            }
+            else DropPlanOf(party);
         }
         catch (Exception ex)
         {
@@ -109,10 +105,22 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
     public override void OnPartyRemoved(PartyBase party)
     {
         if (party.MobileParty == null) return;
-        _plans.Remove(party.MobileParty);
-        BreakIns.GiveUp(party.MobileParty);
-        _defenders.Remove(party.MobileParty);
+        DropPlanOf(party.MobileParty);
         _chases.Forget(party.MobileParty);
+    }
+
+    // With Bellum Civile you can go on as the leader of another clan and take over his party. The game never asks your party for a decision,
+    // so AiHourlyTick would not drop his plan, and it would keep his patrol or his place as a guest taken.
+    public override void OnPlayerCharacterChanged(Hero oldPlayer, Hero newPlayer, MobileParty newMainParty, bool isMainPartyChanged)
+    {
+        if (newMainParty != null) DropPlanOf(newMainParty);
+    }
+
+    private void DropPlanOf(MobileParty party)
+    {
+        _plans.Remove(party);
+        BreakIns.GiveUp(party); // without a plan nobody looks at him again
+        _defenders.Remove(party);
     }
 
     public override void DailyTick()
@@ -124,6 +132,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
             EndRecoveryDay();
             EndCalmDay();
             _chases.EndDay();
+            EndHuntDay();
             InfluenceLog.EndDay();
         }
         catch (Exception ex)
@@ -146,6 +155,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
         // From the moment the army gathers: Bellum Civile marks it only while it marches.
         if (Politics.HasRoyalOrder(party))
         {
+            EndHunt(party, plan, HuntBar.NeededElsewhere, now);
             LeaveToOthers(plan);
             return;
         }
@@ -160,16 +170,19 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
         if (AnswersCall(party, plan, options))
         {
             BreakIns.GiveUp(party);
+            EndHunt(party, plan, HuntBar.NeededElsewhere, now);
             plan.ForgetCalm();
             return;
         }
 
         if (GoesToBreakIn(party, plan, options))
         {
+            EndHunt(party, plan, HuntBar.NeededElsewhere, now);
             plan.ForgetCalm();
             return;
         }
 
+        if (Hunts(party, plan, options, now)) return;
         if (LivesCalmly(party, plan, options, now)) return;
         if (!ModSettings.KeepGoals && !plan.IsSecuring)
         {

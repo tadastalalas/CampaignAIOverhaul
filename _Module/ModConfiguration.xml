@@ -6,6 +6,7 @@
         <HelpBesieged>true</HelpBesieged>
         <BreakIn>true</BreakIn>
         <BreakInMaxMen>200</BreakInMaxMen>
+        <FightArmies>true</FightArmies>
         <OneWarAtATime>true</OneWarAtATime>
         <RecoverFirst>true</RecoverFirst>
         <ReturnWithFewMen>true</ReturnWithFewMen>

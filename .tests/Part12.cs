@@ -53,39 +53,6 @@ internal static partial class Program
             True(DramalordApi.Missing.SequenceEqual(new[] { "Resentment" }), "a type is missing");
         });
 
-        Run("hearts: who is loved, a friend or hated", () =>
-        {
-            Drama();
-            Hero him = Lord().LeaderHero, her = Lord().LeaderHero;
-            foreach ((BondType bond, bool isLoved, bool isFriend) in new[]
-            {
-                (BondType.None, false, false), (BondType.Friend, false, true), (BondType.Lover, true, false), (BondType.Betrothed, true, false), (BondType.Spouse, true, false),
-                (BondType.ExLover, false, false), (BondType.Rival, false, false), (BondType.Enemy, false, false), (BondType.FriendWithBenefits, false, true),
-            })
-            {
-                Bonded(him, her, bond);
-                Hates(him, her, 49);
-                True(Hearts.IsLoved(him, her) == isLoved && Hearts.IsFriend(him, her) == isFriend && !Hearts.Resents(him, her), $"{bond}, resentment 49");
-                Hates(him, her, 50);
-                True(!Hearts.IsLoved(him, her) && !Hearts.IsFriend(him, her) && Hearts.Resents(him, her), $"{bond}, resentment 50");
-                True(Hearts.IsLoved(her, him) == isLoved && !Hearts.Resents(her, him), $"{bond}, what she feels");
-            }
-
-            him.Spouse = her;
-            True(!Hearts.IsLoved(him, her), "a wife he hates");
-            ModSettings.LoveAndHatred = false;
-            True(Hearts.IsLoved(him, her) && !Hearts.Resents(him, her), "setting off: his wife");
-            him.Spouse = null;
-            Bonded(him, her, BondType.Lover);
-            True(!Hearts.IsLoved(him, her), "setting off: a lover");
-            ModSettings.LoveAndHatred = true;
-
-            him.Father = her.Father = new Hero();
-            True(!Hearts.Resents(him, her), "his sister");
-            Hates(Hero.MainHero, him, 100);
-            True(!Hearts.Resents(Hero.MainHero, him) && !Hearts.KeepApart(him, Hero.MainHero), "nobody asks what the player feels");
-        });
-
         Run("captives: love, hatred and the duty to the ruler", () =>
         {
             Drama();

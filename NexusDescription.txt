@@ -11,9 +11,10 @@
 
 [color=#e06666]   A lord thinks everything over again every 6 hours. Often something else looks a little better by then, so he turns around halfway.[/color]
 [color=#ea9999]   A ruler calls an army to take a castle. Once everybody has gathered, the army no longer knows which castle it was, and picks a target again.[/color]
-[color=#e06666]   A realm with three enemies has no main one. It attacks here today and there tomorrow.[/color]
-[color=#ea9999]   A lord's king or his own brother is captured? He rides on as if nothing had happened.[/color]
-[color=#e06666]   A lord loses his whole army, and soon he is back in the fields with a full party, elite troops among them.[/color]
+[color=#e06666]   Two enemy armies march right past each other, and each takes a castle of the other.[/color]
+[color=#ea9999]   A realm with three enemies has no main one. It attacks here today and there tomorrow.[/color]
+[color=#e06666]   A lord's king or his own brother is captured? He rides on as if nothing had happened.[/color]
+[color=#ea9999]   A lord loses his whole army, and soon he is back in the fields with a full party, elite troops among them.[/color]
 
 [color=#93c47d][size=4]   This mod changes all of that.[/size][/color]
 
@@ -21,7 +22,7 @@
 
 [color=#93c47d]   With this mod, lords react to what your other mods change.[/color] If two clans start to hate each other, their lords prefer to raid each other's villages. If two lords become friends, one goes after the captor when the other is captured. If two families are joined by marriage, close relatives may fight their way into each other's besieged castles.
 
-   This works with every mod that changes relations, families or wars, without any setup. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url] are connected directly, see below.
+   This works with every mod that changes relations, families or wars, without any setup. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13882]Bonds of Calradia[/url] are connected directly, see below.
 
 [color=#ffff00][size=4]Quick answers[/size][/color]
    This mod is [color=#93c47d]plug and play[/color]: install it together with Harmony and play.
@@ -32,13 +33,12 @@
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also change where lords go on the campaign map [color=#e06666]may pull them in another direction[/color]. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.7.1[/size][/color]
-[color=#ffd966]   Lords enjoy calm times: when nothing is urgent they stay at home for some days, ride around their land, go to tournaments and visit friends.[/color]
-[color=#93c47d]   You can ask lords what they are doing. Friends and lords of your realm tell you their plans.[/color]
-[color=#ffd966]   Tooltips also show when a lord rests, looks after his village, goes to a tournament or visits somebody.[/color]
-[color=#93c47d]   Rebels who hold a town of their own now defend it when it is besieged.[/color]
-[color=#ffd966]   Lords fight harder for the last towns and castles of their realm.[/color]
-[color=#93c47d]   A lord who waits outside his besieged castle or town now runs inside when a stronger enemy chases him.[/color]
+[color=#ffff00][size=4]What's new in v1.5.7.2 (since v1.5.7.1)[/size][/color]
+[color=#ffd966]   New: armies go for enemy armies close by when they can win and catch them. Faster ones still get away.[/color]
+[color=#93c47d]   New: works with Bonds of Calradia. Lords free and visit those they love, and take revenge for killed relatives.[/color]
+[color=#ffd966]   The setting "Lords follow love and hatred" is now in the group "Love and hatred (Dramalord, Bonds of Calradia)".[/color]
+[color=#93c47d]   Up to date with Bellum Civile v1.5.10. Client kingdoms need this version to follow their suzerain.[/color]
+[color=#ffd966]   Fixed: lords no longer say they ride with an army while they are still on their way to it.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Every feature has its own setting and is [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
@@ -52,6 +52,12 @@
 [color=#93c47d]   Attackers know that help would come, so they are less eager to besiege a place with many enemy lords nearby.[/color]
 [color=#ffd966]   The same rules apply to everybody: [/color][color=#f6b26b]enemy lords also come against your sieges.[/color]
 [color=#93c47d]   Rebels who hold a town of their own defend it, too.[/color]
+
+[color=#6fa8dc][size=3]Armies fight enemy armies[/size][/color]
+[color=#ffd966]   An army goes for an enemy army up to half a day away when it can win and catch it. Then it returns to its target.[/color]
+[color=#93c47d]   Brave leaders accept worse odds, cautious ones want better ones. An enemy who is faster is left alone.[/color]
+[color=#ffd966]   They don't chase for ever: after a day they give up. They never leave a siege that has begun.[/color]
+[color=#f6b26b]   Enemy armies also come for yours.[/color]
 
 [color=#6fa8dc][size=3]Lords break into besieged places[/size][/color]
 [color=#ffd966]   When nobody can save a town or castle from outside, up to two parties may fight their way in: the owner's clan, close family or good friends.[/color]
@@ -73,6 +79,7 @@
 [color=#ffd966]   A lord who was captured prefers to chase and besiege the clan that did it, for 21 days after he is free.[/color]
 [color=#93c47d]   When a village is looted, every lord of the clan that owns it does the same. Merciful lords care less.[/color]
 [color=#f6b26b]   This also works against you. A clan with a blood feud against you wants revenge as long as the feud lasts.[/color]
+[color=#ffd966]   With Bonds of Calradia they also take revenge for killed relatives, see below.[/color]
 
 [color=#6fa8dc][size=3]Lords finish what they start[/size][/color]
 [color=#ffd966]   A lord keeps his target until he reaches it, it becomes impossible, or he has taken far too long.[/color]
@@ -132,13 +139,13 @@
 [color=#93c47d]   Lords still decide for themselves, and nobody can talk them out of saving a place of their own clan.[/color]
 
 [color=#ffff00][size=4]With Bellum Civile[/size][/color]
-   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], lords respect its politics and fight for them. Without it nothing changes.
+   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], lords respect its politics and fight for them. Up to date with [color=#93c47d]v1.5.10[/color]. Without it nothing changes.
    Hostages of a treaty are not treated as captives, and armies with a royal order are left alone.
 
 [color=#6fa8dc][size=3]Lords follow war aims[/size][/color]
 [color=#ffd966]   Lords prefer the places their war is about, and armies also those that their leader's clan claims.[/color]
 [color=#93c47d]   Villages that already brought war score are raided less.[/color]
-[color=#ffd966]   Client kingdoms follow the war aim of their suzerain.[/color]
+[color=#ffd966]   Client kingdoms follow the war aim of their suzerain. This needs v1.5.10 or newer.[/color]
 
 [color=#6fa8dc][size=3]Feuds and rebellions come first[/size][/color]
 [color=#ffd966]   In a private feud both sides fight for the disputed place.[/color]
@@ -170,21 +177,30 @@
 [color=#ffd966]   This belongs to the setting "Lords break into besieged places".[/color]
 
 [color=#6fa8dc][size=3]Food for the parties inside[/size][/color]
-[color=#ffd966]   When parties inside a besieged town or castle run out of food, they eat from its stock, yours too.[/color]
-[color=#93c47d]   Harvest And Production does this itself, in castles since v1.7.8. With an older version this mod does it in castles. So nobody is fed twice.[/color]
+[color=#ffd966]   When parties inside a besieged town or castle run out of food, they eat from its stock, yours too.[/color]
+[color=#93c47d]   Harvest And Production does this itself, in castles since v1.7.8. With an older version this mod does it in castles. So nobody is fed twice.[/color]
 
 [color=#6fa8dc][size=3]Good to know[/size][/color]
    That mod makes garrisons shrink when a place has too little food. So the garrison a lord leaves in a captured castle [color=#e06666]can get smaller until food arrives[/color].
 
-[color=#ffff00][size=4]With Dramalord[/size][/color]
-   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url], [color=#93c47d]love and hatred between lords matter in war and in peace[/color]. Without it nothing changes.
+[color=#ffff00][size=4]With Dramalord or Bonds of Calradia[/size][/color]
+   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url] or [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13882]Bonds of Calradia[/url], [color=#93c47d]love and hatred between lords matter in war and in peace[/color]. Without them nothing changes.
 
 [color=#6fa8dc][size=3]Lords follow love and hatred[/size][/color]
 [color=#ffd966]   A lover, a betrothed or a secret spouse counts like a wife or husband. When one of them is captured, the other chases the captor, even if their clans hate each other.[/color]
-[color=#93c47d]   When one of them is in a besieged town or castle, the other may fight his way in. Friends in Dramalord count, too.[/color]
-[color=#ffd966]   A lord who deeply resents another one does not free him, does not help his besieged places and does not march in one army with him.[/color]
+[color=#93c47d]   When one of them is in a besieged town or castle, the other may fight his way in. Friends in Dramalord count, too, and in Bonds of Calradia everybody with a rapport of 40 or more.[/color]
+[color=#ffd966]   A lord who deeply resents another one (a grudge of 30 or more in Bonds of Calradia) does not free him, does not help his besieged places and does not march in one army with him.[/color]
 [color=#93c47d]   Parents, children, brothers and sisters help each other anyway, and nobody lets down his ruler.[/color]
 [color=#f6b26b]   A lord who hates you does not come when you call him to your army, unless you rule the realm.[/color]
+
+[color=#6fa8dc][size=3]Revenge for killed relatives[/size][/color]
+[color=#ffd966]   Only with Bonds of Calradia: a lord with a grudge of 10 or more prefers to chase, besiege and raid the clan of that person. One brother killed in battle is enough.[/color]
+[color=#93c47d]   Only while the two realms are at war, and until the grudge fades. The tooltip tells you when it is for a killed relative.[/color]
+[color=#f6b26b]   Such a grudge never turns lords against your clan.[/color]
+[color=#ffd966]   This needs the settings "Lords follow love and hatred" and "Lords take revenge".[/color]
+
+[color=#6fa8dc][size=3]Secrets stay secret[/size][/color]
+[color=#ffd966]   When a lord visits or frees somebody only because of a secret affair in Bonds of Calradia, the tooltip and his answers don't give it away.[/color]
 
 [color=#6fa8dc][size=3]Guests[/size][/color]
 [color=#ffd966]   In calm times lords visit those they love and their friends first.[/color]
@@ -194,13 +210,13 @@
 [color=#ffff00][size=4]With Nemesis[/size][/color]
    In the normal game a whole clan shares the relations of its leader. So lords help or refuse [color=#93c47d]as a clan[/color], and only family ties are personal.
    If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/5729]Nemesis[/url], [color=#93c47d]every lord has his own relations and acts on them[/color]. Its option "True Noble Opinion" does this and is on by default. You don't have to set up anything.
-   Works together with Dramalord, too: relations come from Nemesis, love and hatred from Dramalord.
+   Works together with Dramalord or Bonds of Calradia, too: relations come from Nemesis, love and hatred from the other mod.
 
 [center][color=#6fa8dc][size=4]Additional languages included (using copilot ai translation)[/size][/color]
 Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe[/center]
 
 [color=#ffff00][size=4]Settings[/size][/color]
-   Almost every blue heading under "Features", "With Bellum Civile" and "With Dramalord" is also the name of a setting, and all of them are [color=#6aa84f]on[/color] by default. Only these need a word more:
+   Almost every blue heading under "Features", "With Bellum Civile" and "With Dramalord or Bonds of Calradia" is also the name of a setting, and all of them are [color=#6aa84f]on[/color] by default. Only these need a word more:
 [color=#ffd966]   Lords break into besieged places[/color] - only works together with "Lords help besieged places".
 [color=#ffd966]   Most men for a break-in[/color] - 50 to 1000, default [color=#93c47d]200[/color] (counts for you too, even when lords do not break in)
 [color=#ffd966]   Logging for debugging[/color] - default [color=#e06666]off[/color]
@@ -216,7 +232,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
    Does [color=#93c47d]not add data[/color] to save game files.
    A few small Harmony patches (the reasons in the tooltips, the limit for break-ins in the siege menu, and how new lord parties start); everything else uses the game's own calculations and campaign events.
    Works with War Sails: lords finish their crossings and can break through a blockade with their ships.
-   Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/5729]Nemesis[/url], see their sections above.
+   Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13882]Bonds of Calradia[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/5729]Nemesis[/url], see their sections above.
    Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/832]Diplomacy[/url], without any setup: when its civil wars, wars and peace treaties change who fights whom, lords go by it.
    Other mods that change what lords decide on the campaign map [color=#e06666]may pull them in another direction[/color].
 
@@ -241,7 +257,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 [color=#6fa8dc][size=3]See what lords are up to[/size][/color]
 [color=#b6d7a8]   GetGoalKind(party)[/color] - what a lord is after: a siege, a raid, defending, a visit, a patrol, securing a new place or a chase.
 [color=#b6d7a8]   GetGoalTarget(party)[/color] - the town, castle or village he has in mind.
-[color=#b6d7a8]   GetReasonKind(party)[/color] - why he does it, as a fixed name for your code: revenge, a captive, a rich village, the main enemy and 19 more.
+[color=#b6d7a8]   GetReasonKind(party)[/color] - why he does it, as a fixed name for your code: revenge, a captive, a rich village, the main enemy and 20 more.
 [color=#b6d7a8]   GetReasonText(party)[/color] - the same reason as a finished sentence in the player's language.
 [color=#b6d7a8]   GetMainEnemy(realm)[/color] - the enemy a realm fights first.
 

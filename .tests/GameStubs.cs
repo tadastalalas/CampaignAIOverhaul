@@ -419,6 +419,8 @@ namespace TaleWorlds.CampaignSystem.Party
         private float _food = 100f;
         public float Food { get => _food + ItemRoster.TotalFood; set => _food = value; }
         public float FoodChange = -5f;
+        public float Speed = 3f;
+        public float LastCalculatedBaseSpeed => Speed;
         public TroopRoster MemberRoster = new();
         public MBReadOnlyList<MobileParty> AttachedParties = new MBList<MobileParty>();
         public MobileParty AttachedTo => Army != null && Army.LeaderParty != this && Army.LeaderParty.AttachedParties.Contains(this) ? Army.LeaderParty : null;
@@ -692,6 +694,9 @@ namespace Helpers
         // Only for the toy war: a real map.
         public static Func<MobileParty, Settlement, float> Way;
 
+        // The straight line, longer by the extra way of the one who goes.
+        public static float FindClosestDistanceFromMobilePartyToPoint(MobileParty fromMobileParty, CampaignVec2 point, MobileParty.NavigationType navCapabilities) => fromMobileParty.Position.Distance(point) + fromMobileParty.ExtraWay;
+
         public static float FindClosestDistanceFromMobilePartyToSettlement(MobileParty party, Settlement to, MobileParty.NavigationType capabilities) => Way?.Invoke(party, to) ?? to.Distance + party.ExtraWay;
     }
 
@@ -855,6 +860,7 @@ namespace TaleWorlds.CampaignSystem
         public MobileParty LeaderParty;
         public MBReadOnlyList<MobileParty> Parties = new MBList<MobileParty>();
         public bool Waiting = true;
+        public float Cohesion = 100f, DailyCohesionChange = -5f;
         public int TotalManCount => LeaderParty.MemberRoster.TotalManCount + LeaderParty.AttachedParties.Sum(p => p.MemberRoster.TotalManCount);
         public float EstimatedStrength => LeaderParty.Party.EstimatedStrength + LeaderParty.AttachedParties.Sum(p => p.Party.EstimatedStrength);
         public bool IsWaitingForArmyMembers() => Waiting;
@@ -896,9 +902,16 @@ namespace TaleWorlds.CampaignSystem
         public float EstimatedAverageLordPartySpeed = 3.36f, AverageWage = 5f;
         public GameModels Models = new();
         public LogEntryHistory LogEntryHistory = new();
+        public CampaignObjectManager CampaignObjectManager = new();
         public TournamentGames.TournamentManager TournamentManager = new();
         public T GetCampaignBehavior<T>() where T : new() => new();
         public float GetAverageDistanceBetweenClosestTwoTownsWithNavigationType(MobileParty.NavigationType type) => 50f;
+    }
+
+    public class CampaignObjectManager
+    {
+        public readonly List<Hero> Heroes = new();
+        public T Find<T>(string id) where T : class => Heroes.Find(h => h.StringId == id) as T;
     }
 
     public class CampaignGameStarter
@@ -927,6 +940,10 @@ namespace TaleWorlds.CampaignSystem
         public AiBehavior AiBehavior;
         public bool WillGatherArmy, IsFromPort, IsTargetingPort;
         public MobileParty.NavigationType NavigationType;
+
+        public AIBehaviorData(IMapPoint party, AiBehavior aiBehavior, MobileParty.NavigationType navigationType, bool willGatherArmy, bool isFromPort, bool isTargetingPort) =>
+            (Party, AiBehavior, NavigationType, WillGatherArmy, IsFromPort, IsTargetingPort) = (party, aiBehavior, navigationType, willGatherArmy, isFromPort, isTargetingPort);
+
         public bool Same(AIBehaviorData o) => Party == o.Party && AiBehavior == o.AiBehavior && WillGatherArmy == o.WillGatherArmy
             && IsFromPort == o.IsFromPort && IsTargetingPort == o.IsTargetingPort && NavigationType == o.NavigationType;
     }
@@ -982,6 +999,7 @@ namespace TaleWorlds.CampaignSystem
         public virtual void OnPartyRemoved(PartyBase party) { }
         public virtual void OnMobilePartyCreated(MobileParty party) { }
         public virtual void OnClanLeaderChanged(Hero oldLeader, Hero newLeader) { }
+        public virtual void OnPlayerCharacterChanged(Hero oldPlayer, Hero newPlayer, MobileParty newMainParty, bool isMainPartyChanged) { }
         public virtual void HourlyTick() { }
         public virtual void DailyTick() { }
     }
@@ -1000,6 +1018,7 @@ namespace CampaignAIOverhaul.Core
         internal static bool HelpBesieged = true;
         internal static bool BreakIn = true;
         internal static int BreakInMaxMen = 200;
+        internal static bool FightArmies = true;
         internal static bool OneWarAtATime = true;
         internal static bool RecoverFirst = true;
         internal static bool ReturnWithFewMen = true;

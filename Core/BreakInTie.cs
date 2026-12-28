@@ -4,7 +4,7 @@
 internal enum BreakInTie
 {
     None,
-    Friend, // of the leader of the owner clan, or a friend of Dramalord is inside
+    Friend, // of the leader of the owner clan, or a friend of Hearts is inside
     Family, // close family or a loved one in the owner clan
     Owner, // his own clan's place, or a brother or sister is inside
     CloseKinInside, // parent, child, or a loved one: spouse, betrothed or lover

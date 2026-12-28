@@ -22,7 +22,7 @@
 		<string id="CAI_LkFZg6R" text="Lordowie uwalniają jeńców" />
 		<string id="CAI_mikVVAP" text="Lord, który dowie się, że jego władca, krewny lub przyjaciel trafił do niewoli, dwa razy chętniej ściga tego, kto go pojmał, gdy ten jest w pobliżu. Armie wolą oblegać miasto lub zamek, w którym więziony jest lord ich królestwa, a przede wszystkim ich władca. Wieści potrzebują czasu, by dotrzeć. Ty liczysz się tak jak każdy inny jeniec. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
 		<string id="CAI_9lw0Tgg" text="Lordowie się mszczą" />
-		<string id="CAI_rpdeUpW" text="Lord, który trafił do niewoli lub którego klanowi splądrowano wioskę, przez 21 dni woli ścigać i oblegać klan, który to zrobił. Działa to także przeciwko tobie. Klan, który toczy z tobą krwawy spór, robi to tak długo, jak trwa spór. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_rpdeUpW" text="Lord, który trafił do niewoli lub którego klanowi splądrowano wioskę, przez 21 dni woli ścigać i oblegać klan, który to zrobił. Działa to także przeciwko tobie. Klan, który toczy z tobą krwawy spór, robi to tak długo, jak trwa spór. Z modem Bonds of Calradia i opcją „Lordowie kierują się miłością i nienawiścią” lord chce też zemsty na klanie osoby, do której żywi urazę, na przykład za zabitego krewnego. Nigdy nie działa to przeciwko tobie. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
 		<string id="CAI_Yx3Rj8C" text="Grabieże zależą od charakteru i gniewu" />
 		<string id="CAI_p6KdU0h" text="Okrutni lordowie plądrują częściej, miłosierni rzadko. Lordowie wolą bogate wioski oraz wioski klanów, których nienawidzą lub na których chcą się zemścić, a bardzo biedne zostawiają w spokoju. Działa to także przeciwko tobie. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
 		<string id="CAI_Tq8Wz2F" text="Lordowie pokazują swoje powody" />
@@ -54,6 +54,8 @@
 		<string id="CAI_u8RfWm2" text="Gdy nikt nie może ocalić oblężonego miasta lub zamku z zewnątrz, lordowie tego królestwa mogą przebić się do środka, najwyżej dwa oddziały: klan właściciela, bliska rodzina i dobrzy przyjaciele. Gdy królestwu zostało tylko jedno lub dwa miasta i zamki, może przybyć więcej niż dwa, a władca broni ich jak własnych. Zależy to od ich więzi, odwagi i od tego, czy miejsce może się jeszcze utrzymać. Tracą przy tym ludzi i zostają do końca oblężenia. Zapasy oblężonego miejsca żywią wtedy oddziały w środku, twój także. Działa tylko z opcją „Lordowie pomagają oblężonym miejscom”. Patrol oblężonego miejsca może nocą wślizgnąć się z powrotem do środka, twój także. Lordowie i towarzysze z twojego klanu nigdy nie przebijają się sami z siebie. [Domyślnie: włączone]" />
 		<string id="CAI_Nx5TjL4" text="Najwięcej ludzi do przebicia się" />
 		<string id="CAI_y2HsVc9" text="Lordowie z większą liczbą ludzi nie przebijają się do oblężonego miejsca. Władca i klan właściciela mogą, a gdy królestwu zostało tylko jedno lub dwa miasta i zamki, mogą wszyscy. To samo dotyczy ciebie, ze wszystkimi ludźmi twojej armii łącznie, nawet gdy lordowie się nie przebijają. [Domyślnie: 200]" />
+		<string id="CAI_Jh7wQe3" text="Armie walczą z wrogimi armiami" />
+		<string id="CAI_v4GnXs6" text="Armia rusza na wrogą armię oddaloną najwyżej o pół dnia drogi, gdy może ją pokonać i dogonić, zamiast mijać ją w drodze na oblężenie. Potem wraca do swojego celu. Odważni dowódcy godzą się na gorsze szanse. Po jednym dniu rezygnuje i nie porzuca rozpoczętego oblężenia. Działa to także przeciwko twojej armii. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
 		<string id="CAI_Wd6PaE1" text="Powód: nikt nie może ocalić tego miejsca z zewnątrz, więc chcą się przebić do środka." />
 		<string id="CAI_g7ZtKo5" text="{LORD} przebija się do środka: {PLACE}. Straty po drodze: {MEN}." />
 		<string id="CAI_Qe4LbX8" text="Masz zbyt wielu ludzi, by się przebić. Przejść może najwyżej {MEN}." />
@@ -64,12 +66,12 @@
 		<string id="CAI_Lm9sYc4" text="Inne mody mogą wpływać na lordów" />
 		<string id="CAI_a7VrJt3" text="Inne mody mogą sprawić, że jakieś miejsce będzie dla lordów bardziej lub mniej atrakcyjne, albo powstrzymać ich przed nowym oblężeniem lub grabieżą. Lordowie nadal decydują sami. Ma znaczenie tylko wtedy, gdy używasz moda, który to robi. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
 		<string id="CAI_Kd2hNw8" text="Powód: {TEXT}" />
-		<string id="CAI_Dr5mWq8" text="Dramalord" />
+		<string id="CAI_Dr5mWq8" text="Miłość i nienawiść (Dramalord, Bonds of Calradia)" />
 		<string id="CAI_Lv2xHt6" text="Lordowie kierują się miłością i nienawiścią" />
-		<string id="CAI_s9EbKc3" text="Działa tylko z modem Dramalord. Lordowie traktują kochanków, narzeczonych i potajemnych małżonków jak żonę lub męża: uwalniają ich i wdzierają się dla nich do oblężonych miejsc. Przyjaciele też się liczą. Lord, który żywi do kogoś głęboką urazę, nie uwalnia go, nie pomaga jego oblężonym miejscom i nie maszeruje z nim w jednej armii. Wyjątkiem są władcy, rodzina i własny klan. Lorda, który cię nienawidzi, nie można wezwać do twojej armii, chyba że to ty władasz. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_s9EbKc3" text="Działa tylko z modem Dramalord lub Bonds of Calradia. Lordowie traktują kochanków, narzeczonych i potajemnych małżonków jak żonę lub męża: uwalniają ich i wdzierają się dla nich do oblężonych miejsc. Przyjaciele też się liczą. Lord, który żywi do kogoś głęboką urazę, nie uwalnia go, nie pomaga jego oblężonym miejscom i nie maszeruje z nim w jednej armii. Wyjątkiem są władcy, rodzina i własny klan. Lorda, który cię nienawidzi, nie można wezwać do twojej armii, chyba że to ty władasz. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
 		<string id="CAI_Zn7uYf4" text="{LORD} nienawidzi cię i nie dołączy do twojej armii." />
 		<string id="CAI_Cw6tLm3" text="Lordowie korzystają ze spokojnych czasów" />
-		<string id="CAI_h2VqRz8" text="W czasie pokoju oraz podczas wojny z dala od własnych ziem lordowie nie spieszą się, gdy ich oddział jest dość silny. Zostają kilka dni w domu, zawsze w tym samym miejscu, potem objeżdżają swoje ziemie, a później jadą na turniej lub odwiedzają przyjaciela. Kończy się to natychmiast, gdy jakieś miejsce potrzebuje pomocy, wzywa ich armia lub kończy się żywność. Z modem Dramalord przyjaciel lub kochanek może odwiedzić także ciebie, gdy przebywasz w mieście lub zamku jego królestwa. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
+		<string id="CAI_h2VqRz8" text="W czasie pokoju oraz podczas wojny z dala od własnych ziem lordowie nie spieszą się, gdy ich oddział jest dość silny. Zostają kilka dni w domu, zawsze w tym samym miejscu, potem objeżdżają swoje ziemie, a później jadą na turniej lub odwiedzają przyjaciela. Kończy się to natychmiast, gdy jakieś miejsce potrzebuje pomocy, wzywa ich armia lub kończy się żywność. Z modem Dramalord lub Bonds of Calradia przyjaciel lub kochanek może odwiedzić także ciebie, gdy przebywasz w mieście lub zamku jego królestwa. Nie dotyczy oddziałów twojego klanu. [Domyślnie: włączone]" />
 		<string id="CAI_Wy5dKp1" text="Pytanie lordów, co robią" />
 		<string id="CAI_m8XsBn4" text="Dodaje pytanie „Co teraz robisz?” do rozmów z lordami, którzy prowadzą oddział. Przyjaciele i lordowie twojego królestwa mówią wszystko, obcy tylko trochę. Nie można pytać wrogów ani lordów, którzy cię nie lubią. [Domyślnie: włączone]" />
 		<string id="CAI_Ut3gFx9" text="Powód: spokojne czasy, odpoczynek w domu." />
@@ -77,6 +79,7 @@
 		<string id="CAI_Ns4hQv6" text="Powód: turniej, miejsce: {PLACE}." />
 		<string id="CAI_z1PkYw5" text="Powód: odwiedziny, gospodarz: {LORD}." />
 		<string id="CAI_Ob9cTd7" text="Powód: spokojne czasy, odpoczynek w przyjaznym mieście." />
+		<string id="CAI_Eq8zUk2" text="Powód: mogą pokonać tę wrogą armię." />
 		<string id="CAI_Rt5vHj2" text="Co teraz robisz?" />
 		<string id="CAI_a4LpXc8" text="Maszerujemy, a nasz cel to {PLACE}. Zamierzamy zdobyć to miejsce." />
 		<string id="CAI_Gk9wSz3" text="Prowadzimy oblężenie. Miejsce: {PLACE}." />
@@ -112,5 +115,8 @@
 		<string id="CAI_Hs4vCq7" text="Odpoczywam, nic więcej." />
 		<string id="CAI_l3TgMr5" text="Pilnuję bezpieczeństwa na drogach." />
 		<string id="CAI_Bt8xWn2" text="Nic, co mogłoby cię zainteresować." />
+		<string id="CAI_Nf5kTq8" text="Jadę dołączyć do armii, którą dowodzi {LORD}." />
+		<string id="CAI_x7RwJb3" text="Jadę dołączyć do twojej armii." />
+		<string id="CAI_Vq3nRb7" text="Powód: zemsta na klanie {CLAN} za zabitego krewnego." />
 	</strings>
 </base>

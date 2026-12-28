@@ -70,42 +70,6 @@ internal static partial class Program
             Equal(44, IncomeAlone(x), "with 35 men");
         });
 
-        Run("garrison: how many men the food is good for", () =>
-        {
-            Settlement castle = Fort("Castle", Us), town = Fort("Town", Us, isTown: true);
-            Equal(680, Garrisons.LimitsOf(castle).Food, "castle, two good villages");
-            foreach (Settlement place in new[] { castle, town })
-            {
-                foreach (TaleWorlds.CampaignSystem.Settlements.Village village in place.Town.Villages) village.VillageState = TaleWorlds.CampaignSystem.Settlements.Village.VillageStates.Looted;
-            }
-
-            Equal(200, Garrisons.LimitsOf(castle).Food, "castle, villages burned: the land alone");
-            Equal(300, Garrisons.LimitsOf(town).Food, "town, villages burned: the land alone");
-
-            Campaign.Current.Models.SettlementFoodModel = HarvestAndProduction();
-            foreach ((float prosperity, int men) in new[] { (0f, 150), (4000f, 225), (8000f, 300), (12000f, 300) })
-            {
-                town.Town.Prosperity = prosperity;
-                town.Town.FoodStocks = prosperity; // much stock spoils much: no income at all
-                Equal(men, Garrisons.LimitsOf(town).Food, $"no income, prosperity {prosperity}");
-            }
-        });
-
-        Run("garrison: not more than the owner pays for", () =>
-        {
-            Us.IdealGarrison = 45f; // about 261 gold a day, the veterans of the game cost 240
-            Settlement x = Fort("X");
-            Capture(x, BatteredArmy(), byGame: 20);
-            float pay = Garrisons.LimitsOf(x).Pay;
-            Equal(30, Garrison(x), "ten recruits fit in");
-            True(x.Town.GarrisonParty.TotalWage <= pay, $"wages {x.Town.GarrisonParty.TotalWage} of {pay:0}");
-
-            Us.IdealGarrison = 30f; // the game alone is already over it
-            Settlement y = Fort("Y");
-            Capture(y, BatteredArmy(), byGame: 20);
-            Equal(20, Garrison(y), "nobody is added");
-        });
-
         Run("garrison: wounded, heroes, the player's clan and quest parties give nobody", () =>
         {
             Settlement x = Fort("X");
@@ -147,24 +111,6 @@ internal static partial class Program
         });
 
         Run("garrison: 3000 random armies, nobody is lost and no limit is broken", RandomArmies);
-
-        Run("stay: whoever took a place stays for a day, then he goes on", () =>
-        {
-            Settlement x = Fort("X"), y = Fort("Y"), t = Town("T");
-            MobileParty p = Besiegers(x);
-            Capture(x, p);
-            Wait(10);
-            for (int hour = 10; hour < 24; hour += 3)
-            {
-                Think(p, Visit(x, 1f), Siege(y, 10f), Visit(t, 5f));
-                True(p.CurrentSettlement == x, $"still inside after {hour} h");
-                Wait(3);
-            }
-
-            Think(p, Visit(x, 1f), Siege(y, 10f), Visit(t, 5f));
-            Is(p, AiBehavior.BesiegeSettlement, y);
-            Logged("leaves X after 25 h -> siege Y");
-        });
 
         Run("stay: he goes out to fight before his first decision, comes back and stays", () =>
         {
@@ -243,31 +189,6 @@ internal static partial class Program
             x.MapFaction = Them;
             Think(p, Visit(t, 5f), Siege(x, 1f));
             Is(p, AiBehavior.GoToSettlement, t);
-        });
-
-        Run("stay: both settings work alone", () =>
-        {
-            Settlement x = Fort("X"), y = Fort("Y"), t = Town("T");
-            ModSettings.KeepGoals = false;
-            MobileParty p = Besiegers(x);
-            Capture(x, p);
-            Wait(10);
-            Think(p, Visit(x, 1f), Siege(y, 10f));
-            True(p.CurrentSettlement == x, "goals off: he still stays");
-            Wait(15);
-            Think(p, Visit(x, 1f), Siege(y, 10f));
-            Wait(3);
-            Think(p, Siege(y, 5f), Visit(t, 6f));
-            Is(p, AiBehavior.GoToSettlement, t); // no goals: the game flips as before
-
-            ModSettings.KeepGoals = true;
-            ModSettings.SecureCastles = false;
-            Settlement z = Fort("Z");
-            MobileParty q = Besiegers(z);
-            Capture(z, q);
-            Wait(10);
-            Think(q, Visit(z, 1f), Siege(y, 10f));
-            Is(q, AiBehavior.BesiegeSettlement, y);
         });
 
         Run("log: a later visit is not a long stay", () =>

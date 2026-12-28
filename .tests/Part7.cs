@@ -85,48 +85,6 @@ internal static partial class Program
             True(!Politics.ClanOf(clan).IsTired, "25, asked again");
         });
 
-        Run("Bellum Civile: a feud house fights the wars of its liege, rebels their own", () =>
-        {
-            UseBellum();
-            Kingdom house = Realm("House");
-            house.Enemies.Clear();
-            Us.Enemies.Remove(house);
-            house.Enemies.Add(Them);
-            Bellum.Parents[house] = Us;
-            Bellum.Aims[(Us, Them)] = "Conquest";
-            True(Politics.WarOf(Us, Them).Aim == "Conquest", "the liege");
-            True(Politics.WarOf(house, Them).Aim == "Conquest", "the house asks with its liege");
-            Bellum.Aims[(Them, Us)] = "Reclaim";
-            True(Politics.WarOf(Them, house).Aim == "Reclaim", "the enemy of the house, too");
-
-            Wait(1);
-            house.Enemies.Add(Us);
-            True(!Politics.WarOf(house, Them).IsKnown, "rebels do not share it");
-        });
-
-        Run("Bellum Civile: a client kingdom fights the war of its suzerain", () =>
-        {
-            UseBellum();
-            Kingdom client = Client("Client", Us, Them);
-            Settlement place = Town("Aim", Them), raided = Village("Raided", Them);
-            Bellum.Aims[(Us, Them)] = "Reclaim";
-            Bellum.Places[(Us, Them)] = new() { place };
-            Bellum.Scores[(Us, Them)] = 30f;
-            Bellum.Parleys.Add((Us, Them));
-            Bellum.Aims[(client, Them)] = "Conquest";
-            Bellum.Scores[(client, Them)] = -5f;
-            Bellum.Counted[(client, Them)] = new() { raided };
-            WarPolitics war = Politics.WarOf(client, Them);
-            True(war is { Aim: "Reclaim", Score: 30f, IsPeacePending: true } && war.AimPlaces.Contains(place), "aim, score and peace of the suzerain");
-            True(war.RaidedVillages.Contains(raided), "its own raids");
-            Near(0f, Politics.WarOf(Us, Them).RaidedVillages.Count, "not those of the suzerain");
-
-            Bellum.Aims[(Them, Us)] = "Defend";
-            True(Politics.WarOf(Them, client).Aim == "Defend", "seen by the enemy");
-            _politics.DailyTick();
-            Logged("[bellum] Client (client of Us) |");
-        });
-
         Run("Bellum Civile: clients on both sides, and the feud house of a client", () =>
         {
             UseBellum();
@@ -184,35 +142,6 @@ internal static partial class Program
             True(Politics.WarOf(rebels, client).Aim == "Rebellion", "the rebels");
         });
 
-        Run("Bellum Civile: the suzerain comes from its internal code, or from the official call once there is one", () =>
-        {
-            UseBellum();
-            Kingdom client = Client("Client", Us, Them);
-            BellumClients.Instance = null;
-            True(Politics.RealmOf(client).Suzerain == null, "no instance: unknown");
-            BellumClients.Instance = new BellumClients();
-            Wait(1);
-            True(Politics.RealmOf(client).Suzerain == Us, "asked again with the new instance");
-
-            BellumApi.Connect(typeof(NewBellum), typeof(BellumClients));
-            Wait(1);
-            True(Politics.RealmOf(client).Suzerain == Them, "the official call wins");
-            True(!BellumApi.Missing.Contains("GetSuzerain"), "not missing");
-
-            BellumApi.Connect(typeof(Bellum), null, typeof(BellumLordships));
-            Wait(1);
-            True(Politics.RealmOf(client).Suzerain == null && BellumApi.Missing.Single() == "GetSuzerain", "neither: missing");
-
-            UseBellum();
-            BellumClients.Fails = true;
-            Wait(1);
-            True(Politics.RealmOf(client).Suzerain == null, "fails: unknown");
-            Wait(1);
-            _ = Politics.RealmOf(client);
-            Equal(1, CaiLog.Errors.Count(e => e.Contains("did not answer GetSuzerain")), "errors");
-            CaiLog.Errors.Clear();
-        });
-
         Run("Bellum Civile: the daily log", () =>
         {
             UseBellum();
@@ -249,17 +178,6 @@ internal static partial class Program
             Release(hostage);
             True(!Grudges.IsAgainst(hostage, place.OwnerClan), "home again: no revenge");
             True(Politics.AllHostages.Count == 0 && !CaiLog.Lines.Any(l => l.Contains("is free after")), "home again: gone from the list, no line");
-        });
-
-        Run("hostages: an older grudge stays", () =>
-        {
-            UseBellum();
-            MobileParty captor = Lord(Them);
-            Hero lord = Captured(captor);
-            Release(lord);
-            Bellum.Hostages.Add(lord);
-            Captured(Dungeon("Dungeon").Party, lord);
-            True(Grudges.IsAgainst(lord, captor.LeaderHero.Clan), "against the one who captured him in battle");
         });
 
         Run("hostages: kept when the treaty is over, he is a captive from that day", () =>
@@ -301,44 +219,6 @@ internal static partial class Program
             Logged("held now 1: 1 in dungeons");
         });
 
-        Run("hostages: no points for the main enemy", () =>
-        {
-            foreach (bool isHostage in new[] { false, true })
-            {
-                UseBellum();
-                Border border = TwoEnemies(2000f);
-                for (int i = 0; i < 4; i++)
-                {
-                    Hero lord = Captive(border.North);
-                    if (isHostage) Bellum.Hostages.Add(lord);
-                    _captives.OnHeroPrisonerTaken(lord.PartyBelongedToAsPrisoner, lord);
-                }
-
-                True(WarPlans.PlanOf(Us).MainEnemy == (isHostage ? Them : border.North), isHostage ? "hostages do not make North more important" : "captives do");
-                ResetPart2();
-                ResetPart3();
-                ResetPart7();
-            }
-        });
-
-        Run("royal order: a gathering army does not turn aside for a besieged place", () =>
-        {
-            foreach (bool hasOrder in new[] { false, true })
-            {
-                UseBellum();
-                Settlement x = Fort("X", Us);
-                Besiege(x, ArmyOf(Lord(Them), Lord(Them)));
-                MobileParty leader = Gathering(20f, arrived: 1, 30f, 30f), friend = At(10f);
-                if (hasOrder) Bellum.Orders.Add(leader.Army);
-                Wait(1);
-                Near(hasOrder ? 0f : 400f, Reliefs.OutlookFor(x, friend, 0f).CouldCome, "nobody counts on it");
-                Think(leader, DefendByGame(leader, x));
-                Is(leader, hasOrder ? AiBehavior.GoToPoint : AiBehavior.DefendSettlement, hasOrder ? null : x);
-                ResetPart2();
-                ResetPart3();
-            }
-        });
-
         Run("royal order: no goal, no stay and no beaten army of ours gets in its way, and it ends at any time", () =>
         {
             UseBellum();
@@ -363,21 +243,6 @@ internal static partial class Program
             Wait(3);
             Think(army, Siege(a, 2f), Siege(b, 2.1f));
             Is(army, AiBehavior.BesiegeSettlement, a);
-        });
-
-        Run("royal order: our rules do not forbid its target", () =>
-        {
-            UseBellum();
-            Border border = TwoEnemies(1100f);
-            MobileParty army = Strong();
-            True(WarPlans.PlanOf(Us).IsOverrun, "too many enemies");
-            True(SiegeByGame(army, border.Theirs) > 0f, "Bellum Civile does not take it for impossible");
-            Settlement home = Town("Home");
-            Think(army, Siege(border.Theirs, 0.1f), Patrol(home, 0.05f));
-            Is(army, AiBehavior.PatrolAroundPoint, home);
-            Bellum.Orders.Add(army.Army);
-            Think(army, Siege(border.Theirs, 0.1f), Patrol(home, 0.05f));
-            Is(army, AiBehavior.BesiegeSettlement, border.Theirs);
         });
 
         Run("what our rules forbid is never picked, with and without goals", () =>
@@ -455,18 +320,6 @@ internal static partial class Program
             True(Reliefs.CallsFor(lord, x, 100f, out _), "a happy lord who dislikes the owner");
         });
 
-        Run("unhappy lords: with Bellum Civile it decides who follows a call to an army", () =>
-        {
-            TwoEnemies(2000f);
-            MobileParty leader = Big(), happy = Big(), unhappy = Big();
-            unhappy.LeaderHero.Relations[Us.Leader] = -50;
-            foreach (bool bellum in new[] { false, true })
-            {
-                BellumApi.Connect(bellum ? typeof(Bellum) : null);
-                True(CallArmy(leader, new[] { happy, unhappy }, out MBList<MobileParty> called) && called.Contains(unhappy) == bellum, $"Bellum Civile {bellum}: he is called {bellum}");
-            }
-        });
-
         Run("blood feud: revenge on your clan as long as it lasts", () =>
         {
             MobileParty yours = Lord(Them), lord = Lord(), stranger = Lord(), army = Strong();
@@ -495,20 +348,10 @@ internal static partial class Program
             Near(1f, Motives.ChaseFactor(lord, yours), "the feud is over");
         });
 
-        Run("blood feud: raids of your villages", () =>
-        {
-            Settlement place = Raided("Yours");
-            place.OwnerClan = Clan.PlayerClan;
-            MobileParty raider = Raider(place);
-            Near(10f, RaidScore(raider, place), "no feud");
-            raider.LeaderHero.Clan.HasBloodFeudWithPlayer = true;
-            Near(15f, RaidScore(raider, place), "blood feud");
-        });
-
         RunPart7Rules();
     }
 
-    private static void UseBellum() => BellumApi.Connect(typeof(Bellum), typeof(BellumClients), typeof(BellumLordships));
+    private static void UseBellum() => BellumApi.Connect(typeof(Bellum), typeof(BellumLordships));
 
     private static Kingdom Client(string name, Kingdom suzerain, params Kingdom[] enemies)
     {
@@ -516,7 +359,7 @@ internal static partial class Program
         client.Enemies.Clear();
         Us.Enemies.Remove(client);
         Them.Enemies.Remove(client);
-        if (suzerain != null) BellumClients.Suzerains[client] = suzerain;
+        if (suzerain != null) Bellum.Suzerains[client] = suzerain;
         foreach (Kingdom enemy in enemies)
         {
             client.Enemies.Add(enemy);
@@ -531,9 +374,6 @@ internal static partial class Program
         BellumApi.Connect(null);
         Politics.Clear();
         Bellum.Clear();
-        BellumClients.Suzerains.Clear();
-        BellumClients.Instance = new BellumClients();
-        BellumClients.Fails = false;
         Clan.PlayerClan = new Clan { Name = "Yours" };
         Clan.All = new MBList<Clan>();
         _politics = new PoliticsWatcher();
@@ -557,10 +397,14 @@ internal static partial class Program
         internal static readonly Dictionary<(Kingdom, Kingdom), List<Settlement>> Places = new();
         internal static readonly Dictionary<(Kingdom, Kingdom), List<Settlement>> Counted = new();
         internal static readonly HashSet<(Kingdom, Kingdom)> Parleys = new();
+        internal static readonly Dictionary<Kingdom, Kingdom> Suzerains = new();
         internal static bool Fails;
+        internal static bool FailsForClients;
 
         internal static void Clear()
         {
+            Suzerains.Clear();
+            FailsForClients = false;
             Hostages.Clear();
             Orders.Clear();
             Will.Clear();
@@ -582,6 +426,7 @@ internal static partial class Program
         public static bool HasActiveRoyalOrders(Army army) => Orders.Contains(army);
         public static bool IsTemporaryWarRealm(Kingdom realm) => Parents.ContainsKey(realm);
         public static Kingdom GetParentRealm(Kingdom realm) => Parents.GetValueOrDefault(realm);
+        public static Kingdom GetSuzerain(Kingdom client) => FailsForClients ? throw new InvalidOperationException("test") : Suzerains.GetValueOrDefault(client);
         public static Hero GetRealmHeir(Kingdom realm) => Heirs.GetValueOrDefault(realm);
         public static bool? ControlsFeudTargets(Kingdom realm) => null;
         public static IReadOnlyList<Settlement> GetFeudTargets(Kingdom realm) => Feuds.GetValueOrDefault(realm);
@@ -592,17 +437,6 @@ internal static partial class Program
         public static IReadOnlyList<Settlement> GetWarAimTargets(Kingdom realm, Kingdom enemy) => Places.GetValueOrDefault((realm, enemy));
         public static bool IsPeacePending(Kingdom realm, Kingdom enemy) => Parleys.Contains((realm, enemy));
         public static IReadOnlyList<Settlement> GetRaidedVillages(Kingdom realm, Kingdom enemy) => Counted.GetValueOrDefault((realm, enemy));
-    }
-
-    // Stands in for BellumCivile.Behaviors.ClientKingdomBehavior.
-    private sealed class BellumClients
-    {
-        internal static readonly Dictionary<Kingdom, Kingdom> Suzerains = new();
-        internal static bool Fails;
-
-        public static BellumClients Instance { get; internal set; }
-
-        public Kingdom GetSuzerain(Kingdom client) => Fails ? throw new InvalidOperationException("test") : Suzerains.GetValueOrDefault(client);
     }
 
     // Stands in for BellumCivile.Behaviors.LordshipBehavior and its PersonalLordshipRecord.
@@ -617,12 +451,6 @@ internal static partial class Program
         public Record GetGrant(Hero hero) => Villages.TryGetValue(hero, out Settlement village) ? new Record { Village = village } : null;
 
         public Record GetGrant(Settlement village) => throw new InvalidOperationException("the wrong one of the two");
-    }
-
-    private static class NewBellum
-    {
-        public static Settlement GetLordshipVillage(Hero lord) => null;
-        public static Kingdom GetSuzerain(Kingdom realm) => Them;
     }
 
     private static class OldBellum

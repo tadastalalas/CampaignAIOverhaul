@@ -66,16 +66,6 @@ internal static partial class Program
             True(CaiLog.Lines.Any(l => l.Contains("visit A -> no order | finished")), "arrival counts as finished");
         });
 
-        Run("a visit is dropped for something twice as good", () =>
-        {
-            Settlement a = Village("A"), b = Village("B");
-            MobileParty p = Lord();
-            Think(p, Visit(a, 2f), Visit(b, 1f));
-            Wait(6);
-            Think(p, Visit(a, 1.5f), Visit(b, 3.1f));
-            Is(p, AiBehavior.GoToSettlement, b);
-        });
-
         Run("patrol: a much better visit is an errand, he finishes it and comes back", () =>
         {
             Settlement a = Town("A"), v = Village("V"), c = Town("C");
@@ -91,26 +81,6 @@ internal static partial class Program
             Wait(1);
             Think(p, Patrol(a, 1.6f), Visit(v, 0.3f), Patrol(c, 2.5f));
             Is(p, AiBehavior.PatrolAroundPoint, a);
-        });
-
-        Run("raid: only an urgent need sends him into a town, then the raid goes on", () =>
-        {
-            Settlement r = Village("R", Them), t = Town("T"), r2 = Village("R2", Them);
-            MobileParty p = Lord();
-            Think(p, Raid(r, 2f), Visit(t, 1f));
-            Wait(6);
-            Think(p, Raid(r, 2f), Visit(t, 20f));
-            Is(p, AiBehavior.RaidSettlement, r);
-            p.Food = 10f; // two days
-            Wait(6);
-            Think(p, Raid(r, 2f), Visit(t, 20f), Raid(r2, 3f));
-            Is(p, AiBehavior.GoToSettlement, t);
-            p.CurrentSettlement = t;
-            _keeper.OnSettlementEntered(p, t, p.LeaderHero);
-            p.Food = 100f;
-            Wait(6);
-            Think(p, Raid(r, 2f), Visit(t, 5f), Raid(r2, 3f));
-            Is(p, AiBehavior.RaidSettlement, r);
         });
 
         Run("raid: food runs out on both, the urgent errand may change its target", () =>
@@ -159,25 +129,6 @@ internal static partial class Program
             Is(p, AiBehavior.GoToSettlement, a);
         });
 
-        Run("in need at sea: another port only when it is clearly better", () =>
-        {
-            Settlement a = Town("A"), b = Town("B");
-            a.Town = new Town { Settlement = a };
-            b.Town = new Town { Settlement = b };
-            Stock(a, 100);
-            Stock(b, 100);
-            MobileParty p = Lord();
-            p.Food = 10f;
-            Think(p, Visit(a, 2f));
-            p.IsCurrentlyAtSea = true;
-            Wait(6);
-            Think(p, Visit(a, 2f), Visit(b, 3f));
-            Is(p, AiBehavior.GoToSettlement, a);
-            Wait(6);
-            Think(p, Visit(a, 2f), Visit(b, 5f));
-            Is(p, AiBehavior.GoToSettlement, b);
-        });
-
         Run("with many wounded he leaves a village for a town at once, but not a town for a town", () =>
         {
             Settlement v = Village("V"), a = Town("A"), b = Town("B");
@@ -222,17 +173,6 @@ internal static partial class Program
             Is(p, AiBehavior.BesiegeSettlement, y); // more than twice as good
         });
 
-        Run("an army too weak for its target picks another one", () =>
-        {
-            Settlement x = Town("X", Them), y = Town("Y", Them);
-            MobileParty p = Lord();
-            Think(p, Siege(x, 10f, army: true));
-            p.Army.Waiting = false;
-            Wait(3);
-            Think(p, Siege(x, 0f), Siege(y, 3f));
-            Is(p, AiBehavior.BesiegeSettlement, y);
-        });
-
         Run("at the walls the game decides alone", () =>
         {
             Settlement x = Town("X", Them), y = Town("Y", Them);
@@ -259,17 +199,6 @@ internal static partial class Program
             Wait(6);
             Think(p, Siege(x, 10f), Defend(theirs, 12f), Defend(mine, 11f));
             Is(p, AiBehavior.DefendSettlement, mine);
-        });
-
-        Run("war duty beats a visit and a patrol at once", () =>
-        {
-            Settlement a = Town("A"), z = Village("Z");
-            z.LastAttackerParty = Lord(Them);
-            MobileParty p = Lord();
-            Think(p, Patrol(a, 1.6f));
-            Wait(6);
-            Think(p, Patrol(a, 1.6f), Defend(z, 1.7f));
-            Is(p, AiBehavior.DefendSettlement, z);
         });
 
         Run("at sea he finishes the crossing, but not with failing ships or without food", () =>
@@ -305,24 +234,6 @@ internal static partial class Program
             Is(p, AiBehavior.GoToSettlement, b);
         });
 
-        Run("an order of another mod is left alone and not continued", () =>
-        {
-            Settlement x = Town("X", Them), a = Town("A"), b = Town("B");
-            MobileParty p = Lord();
-            Think(p, Visit(a, 2f));
-            Wait(6);
-            p.DefaultBehavior = AiBehavior.BesiegeSettlement;
-            p.TargetSettlement = x;
-            ThinkDirected(p, Visit(b, 5f), Siege(x, 6f));
-            Is(p, AiBehavior.BesiegeSettlement, x);
-            Wait(6);
-            ThinkDirected(p, Visit(b, 9f), Siege(x, 6f));
-            Is(p, AiBehavior.BesiegeSettlement, x);
-            Wait(6);
-            Think(p, Siege(x, 6f), Visit(b, 7f)); // released
-            Is(p, AiBehavior.GoToSettlement, b);
-        });
-
         Run("character: calculating lords need more, impulsive ones less", () =>
         {
             foreach ((int level, float score, bool moves) in new[] { (2, 2.6f, false), (2, 2.8f, true), (1, 2.2f, false), (1, 2.4f, true), (-1, 1.6f, false), (-1, 1.8f, true), (-2, 1.2f, false), (-2, 1.4f, true) })
@@ -354,26 +265,6 @@ internal static partial class Program
             }
         });
 
-        Run("the player's clan, quest parties and army members are never touched", () =>
-        {
-            foreach (Action<MobileParty> change in new Action<MobileParty>[]
-            {
-                p => p.ActualClan = p.LeaderHero.Clan = Clan.PlayerClan,
-                p => p.IsCurrentlyUsedByAQuest = true,
-                p => p.IsDisbanding = true,
-                p => p.Army = new Army { LeaderParty = Lord(), Waiting = false },
-            })
-            {
-                Settlement a = Town("A"), b = Town("B");
-                MobileParty p = Lord();
-                change(p);
-                Think(p, Patrol(a, 1.6f));
-                Wait(6);
-                Think(p, Patrol(a, 1.5f), Patrol(b, 1.6f));
-                Is(p, AiBehavior.PatrolAroundPoint, b);
-            }
-        });
-
         Run("after loading he goes on with the order he has", () =>
         {
             Settlement a = Town("A"), b = Town("B");
@@ -393,18 +284,6 @@ internal static partial class Program
             Wait(6);
             Think(p, Patrol(a, 1.5f, byPort: true), Patrol(a, 1.9f));
             True(p.IsTargetingPort, "still at sea");
-        });
-
-        Run("no options at all: nothing breaks, the goal waits", () =>
-        {
-            Settlement a = Town("A"), b = Town("B");
-            MobileParty p = Lord();
-            Think(p, Patrol(a, 1.6f));
-            Wait(6);
-            Think(p);
-            Wait(6);
-            Think(p, Patrol(a, 1.5f), Patrol(b, 1.9f));
-            Is(p, AiBehavior.PatrolAroundPoint, a);
         });
 
         Run("an error turns the feature off instead of crashing", () =>
@@ -438,19 +317,6 @@ internal static partial class Program
             Wait(3);
             Think(p, Siege(x, 5f), Siege(y, 6f));
             Is(p, AiBehavior.BesiegeSettlement, y);
-        });
-
-        Run("logging off: nothing is written, goals still work", () =>
-        {
-            ModSettings.LoggingEnabled = false;
-            Settlement a = Town("A"), b = Town("B");
-            MobileParty p = Lord();
-            Think(p, Patrol(a, 1.6f));
-            Wait(6);
-            Think(p, Patrol(a, 1.5f), Patrol(b, 1.9f));
-            Is(p, AiBehavior.PatrolAroundPoint, a);
-            _keeper.DailyTick();
-            True(CaiLog.Lines.Count == 0, "log is empty");
         });
 
         Run("switching the setting during the game works both ways", () =>
@@ -524,6 +390,8 @@ internal static partial class Program
         RunPart10();
         RunPart12();
         RunPart15();
+        RunPart16();
+        RunPart17();
 
         _current = "random world";
         Fuzz();
@@ -722,6 +590,8 @@ internal static partial class Program
         ResetPart10();
         ResetPart12();
         ResetPart15();
+        ResetPart16();
+        ResetPart17();
         _keeper = new GoalKeeper(_sieges);
         ModSettings.KeepGoals = true;
         ModSettings.LoggingEnabled = true;

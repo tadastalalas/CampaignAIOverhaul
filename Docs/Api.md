@@ -27,6 +27,7 @@ The lords still decide for themselves: there are no direct orders.
 Reasons: `CaptiveThere`, `CaptiveWithThem`, `Revenge`, `DisputedPlace`, `WarAim`, `ClanClaim`, `AgainstRebels`, `MainEnemy`, `OwnPlaceInDanger`, `EnoughHelp`,
 `BreaksIn`, `BadRelations`, `CruelCharacter`, `RichVillage`, `Recovering`, `Securing`, `OtherMod` (a mod that uses this API), `NextGoal`.
 Since v1.5.7.1, when nothing is urgent: `AtHome`, `OwnVillage` (looks after his village), `Tournament`, `Visiting` (a friend), `Resting` (in a friendly town).
+Since v1.5.7.2: `BeatsArmy` (goes after an enemy army close by), `RevengeForRelative` (somebody of that clan killed a relative of his, only with Bonds of Calradia; before, this was not a reason).
 New ones may come, so treat a name you do not know like "some reason".
 
 ## Influence

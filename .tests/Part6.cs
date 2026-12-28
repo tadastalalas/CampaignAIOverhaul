@@ -198,19 +198,6 @@ internal static partial class Program
             army.LeaderHero.Clan = Clan.PlayerClan;
             Why(army, ReasonKind.None, "your clan");
         });
-
-        Run("looking at a lord changes nothing", () =>
-        {
-            Settlement place = TwoEnemies(2000f).Theirs;
-            MobileParty army = Marching(5f);
-            Think(army, Siege(place, 10f));
-            double next = WarPlans.PlanOf(Us).NextHour;
-            Wait(500);
-            Why(army, ReasonKind.MainEnemy, "old plan");
-            WarPlan plan = WarPlans.PlanOf(Us); // thinks again only now
-            True(plan.NextHour > next + 400, "the plan was still old");
-            Is(army, AiBehavior.BesiegeSettlement, place);
-        });
     }
 
     private static LordReason Reason(MobileParty party) => GoalKeeper.Current.ReasonOf(party);

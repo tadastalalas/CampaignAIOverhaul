@@ -22,7 +22,7 @@
 		<string id="CAI_LkFZg6R" text="I signori liberano i prigionieri" />
 		<string id="CAI_mikVVAP" text="Un signore che viene a sapere che il suo sovrano, un parente o un amico è stato catturato è due volte più propenso a inseguire chi lo tiene prigioniero, quando è nelle vicinanze. Le armate preferiscono assediare la città o il castello in cui è detenuto un signore del loro regno, soprattutto il loro sovrano. Le notizie impiegano tempo ad arrivare. Tu conti come ogni altro prigioniero. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
 		<string id="CAI_9lw0Tgg" text="I signori si vendicano" />
-		<string id="CAI_rpdeUpW" text="Un signore che è stato catturato, o il cui clan ha subito il saccheggio di un villaggio, preferisce inseguire e assediare il clan responsabile per 21 giorni. Vale anche contro di te. Un clan che ha una faida di sangue con te si comporta così finché dura la faida. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_rpdeUpW" text="Un signore che è stato catturato, o il cui clan ha subito il saccheggio di un villaggio, preferisce inseguire e assediare il clan responsabile per 21 giorni. Vale anche contro di te. Un clan che ha una faida di sangue con te si comporta così finché dura la faida. Con la mod Bonds of Calradia e «I lord seguono l'amore e l'odio», un signore vuole vendicarsi anche del clan di qualcuno verso cui prova rancore, per esempio per un parente ucciso. Non vale mai contro di te. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
 		<string id="CAI_Yx3Rj8C" text="I saccheggi seguono carattere e rabbia" />
 		<string id="CAI_p6KdU0h" text="I signori crudeli saccheggiano più spesso, quelli misericordiosi di rado. I signori preferiscono i villaggi ricchi e quelli dei clan che odiano o su cui vogliono vendicarsi, e lasciano in pace i villaggi molto poveri. Vale anche contro di te. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
 		<string id="CAI_Tq8Wz2F" text="I signori mostrano i loro motivi" />
@@ -54,6 +54,8 @@
 		<string id="CAI_u8RfWm2" text="Quando nessuno può salvare dall'esterno una città o un castello assediato, alcuni signori del regno possono aprirsi un varco ed entrare, al massimo due gruppi: il clan del proprietario, i parenti stretti e i buoni amici. Quando al regno restano solo una o due città e castelli, possono venire più di due, e il sovrano li difende come se fossero suoi. Dipende dal loro legame, dal loro coraggio e dalla possibilità che il luogo resista ancora. Entrando perdono uomini e restano fino alla fine dell'assedio. Le scorte di un luogo assediato nutrono allora i gruppi all'interno, anche il tuo. Funziona solo con «I signori soccorrono i luoghi assediati». La pattuglia di un luogo assediato può rientrare di nascosto di notte, anche la tua. I signori e i compagni del tuo clan non si aprono mai un varco da soli. [Predefinito: abilitato]" />
 		<string id="CAI_Nx5TjL4" text="Numero massimo di uomini per un'irruzione" />
 		<string id="CAI_y2HsVc9" text="I signori con più uomini non fanno irruzione in un luogo assediato. Il sovrano e il clan del proprietario possono farlo, e possono farlo tutti quando al regno restano solo una o due città e castelli. Lo stesso vale per te, contando tutti gli uomini della tua armata, anche quando i signori non fanno irruzione. [Predefinito: 200]" />
+		<string id="CAI_Jh7wQe3" text="Le armate combattono le armate nemiche" />
+		<string id="CAI_v4GnXs6" text="Un'armata va contro un'armata nemica distante al massimo mezza giornata quando può batterla e raggiungerla, invece di passarle accanto per andare ad assediare. Poi torna al suo obiettivo. I comandanti coraggiosi accettano probabilità peggiori. Rinuncia dopo un giorno e non lascia un assedio già iniziato. Vale anche contro la tua armata. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
 		<string id="CAI_Wd6PaE1" text="Motivo: nessuno può salvare questo luogo dall'esterno, quindi vogliono fare irruzione." />
 		<string id="CAI_g7ZtKo5" text="{LORD} ha fatto irruzione a {PLACE} e ha perso {MEN} uomini lungo la strada." />
 		<string id="CAI_Qe4LbX8" text="Hai troppi uomini per fare irruzione. Al massimo {MEN} possono passare." />
@@ -64,12 +66,12 @@
 		<string id="CAI_Lm9sYc4" text="Altre mod possono influenzare i signori" />
 		<string id="CAI_a7VrJt3" text="Altre mod possono rendere un luogo più o meno attraente per i signori, o impedire loro di iniziare un nuovo assedio o saccheggio. I signori decidono comunque da soli. Conta solo se usi una mod che lo fa. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
 		<string id="CAI_Kd2hNw8" text="Motivo: {TEXT}" />
-		<string id="CAI_Dr5mWq8" text="Dramalord" />
+		<string id="CAI_Dr5mWq8" text="Amore e odio (Dramalord, Bonds of Calradia)" />
 		<string id="CAI_Lv2xHt6" text="I lord seguono l'amore e l'odio" />
-		<string id="CAI_s9EbKc3" text="Funziona solo con la mod Dramalord. I lord trattano amanti, promessi sposi e coniugi segreti come una moglie o un marito: li liberano e per loro fanno irruzione in un luogo assediato. Contano anche gli amici. Un lord che nutre un profondo risentimento verso qualcuno non lo libera, non aiuta i suoi luoghi assediati e non marcia nello stesso esercito con lui. Fanno eccezione i sovrani, la famiglia e il proprio clan. Un lord che ti odia non può essere chiamato nel tuo esercito, a meno che tu non regni. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_s9EbKc3" text="Funziona solo con la mod Dramalord o Bonds of Calradia. I lord trattano amanti, promessi sposi e coniugi segreti come una moglie o un marito: li liberano e per loro fanno irruzione in un luogo assediato. Contano anche gli amici. Un lord che nutre un profondo risentimento verso qualcuno non lo libera, non aiuta i suoi luoghi assediati e non marcia nello stesso esercito con lui. Fanno eccezione i sovrani, la famiglia e il proprio clan. Un lord che ti odia non può essere chiamato nel tuo esercito, a meno che tu non regni. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
 		<string id="CAI_Zn7uYf4" text="{LORD} ti odia e non si unirà al tuo esercito." />
 		<string id="CAI_Cw6tLm3" text="I signori si godono i tempi tranquilli" />
-		<string id="CAI_h2VqRz8" text="In pace, e in una guerra lontana dalle proprie terre, i signori se la prendono con calma quando il loro gruppo è abbastanza forte. Restano a casa per alcuni giorni, sempre nello stesso luogo, poi pattugliano le loro terre e poi vanno a un torneo o fanno visita a un amico. Tutto finisce subito quando un luogo ha bisogno di aiuto, un esercito li chiama o il cibo scarseggia. Con la mod Dramalord, un amico o un amante può venire a trovare anche te quando ti fermi in una città o in un castello del suo regno. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_h2VqRz8" text="In pace, e in una guerra lontana dalle proprie terre, i signori se la prendono con calma quando il loro gruppo è abbastanza forte. Restano a casa per alcuni giorni, sempre nello stesso luogo, poi pattugliano le loro terre e poi vanno a un torneo o fanno visita a un amico. Tutto finisce subito quando un luogo ha bisogno di aiuto, un esercito li chiama o il cibo scarseggia. Con la mod Dramalord o Bonds of Calradia, un amico o un amante può venire a trovare anche te quando ti fermi in una città o in un castello del suo regno. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
 		<string id="CAI_Wy5dKp1" text="Chiedere ai signori cosa stanno facendo" />
 		<string id="CAI_m8XsBn4" text="Aggiunge la domanda 'Che cosa stai facendo in questo momento?' alle conversazioni con i signori che guidano un gruppo. Gli amici e i signori del tuo regno ti dicono tutto, gli estranei solo poco. Non si può chiedere ai nemici e ai signori a cui non piaci. [Predefinito: abilitato]" />
 		<string id="CAI_Ut3gFx9" text="Motivo: tempi tranquilli, riposano a casa." />
@@ -77,6 +79,7 @@
 		<string id="CAI_Ns4hQv6" text="Motivo: il torneo a {PLACE}." />
 		<string id="CAI_z1PkYw5" text="Motivo: una visita a {LORD}." />
 		<string id="CAI_Ob9cTd7" text="Motivo: tempi tranquilli, riposano in una città amica." />
+		<string id="CAI_Eq8zUk2" text="Motivo: possono battere questa armata nemica." />
 		<string id="CAI_Rt5vHj2" text="Che cosa state facendo in questo momento?" />
 		<string id="CAI_a4LpXc8" text="Marciamo su {PLACE}, e intendiamo prendere il luogo." />
 		<string id="CAI_Gk9wSz3" text="Stiamo assediando {PLACE}." />
@@ -112,5 +115,8 @@
 		<string id="CAI_Hs4vCq7" text="Mi riposo, nient'altro." />
 		<string id="CAI_l3TgMr5" text="Tengo sicure le strade." />
 		<string id="CAI_Bt8xWn2" text="Niente che possa interessarvi." />
+		<string id="CAI_Nf5kTq8" text="Sono in viaggio per unirmi all'armata di {LORD}." />
+		<string id="CAI_x7RwJb3" text="Sono in viaggio per unirmi alla vostra armata." />
+		<string id="CAI_Vq3nRb7" text="Motivo: vendetta contro il clan {CLAN} per un parente ucciso." />
 	</strings>
 </base>

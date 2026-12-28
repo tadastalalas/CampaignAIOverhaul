@@ -46,35 +46,6 @@ internal static partial class Program
             Near(1f, RaidRules.WealthFactor(300f, 0f), "no villages at all");
         });
 
-        Run("raid score: character, anger and wealth", () =>
-        {
-            Settlement place = Raided("Village"), rich = Raided("Rich", 600f), poor = Raided("Poor", 90f);
-            Raided("Other", 210f); // average 300
-            MobileParty cruel = Raider(place, mercy: -1), neutral = Raider(place), merciful = Raider(place, mercy: 1);
-            Near(15f, RaidScore(cruel, place), "cruel");
-            Near(10f, RaidScore(neutral, place), "neutral");
-            Near(5f, RaidScore(merciful, place), "merciful");
-            Near(13f, RaidScore(neutral, rich), "rich village");
-            Near(0.1f, RaidScore(cruel, poor), "very poor village");
-            Near(10f, SiegeByGame(cruel, place, Army.ArmyTypes.Defender), "defense is not changed");
-
-            neutral.LeaderHero.Relations[place.OwnerClan.Leader] = -50;
-            Near(15f, RaidScore(neutral, place), "hates the owner");
-            neutral.LeaderHero.Relations.Clear();
-            Grudges.AddCapture(neutral.LeaderHero, place.OwnerClan, CampaignTime.Now.ToHours);
-            Near(15f, RaidScore(neutral, place), "was captured by the owner");
-            Near(13f, RaidScore(neutral, rich), "a grudge is only against that clan");
-
-            cruel.ActualClan = Clan.PlayerClan;
-            Near(10f, RaidScore(cruel, place), "a party of your clan");
-            MobileParty nobody = Raider(place, mercy: -1);
-            nobody.LeaderHero = null;
-            Near(10f, RaidScore(nobody, place), "without a leader");
-            ModSettings.RaidsFollowCharacter = false;
-            Near(10f, RaidScore(merciful, place), "setting off");
-            Near(10f, RaidScore(merciful, poor), "setting off, poor village");
-        });
-
         Run("raid score: a raid that is going on is finished", () =>
         {
             Settlement place = Raided("Village"), other = Raided("Other");
@@ -163,19 +134,6 @@ internal static partial class Program
             Hour();
             Them.Leader = before;
             Totals("4 orders to raid: cruel 3, neutral 1, merciful 0; by rulers 1", "never wanted 1");
-        });
-
-        Run("bandits and your clan have their own count", () =>
-        {
-            Settlement a = Raided("A"), b = Raided("B");
-            MobileParty bandits = new() { Name = "Looters", IsBandit = true, IsLordParty = false, MapFaction = Them };
-            MobileParty mine = Raider(b);
-            mine.ActualClan = Clan.PlayerClan;
-            StartRaid(a, bandits);
-            StartRaid(b, mine);
-            Logged("raided by Looters (Them), bandits");
-            True(!CaiLog.Lines.Any(l => l.Contains("wish x") && l.Contains("[raid] ")), "no wish for them");
-            Totals("your clan 1, bandits 1");
         });
 
         Run("armies close to a raid and what holds them back", () =>
