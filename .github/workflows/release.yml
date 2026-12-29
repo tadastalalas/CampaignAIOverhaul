@@ -1,0 +1,64 @@
+# Builds the mod on GitHub and attaches the finished zip to the run. Publishes nothing.
+name: Build
+
+on:
+  push:
+    branches: ['1.5.7']
+
+permissions:
+  contents: read
+
+env:
+  GAME_VERSION: v1.5.7
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      # The build SDK reads the game version from a file one folder above the project, and copies the finished module into the game
+      # folder. Here an empty folder stands in for the game; the game's own files come from NuGet.
+      - name: Prepare
+        shell: pwsh
+        run: |
+          Set-Content -Path ..\supported-game-versions.txt -Value $env:GAME_VERSION -NoNewline
+          $game = Join-Path $env:RUNNER_TEMP 'game'
+          New-Item -ItemType Directory -Path $game | Out-Null
+          "BANNERLORD_GAME_DIR=$game" >> $env:GITHUB_ENV
+
+      - name: Build
+        shell: pwsh
+        run: dotnet build -c Release
+
+      - name: Check and zip
+        id: zip
+        shell: pwsh
+        run: |
+          $id = (dotnet msbuild -getProperty:ModuleId).Trim()
+          $version = (dotnet msbuild -getProperty:Version).Trim()
+          $module = Join-Path $env:BANNERLORD_GAME_DIR "Modules\$id"
+
+          foreach ($bin in 'Win64_Shipping_Client', 'Gaming.Desktop.x64_Shipping_Client') {
+            $dll = Join-Path $module "bin\$bin\$id.dll"
+            if (-not (Test-Path $dll)) { throw "Missing: $dll" }
+          }
+
+          [xml]$xml = Get-Content (Join-Path $module 'SubModule.xml') -Raw
+          $shown = $xml.Module.Version.value
+          if ($shown -ne "v$version") { throw "SubModule.xml says $shown, the csproj says $version" }
+
+          $zip = Join-Path $env:RUNNER_TEMP "$id-$version.zip"
+          Compress-Archive -Path $module -DestinationPath $zip
+          "path=$zip" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.zip.outputs.path }}
+          archive: false
+          if-no-files-found: error
