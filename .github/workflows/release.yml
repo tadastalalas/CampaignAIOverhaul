@@ -13,3 +13,4 @@ jobs:
       contents: write
     secrets:
       NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
