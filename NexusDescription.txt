@@ -33,7 +33,8 @@
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also change where lords go on the campaign map [color=#e06666]may pull them in another direction[/color]. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.7.3 (since v1.5.7.2)[/size][/color]
+[color=#ffff00][size=4]What's new in v1.5.7.4 (since v1.5.7.2)[/size][/color]
+[color=#93c47d]   Fixed: the game stopped at launch when Mod Configuration Menu was not installed. It is optional again.[/color]
 [color=#ffd966]   New: works with Faiths of Calradia. Lords want their lost holy towns back and chase whoever carries a relic of their faith.[/color]
 [color=#93c47d]   They raid villages of their own faith less and those of a hostile faith more.[/color]
 [color=#ffd966]   In calm times they go on pilgrimages and spend holy days in a holy town.[/color]

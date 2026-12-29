@@ -1,7 +1,5 @@
 ﻿using System;
 using System.IO;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -14,71 +12,69 @@ namespace CampaignAIOverhaul.Core;
 // The only place mod code reads settings from. MCM loaded -> MCM. MCM not loaded -> ModConfiguration.xml.
 internal static class ModSettings
 {
-    private const string McmAssemblyName = "MCMv5";
-
     private static ModConfiguration _xml = new();
     private static XmlSerializer? _serializer;
-    private static bool _useMcm;
+    private static McmBridge? _mcm;
 
-    internal static bool KeepGoals => _useMcm ? McmKeepGoals() : _xml.Goals.KeepGoals;
+    internal static bool KeepGoals => _mcm != null ? _mcm.KeepGoals() : _xml.Goals.KeepGoals;
 
-    internal static bool SecureCastles => _useMcm ? McmSecureCastles() : _xml.Goals.SecureCastles;
+    internal static bool SecureCastles => _mcm != null ? _mcm.SecureCastles() : _xml.Goals.SecureCastles;
 
-    internal static bool HelpBesieged => _useMcm ? McmHelpBesieged() : _xml.Goals.HelpBesieged;
+    internal static bool HelpBesieged => _mcm != null ? _mcm.HelpBesieged() : _xml.Goals.HelpBesieged;
 
-    internal static bool BreakIn => _useMcm ? McmBreakIn() : _xml.Goals.BreakIn;
+    internal static bool BreakIn => _mcm != null ? _mcm.BreakIn() : _xml.Goals.BreakIn;
 
-    internal static int BreakInMaxMen => _useMcm ? McmBreakInMaxMen() : _xml.Goals.BreakInMaxMen;
+    internal static int BreakInMaxMen => _mcm != null ? _mcm.BreakInMaxMen() : _xml.Goals.BreakInMaxMen;
 
-    internal static bool FightArmies => _useMcm ? McmFightArmies() : _xml.Goals.FightArmies;
+    internal static bool FightArmies => _mcm != null ? _mcm.FightArmies() : _xml.Goals.FightArmies;
 
-    internal static bool OneWarAtATime => _useMcm ? McmOneWarAtATime() : _xml.Goals.OneWarAtATime;
+    internal static bool OneWarAtATime => _mcm != null ? _mcm.OneWarAtATime() : _xml.Goals.OneWarAtATime;
 
-    internal static bool RecoverFirst => _useMcm ? McmRecoverFirst() : _xml.Goals.RecoverFirst;
+    internal static bool RecoverFirst => _mcm != null ? _mcm.RecoverFirst() : _xml.Goals.RecoverFirst;
 
-    internal static bool ReturnWithFewMen => _useMcm ? McmReturnWithFewMen() : _xml.Goals.ReturnWithFewMen;
+    internal static bool ReturnWithFewMen => _mcm != null ? _mcm.ReturnWithFewMen() : _xml.Goals.ReturnWithFewMen;
 
-    internal static bool HireOwnTroops => _useMcm ? McmHireOwnTroops() : _xml.Goals.HireOwnTroops;
+    internal static bool HireOwnTroops => _mcm != null ? _mcm.HireOwnTroops() : _xml.Goals.HireOwnTroops;
 
-    internal static bool FreeCaptives => _useMcm ? McmFreeCaptives() : _xml.Goals.FreeCaptives;
+    internal static bool FreeCaptives => _mcm != null ? _mcm.FreeCaptives() : _xml.Goals.FreeCaptives;
 
-    internal static bool TakeRevenge => _useMcm ? McmTakeRevenge() : _xml.Goals.TakeRevenge;
+    internal static bool TakeRevenge => _mcm != null ? _mcm.TakeRevenge() : _xml.Goals.TakeRevenge;
 
-    internal static bool RaidsFollowCharacter => _useMcm ? McmRaidsFollowCharacter() : _xml.Goals.RaidsFollowCharacter;
+    internal static bool RaidsFollowCharacter => _mcm != null ? _mcm.RaidsFollowCharacter() : _xml.Goals.RaidsFollowCharacter;
 
-    internal static bool CalmTimes => _useMcm ? McmCalmTimes() : _xml.Goals.CalmTimes;
+    internal static bool CalmTimes => _mcm != null ? _mcm.CalmTimes() : _xml.Goals.CalmTimes;
 
-    internal static bool AskLords => _useMcm ? McmAskLords() : _xml.Goals.AskLords;
+    internal static bool AskLords => _mcm != null ? _mcm.AskLords() : _xml.Goals.AskLords;
 
-    internal static bool ShowReasons => _useMcm ? McmShowReasons() : _xml.Goals.ShowReasons;
+    internal static bool ShowReasons => _mcm != null ? _mcm.ShowReasons() : _xml.Goals.ShowReasons;
 
-    internal static bool OtherModsInfluence => _useMcm ? McmOtherModsInfluence() : _xml.Goals.OtherModsInfluence;
+    internal static bool OtherModsInfluence => _mcm != null ? _mcm.OtherModsInfluence() : _xml.Goals.OtherModsInfluence;
 
-    internal static bool FollowWarAims => _useMcm ? McmFollowWarAims() : _xml.BellumCivile.FollowWarAims;
+    internal static bool FollowWarAims => _mcm != null ? _mcm.FollowWarAims() : _xml.BellumCivile.FollowWarAims;
 
-    internal static bool FeudsAndRebellions => _useMcm ? McmFeudsAndRebellions() : _xml.BellumCivile.FeudsAndRebellions;
+    internal static bool FeudsAndRebellions => _mcm != null ? _mcm.FeudsAndRebellions() : _xml.BellumCivile.FeudsAndRebellions;
 
-    internal static bool WarWill => _useMcm ? McmWarWill() : _xml.BellumCivile.WarWill;
+    internal static bool WarWill => _mcm != null ? _mcm.WarWill() : _xml.BellumCivile.WarWill;
 
-    internal static bool LoveAndHatred => _useMcm ? McmLoveAndHatred() : _xml.Dramalord.LoveAndHatred;
+    internal static bool LoveAndHatred => _mcm != null ? _mcm.LoveAndHatred() : _xml.Dramalord.LoveAndHatred;
 
-    internal static bool FollowFaith => _useMcm ? McmFollowFaith() : _xml.FaithsOfCalradia.FollowFaith;
+    internal static bool FollowFaith => _mcm != null ? _mcm.FollowFaith() : _xml.FaithsOfCalradia.FollowFaith;
 
-    internal static bool LoggingEnabled => _useMcm ? McmLoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
+    internal static bool LoggingEnabled => _mcm != null ? _mcm.LoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
 
     private static XmlSerializer Serializer => _serializer ??= new XmlSerializer(typeof(ModConfiguration));
 
     // Called on every campaign start.
     internal static void Reload()
     {
-        _useMcm = false;
+        _mcm = null;
         _xml = new ModConfiguration();
 
-        if (IsMcmLoaded())
+        if (McmBridge.Current is { } mcm)
         {
-            if (McmHasSettings())
+            if (mcm.HasSettings())
             {
-                _useMcm = true;
+                _mcm = mcm;
                 CaiLog.Debug("Settings are read from MCM.");
                 return;
             }
@@ -89,91 +85,6 @@ internal static class ModSettings
         _xml = LoadFromFile();
         CaiLog.Debug("Settings are read from " + ModInfo.ConfigurationFileName + ".");
     }
-
-    private static bool IsMcmLoaded()
-    {
-        Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-        for (int i = 0; i < assemblies.Length; i++)
-        {
-            if (assemblies[i].GetName().Name == McmAssemblyName) return true;
-        }
-
-        return false;
-    }
-
-    // Every method that touches MCMSettings must be NoInlining and may only be called when MCM is loaded.
-    // Otherwise the game tries to load MCM's classes and crashes when MCM is not installed.
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmHasSettings() => MCMSettings.Instance != null;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmKeepGoals() => MCMSettings.Instance?.KeepGoals ?? ModConfiguration.KeepGoalsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmSecureCastles() => MCMSettings.Instance?.SecureCastles ?? ModConfiguration.SecureCastlesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmHelpBesieged() => MCMSettings.Instance?.HelpBesieged ?? ModConfiguration.HelpBesiegedDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmBreakIn() => MCMSettings.Instance?.BreakIn ?? ModConfiguration.BreakInDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmBreakInMaxMen() => MCMSettings.Instance?.BreakInMaxMen ?? ModConfiguration.BreakInMaxMenDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmFightArmies() => MCMSettings.Instance?.FightArmies ?? ModConfiguration.FightArmiesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmOneWarAtATime() => MCMSettings.Instance?.OneWarAtATime ?? ModConfiguration.OneWarAtATimeDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmRecoverFirst() => MCMSettings.Instance?.RecoverFirst ?? ModConfiguration.RecoverFirstDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmReturnWithFewMen() => MCMSettings.Instance?.ReturnWithFewMen ?? ModConfiguration.ReturnWithFewMenDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmHireOwnTroops() => MCMSettings.Instance?.HireOwnTroops ?? ModConfiguration.HireOwnTroopsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmFreeCaptives() => MCMSettings.Instance?.FreeCaptives ?? ModConfiguration.FreeCaptivesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmTakeRevenge() => MCMSettings.Instance?.TakeRevenge ?? ModConfiguration.TakeRevengeDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmRaidsFollowCharacter() => MCMSettings.Instance?.RaidsFollowCharacter ?? ModConfiguration.RaidsFollowCharacterDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmCalmTimes() => MCMSettings.Instance?.CalmTimes ?? ModConfiguration.CalmTimesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmAskLords() => MCMSettings.Instance?.AskLords ?? ModConfiguration.AskLordsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowReasons() => MCMSettings.Instance?.ShowReasons ?? ModConfiguration.ShowReasonsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmOtherModsInfluence() => MCMSettings.Instance?.OtherModsInfluence ?? ModConfiguration.OtherModsInfluenceDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmFollowWarAims() => MCMSettings.Instance?.FollowWarAims ?? ModConfiguration.FollowWarAimsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmFeudsAndRebellions() => MCMSettings.Instance?.FeudsAndRebellions ?? ModConfiguration.FeudsAndRebellionsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmWarWill() => MCMSettings.Instance?.WarWill ?? ModConfiguration.WarWillDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmLoveAndHatred() => MCMSettings.Instance?.LoveAndHatred ?? ModConfiguration.LoveAndHatredDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmFollowFaith() => MCMSettings.Instance?.FollowFaith ?? ModConfiguration.FollowFaithDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmLoggingEnabled() => MCMSettings.Instance?.LoggingEnabled ?? ModConfiguration.LoggingEnabledDefault;
 
     private static ModConfiguration LoadFromFile()
     {
