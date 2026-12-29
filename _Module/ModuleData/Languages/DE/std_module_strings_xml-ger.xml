@@ -118,5 +118,16 @@
 		<string id="CAI_Nf5kTq8" text="Ich bin auf dem Weg zur Armee von {LORD}." />
 		<string id="CAI_x7RwJb3" text="Ich bin auf dem Weg zu Eurer Armee." />
 		<string id="CAI_Vq3nRb7" text="Grund: Rache am Clan {CLAN} für einen getöteten Verwandten." />
+		<string id="CAI_Fv8tRq3" text="Glaube (Faiths of Calradia)" />
+		<string id="CAI_h6WzLk9" text="Lords folgen ihrem Glauben" />
+		<string id="CAI_Ps2nXd7" text="Funktioniert nur mit der Mod Faiths of Calradia. Praktizierende und fromme Lords wollen verlorene heilige Städte ihres Glaubens zurück, und ihr Herrscher denkt an diese Städte, wenn er seinen Hauptfeind wählt. Sie verfolgen Feinde, die eine Reliquie ihres Glaubens bei sich tragen, auch dich. Sie plündern Dörfer des eigenen Glaubens seltener und die eines feindlichen Glaubens öfter, und sie helfen einer belagerten heiligen Stadt, auch wenn sie ihren Herrscher nicht mögen. In ruhigen Zeiten pilgern sie einmal pro Jahreszeit und verbringen Feiertage in einer heiligen Stadt. Trupps deines eigenen Clans sind nicht betroffen. [Standard: aktiviert]" />
+		<string id="CAI_Yb4JmG1" text="Grund: {PLACE} ist ihrem Glauben heilig." />
+		<string id="CAI_q9KcTv5" text="Grund: {LORD} trägt eine Reliquie ihres Glaubens bei sich." />
+		<string id="CAI_Hx3RfW8" text="Grund: die Reliquie in {PLACE}." />
+		<string id="CAI_z7NpEa2" text="Grund: Die Menschen in diesem Dorf haben einen feindlichen Glauben." />
+		<string id="CAI_Cu5VsM6" text="Grund: eine Pilgerreise nach {PLACE}." />
+		<string id="CAI_k1DyQj4" text="Grund: der Feiertag in {PLACE}." />
+		<string id="CAI_Rn8HbZ7" text="Ich bin auf Pilgerreise. {PLACE} ist meinem Glauben heilig." />
+		<string id="CAI_e4LgUw9" text="Ich will den Feiertag in {PLACE} verbringen." />
 	</strings>
 </base>

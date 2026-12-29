@@ -25,6 +25,8 @@ internal sealed class CalmLog
             CalmStep.Home => $"without a home, stays in {calm.Place.Name}, {stay}",
             CalmStep.Patrol => $"patrol, first {calm.Place.Name}, {stay}",
             CalmStep.Tournament => $"tournament in {calm.Place.Name}",
+            CalmStep.Pilgrimage => $"pilgrimage to {calm.Place.Name}, {stay}",
+            CalmStep.HolyDay => $"holy day in {calm.Place.Name}",
             _ => $"visits {calm.Place.Name}, {stay}",
         };
         string host = calm.Host == null ? "" : $" | guest of {calm.Host.Name}";
@@ -44,7 +46,7 @@ internal sealed class CalmLog
 
     internal void EndDay(bool isOn, CalmCount count)
     {
-        CaiLog.Debug($"[calm times] {CampaignTime.Now} | {(isOn ? "on" : "off")} | lords {count.Lords}, calm {count.Calm}: home {Both(count, CalmStep.Home)}, patrol {count.In(CalmStep.Patrol)}, tournament {Both(count, CalmStep.Tournament)}, visit {Both(count, CalmStep.Visit)}"
+        CaiLog.Debug($"[calm times] {CampaignTime.Now} | {(isOn ? "on" : "off")} | lords {count.Lords}, calm {count.Calm}: home {Both(count, CalmStep.Home)}, patrol {count.In(CalmStep.Patrol)}, tournament {Both(count, CalmStep.Tournament)}, visit {Both(count, CalmStep.Visit)}, pilgrimage {Both(count, CalmStep.Pilgrimage)}, holy day {Both(count, CalmStep.HolyDay)}"
             + $" | not calm: war {count.Without(CalmBar.War)}, army {count.Without(CalmBar.Army)}, mercenary {count.Without(CalmBar.Service)}, busy or not ready {count.Without(CalmBar.Busy)}"
             + $" | today: new steps {_steps}, ended by war or army {Stops(ChangeReason.CalmIsOver)}, by a place to help or attack {Stops(ChangeReason.WarDuty) + Stops(ChangeReason.OwnFortBesieged) + Stops(ChangeReason.CalledForHelp)}, by food or wounded {Stops(ChangeReason.UrgentNeed)}, step done but not ready for the next {Stops(ChangeReason.Finished)}, nothing possible {Stops(ChangeReason.NotOffered)}");
         Array.Clear(_stops, 0, _stops.Length);

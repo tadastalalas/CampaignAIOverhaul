@@ -87,6 +87,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
         {
             if (party.IsMainParty) CalmTimes.NotePlayer(settlement);
             NoteWhoSailsIn(party, settlement);
+            NotePilgrimage(party, settlement);
             if (!_plans.TryGetValue(party, out LordPlan plan)) return;
             if (IsVisitTo(plan.Order, settlement)) plan.OrderReached = true;
             plan.Calm?.Enter(settlement, CampaignTime.Now.ToHours);

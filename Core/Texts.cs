@@ -18,6 +18,10 @@ internal static class Texts
         ReasonKind.CaptiveWithThem => new TextObject(Ids.ReasonCaptiveWithThem).SetTextVariable(LordToken, reason.Hero?.Name),
         ReasonKind.Revenge => new TextObject(Ids.ReasonRevenge).SetTextVariable(ClanToken, reason.Clan?.Name),
         ReasonKind.RevengeForRelative => new TextObject(Ids.ReasonRevengeForRelative).SetTextVariable(ClanToken, reason.Clan?.Name),
+        ReasonKind.HolyTown => new TextObject(Ids.ReasonHolyTown).SetTextVariable(PlaceToken, reason.Place?.Name),
+        ReasonKind.RelicWithThem => new TextObject(Ids.ReasonRelicWithThem).SetTextVariable(LordToken, reason.Hero?.Name),
+        ReasonKind.RelicThere => new TextObject(Ids.ReasonRelicThere).SetTextVariable(PlaceToken, reason.Place?.Name),
+        ReasonKind.HostileFaith => new TextObject(Ids.ReasonHostileFaith),
         ReasonKind.DisputedPlace => new TextObject(Ids.ReasonDisputedPlace),
         ReasonKind.WarAim => new TextObject(Ids.ReasonWarAim),
         ReasonKind.ClanClaim => new TextObject(Ids.ReasonClanClaim),
@@ -36,6 +40,8 @@ internal static class Texts
         ReasonKind.Tournament => new TextObject(Ids.ReasonTournament).SetTextVariable(PlaceToken, reason.Place?.Name),
         ReasonKind.Visiting => new TextObject(Ids.ReasonVisiting).SetTextVariable(LordToken, reason.Hero?.Name),
         ReasonKind.Resting => new TextObject(Ids.ReasonResting),
+        ReasonKind.Pilgrimage => new TextObject(Ids.ReasonPilgrimage).SetTextVariable(PlaceToken, reason.Place?.Name),
+        ReasonKind.HolyDay => new TextObject(Ids.ReasonHolyDay).SetTextVariable(PlaceToken, reason.Place?.Name),
         ReasonKind.BeatsArmy => new TextObject(Ids.ReasonBeatsArmy),
         ReasonKind.OtherMod => new TextObject(Ids.ReasonOtherMod).SetTextVariable(TextToken, reason.Text),
         ReasonKind.NextGoal => new TextObject(Ids.NextGoal).SetTextVariable(PlaceToken, reason.Place?.Name),
@@ -88,6 +94,8 @@ internal static class Texts
         TalkTopic.OwnVillage => new TextObject(Ids.AnswerOwnVillage).SetTextVariable(PlaceToken, answer.Place?.Name),
         TalkTopic.Patrol => new TextObject(Ids.AnswerPatrol).SetTextVariable(PlaceToken, answer.Place?.Name),
         TalkTopic.Tournament => new TextObject(Ids.AnswerTournament).SetTextVariable(PlaceToken, answer.Place?.Name),
+        TalkTopic.Pilgrimage => new TextObject(Ids.AnswerPilgrimage).SetTextVariable(PlaceToken, answer.Place?.Name),
+        TalkTopic.HolyDay => new TextObject(Ids.AnswerHolyDay).SetTextVariable(PlaceToken, answer.Place?.Name),
         TalkTopic.VisitsYou => new TextObject(Ids.AnswerVisitsYou).SetTextVariable(PlaceToken, answer.Place?.Name),
         TalkTopic.VisitsLord => new TextObject(Ids.AnswerVisitsLord).SetTextVariable(LordToken, answer.Hero?.Name).SetTextVariable(PlaceToken, answer.Place?.Name),
         TalkTopic.Rest => new TextObject(Ids.AnswerRest).SetTextVariable(PlaceToken, answer.Place?.Name),
@@ -100,7 +108,7 @@ internal static class Texts
     private static TextObject ForStranger(TalkTopic topic) => topic switch
     {
         TalkTopic.Siege or TalkTopic.AtTheWalls or TalkTopic.Raid or TalkTopic.Defend or TalkTopic.Secure or TalkTopic.GathersArmy or TalkTopic.JoinsArmy or TalkTopic.WithArmy => new TextObject(Ids.StrangerWar),
-        TalkTopic.Homeward or TalkTopic.Tournament or TalkTopic.Supplies or TalkTopic.Travel => new TextObject(Ids.StrangerTravel),
+        TalkTopic.Homeward or TalkTopic.Tournament or TalkTopic.Pilgrimage or TalkTopic.HolyDay or TalkTopic.Supplies or TalkTopic.Travel => new TextObject(Ids.StrangerTravel),
         TalkTopic.Recover or TalkTopic.AtHome or TalkTopic.VisitsYou or TalkTopic.VisitsLord or TalkTopic.Rest => new TextObject(Ids.StrangerRest),
         TalkTopic.OwnVillage or TalkTopic.Patrol or TalkTopic.Chase => new TextObject(Ids.StrangerPatrol),
         _ => new TextObject(Ids.StrangerNothing),
@@ -183,6 +191,9 @@ internal static class Texts
         public const string GroupLoveAndHatred = "{=CAI_Dr5mWq8}Love and hatred (Dramalord, Bonds of Calradia)";
         public const string LoveAndHatred = "{=CAI_Lv2xHt6}Lords follow love and hatred";
         public const string LoveAndHatredHint = "{=CAI_s9EbKc3}Only works with the mod Dramalord or Bonds of Calradia. Lords treat lovers, betrothed and secret spouses like a wife or husband: they free them, and break into a besieged place for them. Friends count, too. A lord who deeply resents someone does not free him, does not help his besieged places and does not march in one army with him. Rulers, family and the own clan are exceptions. A lord who hates you cannot be called to your army, unless you rule. Parties of your own clan are not affected. [Default: enabled]";
+        public const string GroupFaith = "{=CAI_Fv8tRq3}Faith (Faiths of Calradia)";
+        public const string FollowFaith = "{=CAI_h6WzLk9}Lords follow their faith";
+        public const string FollowFaithHint = "{=CAI_Ps2nXd7}Only works with the mod Faiths of Calradia. Practising and devout lords want lost holy towns of their faith back, and their ruler thinks of these towns when he picks his main enemy. They chase enemies who carry a relic of their faith, you too. They raid villages of their own faith less and those of a hostile faith more, and help a besieged holy town even when they dislike their ruler. In calm times they go on a pilgrimage once a season and spend holy days in a holy town. Parties of your own clan are not affected. [Default: enabled]";
         #endregion
 
         #region Reasons
@@ -190,6 +201,10 @@ internal static class Texts
         public const string ReasonCaptiveWithThem = "{=CAI_j9VtEa3}Reason: {LORD} is a captive of the chased party.";
         public const string ReasonRevenge = "{=CAI_Mw5Hc0Y}Reason: revenge on the clan {CLAN}.";
         public const string ReasonRevengeForRelative = "{=CAI_Vq3nRb7}Reason: revenge on the clan {CLAN} for a killed relative.";
+        public const string ReasonHolyTown = "{=CAI_Yb4JmG1}Reason: {PLACE} is holy to their faith.";
+        public const string ReasonRelicWithThem = "{=CAI_q9KcTv5}Reason: {LORD} carries a relic of their faith.";
+        public const string ReasonRelicThere = "{=CAI_Hx3RfW8}Reason: the relic in {PLACE}.";
+        public const string ReasonHostileFaith = "{=CAI_z7NpEa2}Reason: the people of this village follow a hostile faith.";
         public const string ReasonMainEnemy = "{=CAI_x2LfQo8}Reason: {REALM} is the main enemy of the realm.";
         public const string ReasonOwnPlaceInDanger = "{=CAI_B7yUdS4}Reason: a place of their own clan is in danger.";
         public const string ReasonEnoughHelp = "{=CAI_r1KnJi6}Reason: enough lords can be there in time to save this place.";
@@ -210,6 +225,8 @@ internal static class Texts
         public const string ReasonOwnVillage = "{=CAI_e7JrMc2}Reason: they look after their own village.";
         public const string ReasonTournament = "{=CAI_Ns4hQv6}Reason: the tournament in {PLACE}.";
         public const string ReasonVisiting = "{=CAI_z1PkYw5}Reason: a visit to {LORD}.";
+        public const string ReasonPilgrimage = "{=CAI_Cu5VsM6}Reason: a pilgrimage to {PLACE}.";
+        public const string ReasonHolyDay = "{=CAI_k1DyQj4}Reason: the holy day in {PLACE}.";
         public const string ReasonResting = "{=CAI_Ob9cTd7}Reason: calm times, so they rest in a friendly town.";
         #endregion
 
@@ -232,6 +249,8 @@ internal static class Texts
         public const string AnswerOwnVillage = "{=CAI_q2TzGm5}I am looking after {PLACE}. The people there should see their lord now and then.";
         public const string AnswerPatrol = "{=CAI_Lh8bEs7}I am riding around {PLACE} to keep the roads safe.";
         public const string AnswerTournament = "{=CAI_w3NkCy4}There is a tournament in {PLACE}, and I do not want to miss it.";
+        public const string AnswerPilgrimage = "{=CAI_Rn8HbZ7}I am on a pilgrimage. {PLACE} is holy to my faith.";
+        public const string AnswerHolyDay = "{=CAI_e4LgUw9}I want to spend the holy day in {PLACE}.";
         public const string AnswerVisitsYou = "{=CAI_Dz5pUr9}I have come to see you in {PLACE}.";
         public const string AnswerVisitsLord = "{=CAI_f1XvQa6}I am visiting {LORD} in {PLACE}.";
         public const string AnswerRest = "{=CAI_Sj7gMt2}I am taking a few quiet days in {PLACE}.";

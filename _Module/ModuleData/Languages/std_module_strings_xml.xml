@@ -118,5 +118,16 @@
 		<string id="CAI_Nf5kTq8" text="I am on my way to join the army of {LORD}." />
 		<string id="CAI_x7RwJb3" text="I am on my way to join your army." />
 		<string id="CAI_Vq3nRb7" text="Reason: revenge on the clan {CLAN} for a killed relative." />
+		<string id="CAI_Fv8tRq3" text="Faith (Faiths of Calradia)" />
+		<string id="CAI_h6WzLk9" text="Lords follow their faith" />
+		<string id="CAI_Ps2nXd7" text="Only works with the mod Faiths of Calradia. Practising and devout lords want lost holy towns of their faith back, and their ruler thinks of these towns when he picks his main enemy. They chase enemies who carry a relic of their faith, you too. They raid villages of their own faith less and those of a hostile faith more, and help a besieged holy town even when they dislike their ruler. In calm times they go on a pilgrimage once a season and spend holy days in a holy town. Parties of your own clan are not affected. [Default: enabled]" />
+		<string id="CAI_Yb4JmG1" text="Reason: {PLACE} is holy to their faith." />
+		<string id="CAI_q9KcTv5" text="Reason: {LORD} carries a relic of their faith." />
+		<string id="CAI_Hx3RfW8" text="Reason: the relic in {PLACE}." />
+		<string id="CAI_z7NpEa2" text="Reason: the people of this village follow a hostile faith." />
+		<string id="CAI_Cu5VsM6" text="Reason: a pilgrimage to {PLACE}." />
+		<string id="CAI_k1DyQj4" text="Reason: the holy day in {PLACE}." />
+		<string id="CAI_Rn8HbZ7" text="I am on a pilgrimage. {PLACE} is holy to my faith." />
+		<string id="CAI_e4LgUw9" text="I want to spend the holy day in {PLACE}." />
 	</strings>
 </base>

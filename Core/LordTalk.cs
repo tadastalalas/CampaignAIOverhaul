@@ -70,6 +70,8 @@ internal static class LordTalk
         TalkTopic topic = calm.Step switch
         {
             CalmStep.Tournament => TalkTopic.Tournament,
+            CalmStep.Pilgrimage => TalkTopic.Pilgrimage,
+            CalmStep.HolyDay => TalkTopic.HolyDay,
             _ when host != null => host == Hero.MainHero ? TalkTopic.VisitsYou : TalkTopic.VisitsLord,
             CalmStep.Patrol or CalmStep.Home when calm.Place.IsVillage && Politics.VillageOf(lord) == calm.Place => TalkTopic.OwnVillage,
             CalmStep.Patrol => TalkTopic.Patrol,

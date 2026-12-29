@@ -118,5 +118,16 @@
 		<string id="CAI_Nf5kTq8" text="Estou a caminho para me juntar ao exército de {LORD}." />
 		<string id="CAI_x7RwJb3" text="Estou a caminho para me juntar ao seu exército." />
 		<string id="CAI_Vq3nRb7" text="Motivo: vingança contra o clã {CLAN} por um parente morto." />
+		<string id="CAI_Fv8tRq3" text="Fé (Faiths of Calradia)" />
+		<string id="CAI_h6WzLk9" text="Lordes seguem a sua fé" />
+		<string id="CAI_Ps2nXd7" text="Só funciona com o mod Faiths of Calradia. Lordes praticantes e devotos querem recuperar as cidades sagradas perdidas da sua fé, e o governante pensa nessas cidades quando escolhe seu inimigo principal. Eles perseguem inimigos que carregam uma relíquia da sua fé, inclusive você. Saqueiam menos as aldeias da própria fé e mais as de uma fé hostil, e ajudam uma cidade sagrada sitiada mesmo quando não gostam do seu governante. Em tempos calmos fazem uma peregrinação uma vez por estação e passam os dias sagrados em uma cidade sagrada. Os grupos do seu próprio clã não são afetados. [Padrão: habilitado]" />
+		<string id="CAI_Yb4JmG1" text="Motivo: {PLACE} é um lugar sagrado para a sua fé." />
+		<string id="CAI_q9KcTv5" text="Motivo: {LORD} carrega uma relíquia da sua fé." />
+		<string id="CAI_Hx3RfW8" text="Motivo: a relíquia em {PLACE}." />
+		<string id="CAI_z7NpEa2" text="Motivo: o povo desta aldeia segue uma fé hostil." />
+		<string id="CAI_Cu5VsM6" text="Motivo: uma peregrinação a {PLACE}." />
+		<string id="CAI_k1DyQj4" text="Motivo: o dia sagrado em {PLACE}." />
+		<string id="CAI_Rn8HbZ7" text="Estou em peregrinação. {PLACE} é um lugar sagrado para a minha fé." />
+		<string id="CAI_e4LgUw9" text="Quero passar o dia sagrado em {PLACE}." />
 	</strings>
 </base>

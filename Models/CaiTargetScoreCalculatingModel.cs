@@ -15,6 +15,7 @@ namespace CampaignAIOverhaul.Models;
 // CAI-FEATURE: Lords free captives: armies prefer the place they are held in | gate: setting:FreeCaptives | Wrapper: raises the siege score of that place
 // CAI-FEATURE: Lords take revenge: armies prefer the places of that clan | gate: setting:TakeRevenge | Wrapper: raises the siege score of its places
 // CAI-FEATURE: Raids follow character and anger | gate: setting:RaidsFollowCharacter | Wrapper: the raid score times mercy, anger at the owner and wealth of the village
+// CAI-FEATURE: Lords follow their faith (Faiths of Calradia) | gate: setting:FollowFaith | Wrapper: raises the siege score of lost holy towns, lowers raids on villages of the own faith and raises those on a hostile one
 // CAI-FEATURE: Lords follow the war aims of Bellum Civile | gate: setting:FollowWarAims | Wrapper: raises the scores of places of the aim and of own claims, lowers villages that already brought war score
 // CAI-FEATURE: Feuds and rebellions of Bellum Civile come first | gate: setting:FeudsAndRebellions | Wrapper: raises the siege, help and patrol score of the disputed place, lowers the other places of the feud opponent
 // CAI-FEATURE: Clans tired of a war of Bellum Civile fight less, nobody attacks while peace is negotiated | gate: setting:WarWill | Wrapper: lowers the siege and raid scores
@@ -105,7 +106,7 @@ internal sealed class CaiTargetScoreCalculatingModel : TargetScoreCalculatingMod
     {
         score *= PoliticalAims.ScoreFactor(raiders, village, isSiege: false);
         if (ModSettings.OneWarAtATime && raiders.MapEvent == null) score *= WarPlans.ScoreFactor(raiders, village, isSiege: false);
-        return ModSettings.RaidsFollowCharacter ? score * Raids.ScoreFactor(raiders, village) : score;
+        return score * Raids.ScoreFactor(raiders, village);
     }
 
     // The game compares only this lord and those already on their way with the besiegers. So everybody waits for somebody else.

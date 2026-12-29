@@ -33,11 +33,13 @@ internal static class Raids
         Character = RaidRules.CharacterFactor(raider.GetTraitLevel(DefaultTraits.Mercy)),
         Anger = RaidRules.AngerFactor(Grudges.IsAgainst(raider, village.OwnerClan), RelationTo(raider, village)),
         Wealth = RaidRules.WealthFactor(village.Village.Hearth, AverageHearths()),
+        Faith = Devotions.RaidFactor(raider, village),
     };
 
     // For the score of a raid. 1 = like the game.
     internal static float ScoreFactor(MobileParty raider, Settlement village)
     {
+        if (!ModSettings.RaidsFollowCharacter) return raider.LeaderHero is { } hero && raider.MapEvent == null ? Devotions.RaidFactor(hero, village) : 1f;
         float factor = WishTo(raider, village);
         return factor > 0f ? factor : Balance.Politics.ForbiddenFactor;
     }

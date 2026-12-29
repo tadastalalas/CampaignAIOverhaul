@@ -211,7 +211,7 @@ internal sealed class RaidLog
         if (kind > RaiderKind.Merciful) return "";
         Hero hero = raider.LeaderHero;
         RaidWish wish = Raids.WishOf(hero, place);
-        return $" | mercy {hero.GetTraitLevel(DefaultTraits.Mercy)}, relation {Raids.RelationTo(hero, place)}, grudge {(Grudges.IsAgainst(hero, place.OwnerClan) ? "yes" : "no")} | wish x{wish.Total:0.00} = character x{wish.Character:0.00}, anger x{wish.Anger:0.00}, wealth x{wish.Wealth:0.00}";
+        return $" | mercy {hero.GetTraitLevel(DefaultTraits.Mercy)}, relation {Raids.RelationTo(hero, place)}, grudge {(Grudges.IsAgainst(hero, place.OwnerClan) ? "yes" : "no")} | wish x{wish.Total:0.00} = character x{wish.Character:0.00}, anger x{wish.Anger:0.00}, wealth x{wish.Wealth:0.00}, faith x{wish.Faith:0.00}";
     }
 
     private static string Describe(int[] counts, RaiderKind last)

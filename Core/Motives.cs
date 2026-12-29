@@ -6,29 +6,31 @@ using TaleWorlds.CampaignSystem.Settlements;
 
 namespace CampaignAIOverhaul.Core;
 
-// Personal reasons to go after an enemy: freeing a captive and revenge. The stronger reason counts, not both.
+// Personal reasons to go after an enemy: freeing a captive, revenge and faith. The strongest one counts, not all of them.
 internal static class Motives
 {
     internal static float ChaseFactor(MobileParty lord, MobileParty enemy) =>
-        Math.Max(CaptiveChaseFactor(lord, enemy, out _), RevengeFactor(lord.LeaderHero, enemy.LeaderHero?.Clan));
+        Strongest(CaptiveChaseFactor(lord, enemy, out _), RevengeFactor(lord.LeaderHero, enemy.LeaderHero?.Clan), Devotions.ChaseFactor(lord.LeaderHero, enemy));
 
     // For the tooltip: the one that counted.
     internal static LordReason ChaseReason(MobileParty lord, MobileParty enemy)
     {
         float factor = CaptiveChaseFactor(lord, enemy, out Hero? captive);
-        return Stronger(factor, new LordReason(ReasonKind.CaptiveWithThem, captive), lord.LeaderHero, enemy.LeaderHero?.Clan);
+        Hero? carrier = Devotions.FindRelicCarrier(lord.LeaderHero, enemy);
+        return Strongest(factor, new LordReason(ReasonKind.CaptiveWithThem, captive), Devotions.ChaseFactor(lord.LeaderHero, enemy), new LordReason(ReasonKind.RelicWithThem, carrier), lord.LeaderHero, enemy.LeaderHero?.Clan);
     }
 
     internal static LordReason SiegeReason(MobileParty attackers, Settlement place)
     {
         float factor = CaptiveSiegeFactor(attackers, place, out Hero? captive);
-        return Stronger(factor, new LordReason(ReasonKind.CaptiveThere, captive), attackers.LeaderHero, place.OwnerClan);
+        return Strongest(factor, new LordReason(ReasonKind.CaptiveThere, captive), Devotions.SiegeFactor(attackers.LeaderHero, place), new LordReason(ReasonKind.HolyTown, place), attackers.LeaderHero, place.OwnerClan);
     }
 
-    private static LordReason Stronger(float captiveFactor, LordReason captive, Hero hero, Clan? enemy)
+    private static LordReason Strongest(float captiveFactor, LordReason captive, float faithFactor, LordReason faith, Hero hero, Clan? enemy)
     {
         float revengeFactor = RevengeFactor(hero, enemy);
-        if (captiveFactor > 1f && captiveFactor >= revengeFactor && !GivesLoveAway(captive, hero)) return captive;
+        if (captiveFactor > 1f && captiveFactor >= Math.Max(revengeFactor, faithFactor) && !GivesLoveAway(captive, hero)) return captive;
+        if (faithFactor > revengeFactor) return faith;
         return revengeFactor > 1f ? Grudges.ReasonAgainst(hero, enemy) : default;
     }
 
@@ -42,8 +44,10 @@ internal static class Motives
     internal static float SiegeFactor(MobileParty attackers, Settlement place)
     {
         Hero hero = attackers.LeaderHero;
-        return hero == null ? 1f : Math.Max(CaptiveSiegeFactor(attackers, place, out _), RevengeFactor(hero, place.OwnerClan));
+        return hero == null ? 1f : Strongest(CaptiveSiegeFactor(attackers, place, out _), RevengeFactor(hero, place.OwnerClan), Devotions.SiegeFactor(hero, place));
     }
+
+    private static float Strongest(float captive, float revenge, float faith) => Math.Max(captive, Math.Max(revenge, faith));
 
     private static float CaptiveChaseFactor(MobileParty lord, MobileParty enemy, out Hero? captive)
     {

@@ -8,6 +8,7 @@ namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Lords free captives: they chase the captor | gate: setting:FreeCaptives
 // CAI-FEATURE: Lords take revenge: they chase their enemy | gate: setting:TakeRevenge
+// CAI-FEATURE: Lords follow their faith: they chase whoever carries a relic of it | gate: setting:FollowFaith
 // CAI-FEATURE: Chase log: why lords go after a captor or an enemy they want revenge on, and why not | gate: setting:LoggingEnabled
 internal sealed partial class GoalKeeper
 {
@@ -34,7 +35,7 @@ internal sealed partial class GoalKeeper
     // The game only offers a chase for enemies close by. A score of 0 stays 0: beaten lords still recover first.
     private static void PreferPersonalEnemies(MobileParty party, PartyThinkParams options)
     {
-        if (!ModSettings.FreeCaptives && !ModSettings.TakeRevenge) return;
+        if (!ModSettings.FreeCaptives && !ModSettings.TakeRevenge && !ModSettings.FollowFaith) return;
 
         MBReadOnlyList<(AIBehaviorData, float)> list = options.AIBehaviorScores;
         for (int i = 0; i < list.Count; i++)

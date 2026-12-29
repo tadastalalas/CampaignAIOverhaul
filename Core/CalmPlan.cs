@@ -22,7 +22,7 @@ internal sealed class CalmPlan
     // Whom he visits. Null = nobody.
     internal Hero? Host { get; }
 
-    // How long he stays there, or how long the whole patrol lasts. Not used for a tournament.
+    // How long he stays there, or how long the whole patrol lasts. Not used for a tournament and a holy day.
     internal float Days { get; set; }
 
     // He buys his food where he goes or stays.
@@ -46,6 +46,9 @@ internal sealed class CalmPlan
     // When the tournament he goes to began. Another one may follow in the same town.
     internal double TournamentHour { get; set; }
 
+    // When the holy day he goes to is over.
+    internal double HolyDayEndHour { get; set; }
+
     internal void RideAround(Settlement place, double endHour)
     {
         if (place != Place) LooksInFirst = false;
@@ -63,7 +66,8 @@ internal sealed class CalmPlan
 
         if (place != Place || Supplies != null) return;
         LooksInFirst = false;
-        if (Step is CalmStep.Home or CalmStep.Visit) EndHour ??= hour + Days * CampaignTime.HoursInDay;
+        if (Step == CalmStep.HolyDay) EndHour ??= HolyDayEndHour;
+        else if (Step is CalmStep.Home or CalmStep.Visit or CalmStep.Pilgrimage) EndHour ??= hour + Days * CampaignTime.HoursInDay;
     }
 
     // With or without food: now he sets out for the place itself.

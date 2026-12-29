@@ -22,7 +22,7 @@
 
 [color=#93c47d]   With this mod, lords react to what your other mods change.[/color] If two clans start to hate each other, their lords prefer to raid each other's villages. If two lords become friends, one goes after the captor when the other is captured. If two families are joined by marriage, close relatives may fight their way into each other's besieged castles.
 
-   This works with every mod that changes relations, families or wars, without any setup. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13882]Bonds of Calradia[/url] are connected directly, see below.
+   This works with every mod that changes relations, families or wars, without any setup. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13882]Bonds of Calradia[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/14418]Faiths of Calradia[/url] are connected directly, see below.
 
 [color=#ffff00][size=4]Quick answers[/size][/color]
    This mod is [color=#93c47d]plug and play[/color]: install it together with Harmony and play.
@@ -33,12 +33,11 @@
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also change where lords go on the campaign map [color=#e06666]may pull them in another direction[/color]. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.7.2 (since v1.5.7.1)[/size][/color]
-[color=#ffd966]   New: armies go for enemy armies close by when they can win and catch them. Faster ones still get away.[/color]
-[color=#93c47d]   New: works with Bonds of Calradia. Lords free and visit those they love, and take revenge for killed relatives.[/color]
-[color=#ffd966]   The setting "Lords follow love and hatred" is now in the group "Love and hatred (Dramalord, Bonds of Calradia)".[/color]
-[color=#93c47d]   Up to date with Bellum Civile v1.5.10. Client kingdoms need this version to follow their suzerain.[/color]
-[color=#ffd966]   Fixed: lords no longer say they ride with an army while they are still on their way to it.[/color]
+[color=#ffff00][size=4]What's new in v1.5.7.3 (since v1.5.7.2)[/size][/color]
+[color=#ffd966]   New: works with Faiths of Calradia. Lords want their lost holy towns back and chase whoever carries a relic of their faith.[/color]
+[color=#93c47d]   They raid villages of their own faith less and those of a hostile faith more.[/color]
+[color=#ffd966]   In calm times they go on pilgrimages and spend holy days in a holy town.[/color]
+[color=#93c47d]   New setting "Lords follow their faith" in the group "Faith (Faiths of Calradia)".[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Every feature has its own setting and is [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
@@ -207,6 +206,26 @@
 [color=#f6b26b]   They visit you, too: stay in a town or castle of their realm for a day, and a friend, lover or spouse may come to see you.[/color]
 [color=#93c47d]   This belongs to the setting "Lords enjoy calm times".[/color]
 
+[color=#ffff00][size=4]With Faiths of Calradia[/size][/color]
+   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/14418]Faiths of Calradia[/url], [color=#93c47d]lords act on their faith in war and in peace[/color]. Up to date with [color=#93c47d]v1.0.166[/color]. Without it nothing changes.
+   Only practising and devout lords do this. The others go on as before.
+
+[color=#6fa8dc][size=3]Lords follow their faith[/size][/color]
+[color=#ffd966]   When somebody of another faith holds one of their holy towns, armies prefer to take it back. Their ruler thinks of it, too, when he picks his main enemy.[/color]
+[color=#93c47d]   Lords prefer to chase an enemy who carries a relic of their faith.[/color]
+[color=#f6b26b]   That can be you, too, when you carry one.[/color]
+[color=#ffd966]   They raid villages of their own faith less and those of a hostile faith more.[/color]
+[color=#93c47d]   They help a besieged holy town of their faith even when they dislike their ruler, unless they hate its owner.[/color]
+
+[color=#6fa8dc][size=3]Pilgrimages and holy days[/size][/color]
+[color=#ffd966]   In calm times a lord goes on a pilgrimage once a season, to a holy town far from his home. In Faiths of Calradia this makes his faith stronger.[/color]
+[color=#93c47d]   On holy days that are celebrated together, up to six lords meet in a holy town of their faith.[/color]
+[color=#ffd966]   This also needs the setting "Lords enjoy calm times".[/color]
+
+[color=#6fa8dc][size=3]You can see it[/size][/color]
+[color=#ffd966]   The tooltip tells you when a lord goes somewhere because of a holy town, a relic, a pilgrimage or a holy day.[/color]
+[color=#93c47d]   Faiths of Calradia itself draws armies to the relics of other faiths. This mod leaves that as it is, and the tooltip names it.[/color]
+
 [color=#ffff00][size=4]With Nemesis[/size][/color]
    In the normal game a whole clan shares the relations of its leader. So lords help or refuse [color=#93c47d]as a clan[/color], and only family ties are personal.
    If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/5729]Nemesis[/url], [color=#93c47d]every lord has his own relations and acts on them[/color]. Its option "True Noble Opinion" does this and is on by default. You don't have to set up anything.
@@ -216,7 +235,7 @@
 Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe[/center]
 
 [color=#ffff00][size=4]Settings[/size][/color]
-   Almost every blue heading under "Features", "With Bellum Civile" and "With Dramalord or Bonds of Calradia" is also the name of a setting, and all of them are [color=#6aa84f]on[/color] by default. Only these need a word more:
+   Almost every blue heading under "Features", "With Bellum Civile", "With Dramalord or Bonds of Calradia" and "With Faiths of Calradia" is also the name of a setting, and all of them are [color=#6aa84f]on[/color] by default. Only these need a word more:
 [color=#ffd966]   Lords break into besieged places[/color] - only works together with "Lords help besieged places".
 [color=#ffd966]   Most men for a break-in[/color] - 50 to 1000, default [color=#93c47d]200[/color] (counts for you too, even when lords do not break in)
 [color=#ffd966]   Logging for debugging[/color] - default [color=#e06666]off[/color]
@@ -232,7 +251,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
    Does [color=#93c47d]not add data[/color] to save game files.
    A few small Harmony patches (the reasons in the tooltips, the limit for break-ins in the siege menu, and how new lord parties start); everything else uses the game's own calculations and campaign events.
    Works with War Sails: lords finish their crossings and can break through a blockade with their ships.
-   Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13882]Bonds of Calradia[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/5729]Nemesis[/url], see their sections above.
+   Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13882]Bonds of Calradia[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/14418]Faiths of Calradia[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/5729]Nemesis[/url], see their sections above.
    Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/832]Diplomacy[/url], without any setup: when its civil wars, wars and peace treaties change who fights whom, lords go by it.
    Other mods that change what lords decide on the campaign map [color=#e06666]may pull them in another direction[/color].
 
@@ -257,7 +276,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 [color=#6fa8dc][size=3]See what lords are up to[/size][/color]
 [color=#b6d7a8]   GetGoalKind(party)[/color] - what a lord is after: a siege, a raid, defending, a visit, a patrol, securing a new place or a chase.
 [color=#b6d7a8]   GetGoalTarget(party)[/color] - the town, castle or village he has in mind.
-[color=#b6d7a8]   GetReasonKind(party)[/color] - why he does it, as a fixed name for your code: revenge, a captive, a rich village, the main enemy and 20 more.
+[color=#b6d7a8]   GetReasonKind(party)[/color] - why he does it, as a fixed name for your code: revenge, a captive, a rich village, the main enemy and over 20 more.
 [color=#b6d7a8]   GetReasonText(party)[/color] - the same reason as a finished sentence in the player's language.
 [color=#b6d7a8]   GetMainEnemy(realm)[/color] - the enemy a realm fights first.
 
@@ -276,7 +295,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
    Thanks to [url=https://next.nexusmods.com/profile/Vonbalt]Vonbalt[/url] for creating [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url].
    Thanks to [url=https://next.nexusmods.com/profile/budmao]budmao[/url] for creating [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url].
    Thanks to [url=https://www.nexusmods.com/profile/stevenblaster]stevenblaster[/url] for creating [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url].
-   Thanks to [url=https://www.nexusmods.com/profile/tashmetu]tashmetu[/url] for creating [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13882]Bonds of Calradia[/url].
+   Thanks to [url=https://www.nexusmods.com/profile/tashmetu]tashmetu[/url] for creating [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13882]Bonds of Calradia[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/14418]Faiths of Calradia[/url].
    Thanks to [url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url], who made the extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
    Thanks to [url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
    Thanks to the Mount & Blade Modding community and its [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].

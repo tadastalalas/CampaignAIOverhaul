@@ -32,7 +32,7 @@ internal static class WarPlans
         plan.MainEnemy == null ? 1f : WarRules.ScoreFactor(target.MapFaction == plan.MainEnemy, plan.IsOverrun, isSiege, IsConquest(realm, plan, target));
 
     // Only looked up when it matters.
-    private static bool IsConquest(Kingdom realm, WarPlan plan, Settlement target) => plan.IsOverrun && !PoliticalAims.IsNoConquest(realm, target);
+    private static bool IsConquest(Kingdom realm, WarPlan plan, Settlement target) => plan.IsOverrun && !PoliticalAims.IsNoConquest(realm, target) && !Devotions.IsLostHolyTown(realm.Leader, target);
 
     // A siege that no lord of this realm begins now. One that is going on is finished, and a realm without land takes what it can get.
     internal static bool Forbids(MobileParty attackers, Settlement target) =>
@@ -201,13 +201,17 @@ internal static class WarPlans
 
     private static EnemyOutlook OutlookFor(Kingdom realm, IFaction enemy)
     {
-        int towns = 0, castles = 0, lords = 0;
+        int towns = 0, castles = 0, holyTowns = 0, lords = 0;
         bool isRulerCaptured = false, isHeirCaptured = false;
         Hero? heir = Politics.RealmOf(realm).Heir;
         for (int i = 0; i < enemy.Fiefs.Count; i++)
         {
-            if (enemy.Fiefs[i].Culture != realm.Culture) continue;
-            if (enemy.Fiefs[i].IsTown) towns++;
+            Town fief = enemy.Fiefs[i];
+            if (fief.Culture != realm.Culture)
+            {
+                if (Devotions.IsLostHolyTown(realm.Leader, fief.Settlement)) holyTowns++;
+            }
+            else if (fief.IsTown) towns++;
             else castles++;
         }
 
@@ -227,6 +231,7 @@ internal static class WarPlans
             PlacesBesieged = PoliticalAims.CountSieges(realm, enemy),
             TownsToRetake = towns,
             CastlesToRetake = castles,
+            HolyTownsToRetake = holyTowns,
             LordsCaptured = lords,
             IsHeirCaptured = isHeirCaptured,
             IsRulerCaptured = isRulerCaptured,

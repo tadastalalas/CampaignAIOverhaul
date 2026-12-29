@@ -8,7 +8,7 @@ internal static class WarRules
     // How important this enemy is. Trait levels are the ruler's.
     internal static float PointsOf(in EnemyOutlook enemy, int honor, int valor)
     {
-        float retake = enemy.TownsToRetake * Balance.Wars.TownPoints + enemy.CastlesToRetake * Balance.Wars.CastlePoints;
+        float retake = enemy.TownsToRetake * Balance.Wars.TownPoints + enemy.CastlesToRetake * Balance.Wars.CastlePoints + enemy.HolyTownsToRetake * Balance.Faith.HolyTownPoints;
         float captives = enemy.LordsCaptured * Balance.Wars.LordPoints + (enemy.IsHeirCaptured ? Balance.Wars.HeirPoints : 0f) + (enemy.IsRulerCaptured ? Balance.Wars.RulerPoints : 0f);
 
         // Honorable rulers do more for their captives.

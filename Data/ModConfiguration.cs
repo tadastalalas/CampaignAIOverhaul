@@ -26,6 +26,7 @@ public class ModConfiguration
     public const bool FeudsAndRebellionsDefault = true;
     public const bool WarWillDefault = true;
     public const bool LoveAndHatredDefault = true;
+    public const bool FollowFaithDefault = true;
     public const bool LoggingEnabledDefault = false;
 
     public GoalsSection Goals { get; set; } = new();
@@ -33,6 +34,8 @@ public class ModConfiguration
     public BellumCivileSection BellumCivile { get; set; } = new();
 
     public DramalordSection Dramalord { get; set; } = new();
+
+    public FaithsOfCalradiaSection FaithsOfCalradia { get; set; } = new();
 
     // Always the last section.
     public TechnicalSettingsSection TechnicalSettings { get; set; } = new();
@@ -70,6 +73,12 @@ public class ModConfiguration
     public class DramalordSection
     {
         public bool LoveAndHatred { get; set; } = LoveAndHatredDefault;
+    }
+
+    // Only works with the mod Faiths of Calradia.
+    public class FaithsOfCalradiaSection
+    {
+        public bool FollowFaith { get; set; } = FollowFaithDefault;
     }
 
     public class TechnicalSettingsSection

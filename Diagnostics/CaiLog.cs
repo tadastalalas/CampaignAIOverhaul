@@ -32,15 +32,25 @@ internal static class CaiLog
         if (_disabled) return;
         lock (Gate)
         {
-            try
-            {
-                _path ??= ResolvePath();
-                File.AppendAllText(_path, $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] [{level}] {message}{Environment.NewLine}");
-            }
-            catch (Exception)
-            {
-                _disabled = true; // logging must never take the game down
-            }
+            string line = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] [{level}] {message}{Environment.NewLine}";
+            if (TryAppend(line)) return;
+            _path = null; // somebody may have deleted the folder while the game runs: create it again
+            _disabled = !TryAppend(line);
+        }
+    }
+
+    // Logging must never take the game down.
+    private static bool TryAppend(string line)
+    {
+        try
+        {
+            _path ??= ResolvePath();
+            File.AppendAllText(_path, line);
+            return true;
+        }
+        catch (Exception)
+        {
+            return false;
         }
     }
 

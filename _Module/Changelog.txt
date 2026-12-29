@@ -1,3 +1,14 @@
+CAI v1.5.7.3 :
+
+- Added support for Faiths of Calradia: practising and devout lords now act on their faith.
+   Armies prefer to take back lost holy towns of their faith, and rulers think of these towns when they pick their main enemy.
+   Lords chase enemies who carry a relic of their faith, you too.
+   They raid villages of their own faith less and those of a hostile faith more.
+   They help a besieged holy town of their faith even when they dislike their ruler.
+   In calm times they go on a pilgrimage once a season and spend holy days in a holy town.
+   The tooltip and the lords themselves tell you when it is about faith.
+   Can be turned off with the new setting "Lords follow their faith" in the group "Faith (Faiths of Calradia)" (on by default).
+
 CAI v1.5.7.2 :
 
 - Added "Armies fight enemy armies": an army now goes for an enemy army close by when it can win and catch it, instead of marching past it to a siege. Afterwards it returns to its target.

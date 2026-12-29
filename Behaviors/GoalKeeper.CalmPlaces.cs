@@ -40,6 +40,7 @@ internal sealed partial class GoalKeeper
 
     private CalmPlan? PlanOuting(MobileParty party, MBReadOnlyList<(AIBehaviorData, float)> list)
     {
+        if ((PlanHolyDay(party, list) ?? PlanPilgrimage(party, list)) is { } faithful) return faithful;
         Hero lord = party.LeaderHero;
         Settlement? arena = FindTournament(party, list, out double start);
         Settlement? here = party.CurrentSettlement; // going out leads somewhere else

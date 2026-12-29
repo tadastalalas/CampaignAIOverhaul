@@ -263,6 +263,7 @@ internal sealed partial class GoalKeeper
         if (party.CurrentSettlement is { } here) calm.Enter(here, now);
         if (now >= calm.EndHour) return true;
         if (calm.Supplies == null && calm.Step == CalmStep.Tournament) return CalmTimes.TournamentIn(calm.Place, out double _) != calm.TournamentHour;
+        if (calm.Step == CalmStep.HolyDay && now >= calm.HolyDayEndHour) return true; // he was late
         if (calm.Supplies == null && (calm.EndHour != null || calm.Step == CalmStep.Patrol)) return false;
 
         // He is on his way.

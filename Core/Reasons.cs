@@ -47,6 +47,8 @@ internal static class Reasons
     private static LordReason OfCalm(MobileParty lord, CalmPlan calm) => calm.Step switch
     {
         CalmStep.Tournament => new LordReason(ReasonKind.Tournament, calm.Place),
+        CalmStep.Pilgrimage => new LordReason(ReasonKind.Pilgrimage, calm.Place),
+        CalmStep.HolyDay => new LordReason(ReasonKind.HolyDay, calm.Place),
         _ when calm.Host != null && !Hearts.IsSecretVisit(lord.LeaderHero, calm.Host) => new LordReason(ReasonKind.Visiting, calm.Host),
         _ when calm.Host != null && calm.Place.IsCastle => default, // the text for a rest names a town
         CalmStep.Patrol or CalmStep.Home when calm.Place.IsVillage => Politics.VillageOf(lord.LeaderHero) == calm.Place ? new LordReason(ReasonKind.OwnVillage) : default,
@@ -58,15 +60,16 @@ internal static class Reasons
     private static LordReason OfSiege(MobileParty lord, Settlement place)
     {
         LordReason personal = Motives.SiegeReason(lord, place);
-        return personal.Kind != ReasonKind.None ? personal : OfPolitics(lord, place, isSiege: true);
+        if (personal.Kind != ReasonKind.None) return personal;
+        return Devotions.IsDrawnByRelic(lord.LeaderHero, place) ? new LordReason(ReasonKind.RelicThere, place) : OfPolitics(lord, place, isSiege: true);
     }
 
     // The strongest one of those that raised the score of this village.
     private static LordReason OfRaid(MobileParty lord, Settlement village)
     {
+        Hero hero = lord.LeaderHero;
         if (ModSettings.RaidsFollowCharacter)
         {
-            Hero hero = lord.LeaderHero;
             RaidWish wish = Raids.WishOf(hero, village);
             float best = Balance.Reasons.RaidFactor;
             LordReason reason = default;
@@ -82,8 +85,18 @@ internal static class Reasons
                 reason = new LordReason(ReasonKind.CruelCharacter);
             }
 
+            if (wish.Faith > best)
+            {
+                best = wish.Faith;
+                reason = new LordReason(ReasonKind.HostileFaith);
+            }
+
             if (wish.Wealth > best) reason = new LordReason(ReasonKind.RichVillage);
             if (reason.Kind != ReasonKind.None) return reason;
+        }
+        else if (Devotions.RaidFactor(hero, village) > Balance.Reasons.RaidFactor)
+        {
+            return new LordReason(ReasonKind.HostileFaith);
         }
 
         return OfPolitics(lord, village, isSiege: false);
@@ -110,6 +123,7 @@ internal static class Reasons
         if (BreakIns.IsOnHisWay(lord, place)) return new LordReason(ReasonKind.BreaksIn);
         if (place.OwnerClan == lord.LeaderHero.Clan) return new LordReason(ReasonKind.OwnPlaceInDanger);
         if (PoliticalAims.IsDisputedAndOurs(lord.MapFaction, place)) return new LordReason(ReasonKind.DisputedPlace);
+        if (place.IsUnderSiege && Devotions.DefendsForFaith(lord.LeaderHero, place)) return new LordReason(ReasonKind.HolyTown, place);
         // The strength the game uses for his score (AiMilitaryBehavior).
         return ModSettings.HelpBesieged && place is { IsFortification: true, IsUnderSiege: true } && Reliefs.CallsFor(lord, place, lord.GetTotalLandStrengthWithFollowers(), out _, isGlance: true)
             ? new LordReason(ReasonKind.EnoughHelp)

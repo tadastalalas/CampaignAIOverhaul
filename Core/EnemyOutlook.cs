@@ -10,6 +10,9 @@ internal readonly struct EnemyOutlook
     internal int TownsToRetake { get; init; }
     internal int CastlesToRetake { get; init; }
 
+    // Other towns he holds that are holy to the faith of our ruler, while their owner has another one (Faiths of Calradia).
+    internal int HolyTownsToRetake { get; init; }
+
     // Our lords he keeps captive, without the ruler and the heir.
     internal int LordsCaptured { get; init; }
     internal bool IsHeirCaptured { get; init; }

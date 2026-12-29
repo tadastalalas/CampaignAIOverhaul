@@ -27,6 +27,9 @@
     <Dramalord>
         <LoveAndHatred>true</LoveAndHatred>
     </Dramalord>
+    <FaithsOfCalradia>
+        <FollowFaith>true</FollowFaith>
+    </FaithsOfCalradia>
     <TechnicalSettings>
         <LoggingEnabled>false</LoggingEnabled>
     </TechnicalSettings>

@@ -869,7 +869,7 @@ namespace TaleWorlds.CampaignSystem
     public readonly struct CampaignTime
     {
         public static double Hour;
-        public static int HoursInDay = 24, SunRise = 2;
+        public static int HoursInDay = 24, SunRise = 2, DaysInSeason = 21;
         public CampaignTime(double hours) => ToHours = hours;
         public static CampaignTime Now => new(Hour);
         public double ToHours { get; }
@@ -1034,6 +1034,7 @@ namespace CampaignAIOverhaul.Core
         internal static bool FeudsAndRebellions = true;
         internal static bool WarWill = true;
         internal static bool LoveAndHatred = true;
+        internal static bool FollowFaith = true;
         internal static bool LoggingEnabled = true;
     }
 
@@ -1054,6 +1055,15 @@ namespace CampaignAIOverhaul.Core
     {
         internal static readonly List<string> Shown = new();
         internal static void BrokeIn(Hero lord, Settlement place, int losses) => Shown.Add($"{lord.Name} broke into {place.Name}, {losses} men lost");
+    }
+}
+
+namespace CampaignAIOverhaul.Compat
+{
+    internal static class FaithsPatches
+    {
+        internal static bool IsThere;
+        internal static bool PullToRelics() => IsThere;
     }
 }
 

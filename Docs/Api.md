@@ -28,6 +28,7 @@ Reasons: `CaptiveThere`, `CaptiveWithThem`, `Revenge`, `DisputedPlace`, `WarAim`
 `BreaksIn`, `BadRelations`, `CruelCharacter`, `RichVillage`, `Recovering`, `Securing`, `OtherMod` (a mod that uses this API), `NextGoal`.
 Since v1.5.7.1, when nothing is urgent: `AtHome`, `OwnVillage` (looks after his village), `Tournament`, `Visiting` (a friend), `Resting` (in a friendly town).
 Since v1.5.7.2: `BeatsArmy` (goes after an enemy army close by), `RevengeForRelative` (somebody of that clan killed a relative of his, only with Bonds of Calradia; before, this was not a reason).
+Since v1.5.7.3, only with Faiths of Calradia: `HolyTown` (holy to his faith), `RelicWithThem` (that enemy carries a relic of his faith), `RelicThere` (a relic of another faith), `HostileFaith` (the people of that village), `Pilgrimage`, `HolyDay`.
 New ones may come, so treat a name you do not know like "some reason".
 
 ## Influence

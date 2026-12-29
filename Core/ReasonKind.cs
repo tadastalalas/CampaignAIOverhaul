@@ -8,6 +8,10 @@ internal enum ReasonKind
     CaptiveWithThem, // carried around by the party he chases
     Revenge,
     RevengeForRelative, // whom somebody of that clan killed
+    HolyTown, // to his faith: he wants it back or defends it
+    RelicWithThem, // carried by somebody of the army he chases
+    RelicThere, // of another faith: Faiths of Calradia draws armies to it
+    HostileFaith, // of the people in the village
     DisputedPlace,
     WarAim,
     ClanClaim,
@@ -26,6 +30,8 @@ internal enum ReasonKind
     Tournament,
     Visiting,
     Resting, // in a friendly town
+    Pilgrimage,
+    HolyDay,
     BeatsArmy, // an enemy army close by
     OtherMod, // another mod sends him there
     NextGoal, // no reason, but where he goes after this

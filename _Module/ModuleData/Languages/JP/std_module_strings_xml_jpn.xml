@@ -118,5 +118,16 @@
 		<string id="CAI_Nf5kTq8" text="{LORD}の軍団に合流しに向かっている。" />
 		<string id="CAI_x7RwJb3" text="あなたの軍団に合流しに向かっている。" />
 		<string id="CAI_Vq3nRb7" text="理由: 殺された親族のための、{CLAN}クランへの復讐。" />
+		<string id="CAI_Fv8tRq3" text="信仰（Faiths of Calradia）" />
+		<string id="CAI_h6WzLk9" text="領主は自らの信仰に従う" />
+		<string id="CAI_Ps2nXd7" text="Mod「Faiths of Calradia」の使用時のみ機能します。信仰を実践する領主と敬虔な領主は、失われた自らの信仰の聖都を取り戻そうとし、統治者は主な敵を選ぶときにその聖都を考慮します。自らの信仰の聖遺物を持つ敵を追撃し、あなたも例外ではありません。同じ信仰の村の襲撃は減り、敵対する信仰の村の襲撃は増えます。統治者を嫌っていても、包囲された聖都を助けます。平穏な時には季節に一度巡礼に出かけ、聖日を聖都で過ごします。自分のクランの部隊には影響しません。[デフォルト: 有効]" />
+		<string id="CAI_Yb4JmG1" text="理由: {PLACE}は信仰の聖地。" />
+		<string id="CAI_q9KcTv5" text="理由: {LORD}が信仰の聖遺物を持っている。" />
+		<string id="CAI_Hx3RfW8" text="理由: {PLACE}の聖遺物。" />
+		<string id="CAI_z7NpEa2" text="理由: この村の人々は敵対する信仰を持つ。" />
+		<string id="CAI_Cu5VsM6" text="理由: 巡礼の目的地、{PLACE}。" />
+		<string id="CAI_k1DyQj4" text="理由: {PLACE}での聖日。" />
+		<string id="CAI_Rn8HbZ7" text="巡礼の途中だ。{PLACE}は我が信仰の聖地だ。" />
+		<string id="CAI_e4LgUw9" text="聖日は{PLACE}で過ごしたい。" />
 	</strings>
 </base>

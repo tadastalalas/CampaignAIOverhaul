@@ -21,11 +21,32 @@ internal static partial class Program
     private static readonly Kingdom Us = new() { Name = "Us" };
     private static readonly Kingdom Them = new() { Name = "Them" };
 
-    private static int Main()
+    // Everything, or with one of these words only that part: rules, world, war. The parts share nothing, so they can run side by side.
+    private static int Main(string[] args)
     {
+        string part = args.Length > 0 ? args[0] : "";
+        if (part is not ("" or "rules" or "world" or "war")) throw new ArgumentException("unknown part " + part);
         Us.Enemies.Add(Them);
         Them.Enemies.Add(Us);
+        if (part is "" or "rules") RunRules();
+        if (part is "" or "world")
+        {
+            _current = "random world";
+            Fuzz();
+        }
 
+        if (part is "" or "war")
+        {
+            _current = "toy war";
+            RandomWar();
+        }
+
+        Console.WriteLine($"{part} {_passed} checks passed, {_failed} failed");
+        return _failed;
+    }
+
+    private static void RunRules()
+    {
         Run("patrol is kept against a better patrol, then free after 3 days", () =>
         {
             Settlement a = Town("A"), b = Town("B");
@@ -392,14 +413,7 @@ internal static partial class Program
         RunPart15();
         RunPart16();
         RunPart17();
-
-        _current = "random world";
-        Fuzz();
-        _current = "toy war";
-        RandomWar();
-
-        Console.WriteLine($"{_passed} checks passed, {_failed} failed");
-        return _failed;
+        RunPart18();
     }
 
     // Random worlds: nothing may throw, he may only follow options with a score, and fewer orders must stay unfinished.
@@ -592,6 +606,7 @@ internal static partial class Program
         ResetPart15();
         ResetPart16();
         ResetPart17();
+        ResetPart18();
         _keeper = new GoalKeeper(_sieges);
         ModSettings.KeepGoals = true;
         ModSettings.LoggingEnabled = true;

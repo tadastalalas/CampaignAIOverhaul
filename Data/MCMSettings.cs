@@ -105,6 +105,10 @@ internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(Texts.Ids.GroupLoveAndHatred, GroupOrder = 2)]
     public bool LoveAndHatred { get; set; } = ModConfiguration.LoveAndHatredDefault;
 
+    [SettingPropertyBool(Texts.Ids.FollowFaith, Order = 0, RequireRestart = false, HintText = Texts.Ids.FollowFaithHint)]
+    [SettingPropertyGroup(Texts.Ids.GroupFaith, GroupOrder = 3)]
+    public bool FollowFaith { get; set; } = ModConfiguration.FollowFaithDefault;
+
     // "Technical settings" is always the last group and "Logging for debugging" its last entry.
     [SettingPropertyBool(Texts.Ids.LoggingEnabled, Order = 0, RequireRestart = false, HintText = Texts.Ids.LoggingEnabledHint)]
     [SettingPropertyGroup(Texts.Ids.GroupTechnical, GroupOrder = TechnicalGroupOrder)]

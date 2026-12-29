@@ -118,5 +118,16 @@
 		<string id="CAI_Nf5kTq8" text="Sono in viaggio per unirmi all'armata di {LORD}." />
 		<string id="CAI_x7RwJb3" text="Sono in viaggio per unirmi alla vostra armata." />
 		<string id="CAI_Vq3nRb7" text="Motivo: vendetta contro il clan {CLAN} per un parente ucciso." />
+		<string id="CAI_Fv8tRq3" text="Fede (Faiths of Calradia)" />
+		<string id="CAI_h6WzLk9" text="I lord seguono la loro fede" />
+		<string id="CAI_Ps2nXd7" text="Funziona solo con la mod Faiths of Calradia. I lord praticanti e devoti vogliono riprendersi le città sante perdute della loro fede, e il loro sovrano pensa a queste città quando sceglie il nemico principale. Inseguono i nemici che portano con sé una reliquia della loro fede, anche te. Saccheggiano meno i villaggi della propria fede e di più quelli di una fede ostile, e aiutano una città santa assediata anche quando non amano il loro sovrano. In tempi calmi fanno un pellegrinaggio una volta a stagione e passano i giorni sacri in una città santa. I gruppi del tuo clan non sono interessati. [Predefinito: abilitato]" />
+		<string id="CAI_Yb4JmG1" text="Motivo: {PLACE} è un luogo sacro della loro fede." />
+		<string id="CAI_q9KcTv5" text="Motivo: {LORD} porta con sé una reliquia della loro fede." />
+		<string id="CAI_Hx3RfW8" text="Motivo: la reliquia a {PLACE}." />
+		<string id="CAI_z7NpEa2" text="Motivo: la gente di questo villaggio segue una fede ostile." />
+		<string id="CAI_Cu5VsM6" text="Motivo: un pellegrinaggio a {PLACE}." />
+		<string id="CAI_k1DyQj4" text="Motivo: il giorno sacro a {PLACE}." />
+		<string id="CAI_Rn8HbZ7" text="Sono in pellegrinaggio. {PLACE} è un luogo sacro della mia fede." />
+		<string id="CAI_e4LgUw9" text="Voglio passare il giorno sacro a {PLACE}." />
 	</strings>
 </base>

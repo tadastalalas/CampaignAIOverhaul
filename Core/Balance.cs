@@ -419,6 +419,35 @@ internal static class Balance
         internal const float Days = 21f;
     }
 
+    // The faith of lords in the mod Faiths of Calradia. Only the practising and the devout care.
+    internal static class Faith
+    {
+        // Siege score of a town that is holy to their faith while its owner has another one. That mod itself doubles the score of a town
+        // with a relic of another faith, and has nothing for this one.
+        internal const float HolyTownFactor = 1.5f;
+        internal const float DevoutHolyTownFactor = 1.75f;
+
+        // Points of an enemy for each such town, by the faith of the ruler. Together with the towns and castles of our culture they are limited.
+        internal const float HolyTownPoints = 1f;
+
+        // Chase score of an enemy who carries a relic of their faith. Like revenge.
+        internal const float RelicChaseFactor = 1.3f;
+
+        // Wish to raid a village where most people share their faith, or one that is hostile to it.
+        internal const float OwnVillageFactor = 0.5f;
+        internal const float HostileVillageFactor = 1.3f;
+
+        // From this distance to the home of a lord on a visit is a pilgrimage, in map units (pilgrim_distance in that mod).
+        internal const float PilgrimageDistance = 120f;
+
+        // How far away he may be when he sets out, in hours of march. Nearly a day of march per 80 map units.
+        internal const float PilgrimageWayHours = 72f;
+
+        // Lords think of a holy day this many days before it. As many as this meet in one town.
+        internal const int HolyDayDaysAhead = 4;
+        internal const int HolyDayLords = 6;
+    }
+
     // Raided villages.
     internal static class Raids
     {

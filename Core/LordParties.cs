@@ -72,11 +72,11 @@ internal static class LordParties
         lord.MapFaction?.Leader is { } ruler && ruler != lord && Relations.Between(lord, ruler) <= Balance.Realm.UnhappyRelation;
 
     // Unhappy lords do not ride to a besieged place of another clan. With Bellum Civile, where many lords are at odds with their ruler, they
-    // only refuse an owner they dislike as well. Someone dear inside brings them anyway. Nobody helps an owner he hates (Hearts).
+    // only refuse an owner they dislike as well. Someone dear inside or a town that is holy to them brings them anyway. Nobody helps an owner he hates (Hearts).
     internal static bool RefusesToHelp(Hero lord, Settlement place)
     {
         if (Hearts.StaysAwayFrom(lord, place)) return true;
-        if (PoliticalAims.CountsAsOwn(lord, place) || !IsUnhappy(lord) || Hearts.HasSomeoneDearIn(lord, place)) return false;
+        if (PoliticalAims.CountsAsOwn(lord, place) || !IsUnhappy(lord) || Hearts.HasSomeoneDearIn(lord, place) || Devotions.IsHolyTo(lord, place)) return false;
         return !BellumApi.IsPresent || (place.OwnerClan?.Leader is { } owner && Relations.Between(lord, owner) <= Balance.Realm.UnhappyRelation);
     }
 }

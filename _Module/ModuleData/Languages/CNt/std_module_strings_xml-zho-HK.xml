@@ -118,5 +118,16 @@
 		<string id="CAI_Nf5kTq8" text="我正趕去加入{LORD}的軍團。" />
 		<string id="CAI_x7RwJb3" text="我正趕去加入你的軍團。" />
 		<string id="CAI_Vq3nRb7" text="原因：為被殺的親人向{CLAN}家族復仇。" />
+		<string id="CAI_Fv8tRq3" text="信仰（Faiths of Calradia）" />
+		<string id="CAI_h6WzLk9" text="領主遵從自己的信仰" />
+		<string id="CAI_Ps2nXd7" text="僅在使用模組Faiths of Calradia時有效。遵行信仰和虔誠的領主想奪回自己信仰失去的聖城，他們的統治者在選擇主要敵人時也會考慮這些聖城。他們會追擊攜帶其信仰聖物的敵人，你也不例外。他們較少劫掠同信仰的村莊，更多劫掠敵對信仰的村莊，並且即使不喜歡自己的統治者，也會援助被圍攻的聖城。平靜時期，他們每季朝聖一次，並在聖城度過聖日。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_Yb4JmG1" text="原因：{PLACE}是其信仰的聖地。" />
+		<string id="CAI_q9KcTv5" text="原因：{LORD}攜帶著其信仰的聖物。" />
+		<string id="CAI_Hx3RfW8" text="原因：{PLACE}的聖物。" />
+		<string id="CAI_z7NpEa2" text="原因：這個村莊的人信奉敵對的信仰。" />
+		<string id="CAI_Cu5VsM6" text="原因：前往{PLACE}朝聖。" />
+		<string id="CAI_k1DyQj4" text="原因：{PLACE}的聖日。" />
+		<string id="CAI_Rn8HbZ7" text="我正在朝聖。{PLACE}是我信仰的聖地。" />
+		<string id="CAI_e4LgUw9" text="我想在{PLACE}度過聖日。" />
 	</strings>
 </base>

@@ -21,6 +21,8 @@ internal enum TalkTopic
     OwnVillage,
     Patrol,
     Tournament,
+    Pilgrimage,
+    HolyDay,
     VisitsYou,
     VisitsLord,
     Rest,
