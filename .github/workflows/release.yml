@@ -1,127 +1,15 @@
-# Builds the mod after every push and attaches the finished zip to the run.
-# When the version in the csproj is newer than the one on Nexus, it is published there: file, version, changelog and description.
-# The released commit then gets the tag v<version>.
+# Builds the mod after every push. A version higher than the one on Nexus is published there.
+# How it works: https://github.com/tadastalalas/BannerlordModRelease
 name: Build and release
 
 on:
   push:
     branches: [main]
 
-permissions:
-  contents: read
-
-# Never two at once, or both would upload the same version.
-concurrency:
-  group: release
-
-env:
-  GAME_VERSION: 1.5.7
-  NEXUS_FILE_ID: '8711427'
-
 jobs:
-  build:
-    runs-on: windows-latest
-    timeout-minutes: 15
-    outputs:
-      version: ${{ steps.zip.outputs.version }}
-      uploaded: ${{ steps.upload.outcome == 'success' }}
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 11.0.x
-
-      # The build SDK reads the game version from a file one folder above the project, and copies the finished module into the game
-      # folder. Here an empty folder stands in for the game; the game's own files come from NuGet.
-      - name: Prepare
-        shell: pwsh
-        run: |
-          Set-Content -Path ..\supported-game-versions.txt -Value "v$env:GAME_VERSION" -NoNewline
-          $game = Join-Path $env:RUNNER_TEMP 'game'
-          New-Item -ItemType Directory -Path $game | Out-Null
-          "BANNERLORD_GAME_DIR=$game" >> $env:GITHUB_ENV
-
-      - name: Build
-        shell: pwsh
-        run: dotnet build -c Release
-
-      - name: Check and zip
-        id: zip
-        shell: pwsh
-        run: |
-          $id = (dotnet msbuild -getProperty:ModuleId).Trim()
-          $version = (dotnet msbuild -getProperty:Version).Trim()
-          $url = (dotnet msbuild -getProperty:ModuleUrl).Trim()
-          $module = Join-Path $env:BANNERLORD_GAME_DIR "Modules\$id"
-
-          foreach ($bin in 'Win64_Shipping_Client', 'Gaming.Desktop.x64_Shipping_Client') {
-            $dll = Join-Path $module "bin\$bin\$id.dll"
-            if (-not (Test-Path $dll)) { throw "Missing: $dll" }
-          }
-
-          [xml]$xml = Get-Content (Join-Path $module 'SubModule.xml') -Raw
-          $shown = $xml.Module.Version.value
-          if ($shown -ne "v$version") { throw "SubModule.xml says $shown, the csproj says $version" }
-
-          $zip = Join-Path $env:RUNNER_TEMP "$id-$version.zip"
-          Compress-Archive -Path $module -DestinationPath $zip
-          "path=$zip", "name=$id", "version=$version", "url=$url" >> $env:GITHUB_OUTPUT
-
-      - uses: actions/upload-artifact@v7
-        with:
-          path: ${{ steps.zip.outputs.path }}
-          archive: false
-          if-no-files-found: error
-
-      - name: Is it new on Nexus?
-        id: nexus
-        shell: pwsh
-        env:
-          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
-          VERSION: ${{ steps.zip.outputs.version }}
-          PAGE_URL: ${{ steps.zip.outputs.url }}
-        run: .github\scripts\Update-NexusPage.ps1 -Step Check -Version $env:VERSION -PageUrl $env:PAGE_URL -FileId $env:NEXUS_FILE_ID
-
-      # v1.0.0-beta.11, fixed to its commit: it gets the key, so no newer code runs here unseen.
-      - name: Upload to Nexus
-        id: upload
-        if: steps.nexus.outputs.upload == 'true'
-        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2
-        with:
-          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
-          file_id: ${{ env.NEXUS_FILE_ID }}
-          filename: ${{ steps.zip.outputs.path }}
-          display_name: ${{ steps.zip.outputs.name }}
-          version: ${{ steps.zip.outputs.version }}
-          # At most 255 characters.
-          description: |
-            Supported game versions: ${{ env.GAME_VERSION }}.
-            [url=https://discord.gg/NwS7yQgxvu][img]https://i.ibb.co/bjs1yXMr/D.png[/img][/url]
-          archive_existing_version: true
-          update_mod_version: true
-
-      - name: Changelog and description on Nexus
-        shell: pwsh
-        env:
-          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
-          VERSION: ${{ steps.zip.outputs.version }}
-          PAGE_URL: ${{ steps.zip.outputs.url }}
-          UPLOADED: ${{ steps.nexus.outputs.upload }}
-        run: .github\scripts\Update-NexusPage.ps1 -Step Page -Version $env:VERSION -PageUrl $env:PAGE_URL -Uploaded:($env:UPLOADED -eq 'true')
-
-  # Also when only the changelog or the description failed: the file is out by then.
-  # A job of its own, so nothing that runs in the build may write to this repository.
-  tag:
-    needs: build
-    if: ${{ !cancelled() && needs.build.outputs.uploaded == 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+  release:
+    uses: tadastalalas/BannerlordModRelease/.github/workflows/release.yml@main
     permissions:
       contents: write
-    steps:
-      - name: Tag the released commit
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: v${{ needs.build.outputs.version }}
-        run: gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"
+    secrets:
+      NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
