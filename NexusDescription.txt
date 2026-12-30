@@ -15,6 +15,12 @@
 [color=#ea9999]   A realm with three enemies has no main one. It attacks here today and there tomorrow.[/color]
 [color=#e06666]   A lord's king or his own brother is captured? He rides on as if nothing had happened.[/color]
 [color=#ea9999]   A lord loses his whole army, and soon he is back in the fields with a full party, elite troops among them.[/color]
+[color=#e06666]   A town is besieged? Every lord counts only himself and those who are already on their way. So everybody waits for somebody else.[/color]
+[color=#ea9999]   An army marches for days to take a castle. A few more men ride into it, and the army turns around. A day later it sets out for the same castle again.[/color]
+[color=#e06666]   A siege has lasted for six days? From then on the walls count against the men inside: the better the walls, the sooner the enemy storms.[/color]
+[color=#ea9999]   You are inside a besieged castle? The enemy counts everybody in there as half a man, only because of you.[/color]
+[color=#e06666]   You ride with more men than a lord nearby? He attacks nobody any more, even when you are his friend. And if you have fewer men, he counts every friend around him before a fight, only not you.[/color]
+[color=#ea9999]   Bandits who are afraid of a town run back and forth right in front of its gate, for days.[/color]
 
 [color=#93c47d][size=4]   This mod changes all of that.[/size][/color]
 
