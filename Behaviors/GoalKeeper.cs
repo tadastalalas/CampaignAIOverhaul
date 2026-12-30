@@ -134,6 +134,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
             EndCalmDay();
             _chases.EndDay();
             EndHuntDay();
+            TargetLog.EndDay();
             InfluenceLog.EndDay();
         }
         catch (Exception ex)

@@ -62,8 +62,9 @@ internal static class BreakInRules
     internal static float Odds(float inside, float wallAdvantage, float wallPower, float besiegers) =>
         besiegers > 0f ? inside * (float)Math.Pow(wallAdvantage, wallPower) / besiegers : float.MaxValue;
 
+    // Never under 0, there the walls count for nothing. The game itself goes on, our patch stops it there, too (Patches\BesiegerCampPatch.cs).
     internal static float WallPower(float siegeHours) =>
-        Balance.BreakIn.WallPower - Math.Max(0f, siegeHours - Balance.BreakIn.FullPowerHours) * Balance.BreakIn.PowerLossPerHour;
+        Math.Max(0f, Balance.BreakIn.WallPower - Math.Max(0f, siegeHours - Balance.BreakIn.FullPowerHours) * Balance.BreakIn.PowerLossPerHour);
 
     // As the game sees it now: without a ram, and without a tower, the walls count more.
     internal static float WallPowerToday(float siegeHours, in SiegeWorks works)

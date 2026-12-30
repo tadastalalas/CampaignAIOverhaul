@@ -21,6 +21,7 @@ internal sealed partial class GoalKeeper
         _isChaseNoted = false;
         Decide(party, options);
         if (_isChaseNoted) _chases.NoteChoice(party, options, IndexOfBest(options.AIBehaviorScores));
+        if (ModSettings.LoggingEnabled) TargetLog.EndDecision(party, options.AIBehaviorScores, IndexOfBest(options.AIBehaviorScores));
     }
 
     private void ConsiderPersonalEnemies(MobileParty party, PartyThinkParams options)

@@ -11,13 +11,22 @@ internal readonly struct ReliefOutlook
     // He himself, with his army.
     internal float Own { get; init; }
 
-    // The others who are in the place already. They fight when the garrison comes out or the walls are stormed.
+    // The others who are in the place already. They fight only when the walls are stormed or the garrison comes out.
     internal float Inside { get; init; }
     internal int LordsInside { get; init; }
+
+    // Without the militia: it never comes out.
+    internal float Garrison { get; init; }
+
+    // Somebody inside can order the men out: there is a garrison, and it is not the player who leads the defense. He decides that himself.
+    internal bool ComesOut { get; init; }
 
     // The others who are already heading there and will arrive in time, with some slack.
     internal float OnTheirWay { get; init; }
     internal int LordsOnTheirWay { get; init; }
+
+    // You, close to the place and free to fight. Everybody sees you there. Part of OnTheirWay.
+    internal float PlayerNear { get; init; }
 
     // Also heading there, but nobody counts on them. Only for the log.
     internal float TooLate { get; init; }
@@ -33,7 +42,16 @@ internal readonly struct ReliefOutlook
     // He himself can be there in time.
     internal bool IsInTime { get; init; }
 
-    internal float Together => Own + Inside + OnTheirWay + CouldCome;
+    internal float Outside => Own + OnTheirWay + CouldCome;
+
+    // What everybody together is worth, in men outside. Compared with ExpectedBesiegers.
+    internal float Together => ReliefRules.WorthOf(Outside, Sally, Besiegers, ExpectedBesiegers);
+
+    // The same without him and those who still have to be called, and without you: perhaps you do not even know of the siege, so nobody
+    // stays away because of you.
+    internal float Ready => ReliefRules.WorthOf(OnTheirWay - PlayerNear, Sally, Besiegers, ExpectedBesiegers);
+
+    internal float Sally => ComesOut ? Inside + Garrison : 0f;
 
     internal float Ratio => ExpectedBesiegers > 0f ? Together / ExpectedBesiegers : 0f;
 }

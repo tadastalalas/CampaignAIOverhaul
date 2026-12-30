@@ -216,10 +216,11 @@ internal static partial class Program
             foreach (MobileParty lord in inside) lord.Ai.DoNotMakeNewDecisions = true; // nobody counts on them while they are somewhere else
             waiting.Food = 0f; // he does not come by himself
             inside[0].CurrentSettlement = x;
-            Besiege(x, Lord(Them), Lord(Them)); // 208 are needed
-            Logged("X (Us) besieged by Lord (Them) with 200 | 1 could come with 100 = x1.25 of the 160 expected, 1 inside with 100 | siege score x1.00");
+            GarrisonOf(x, 150);
+            Besiege(x, Lord(Them), Lord(Them)); // 208 are needed outside, or 433 with those inside
+            Logged("X (Us) besieged by Lord (Them) with 200 | 1 could come with 100 = x1.05 of the 160 expected, 1 inside with 100, garrison 150, coming out needs 400 | siege score x1.00");
             Wait(1);
-            True(!Reliefs.CallsFor(near, x, 100f, out _), "200 are too few");
+            True(!Reliefs.CallsFor(near, x, 100f, out _), "350 are too few");
             Enter(2);
             True(Reliefs.CallsFor(near, x, 100f, out ReliefOutlook seen), "two inside and he: he goes");
             Equal(2, seen.LordsInside, "lords inside");
@@ -230,7 +231,7 @@ internal static partial class Program
             Near(200f, Reliefs.OutlookFor(x, near, 100f).Inside, "inside, not on their way");
             Near(0f, Reliefs.OutlookFor(x, near, 100f).OnTheirWay + 0f * score - 0f, "one is somewhere else, but his order counts only from outside");
             Enter(3);
-            True(!Reliefs.CallsFor(near, x, 100f, out _), "300 inside are enough, nobody else is called");
+            True(!Reliefs.CallsFor(near, x, 100f, out _), "450 inside are enough to come out, nobody else is called");
 
             Enter(1);
             near.IsActive = inside[1].IsActive = inside[2].IsActive = false;
@@ -249,18 +250,65 @@ internal static partial class Program
         {
             Settlement x = Fort("X", Us);
             for (int i = 0; i < 3; i++) At(0f).CurrentSettlement = x;
-            Besiege(x, Lord(Them), Lord(Them), Lord(Them), Lord(Them), Lord(Them)); // 520 are needed
-            Logged("with 500 | 0 could come with 0 = x0.75 of the 400 expected, 3 inside with 300 | siege score x1.00");
+            GarrisonOf(x, 500);
+            Besiege(x, Lord(Them), Lord(Them), Lord(Them), Lord(Them), Lord(Them)); // 520 are needed outside, or 1083 with those inside
+            Logged("with 500 | 0 could come with 0 = x0.96 of the 400 expected, 3 inside with 300, garrison 500, coming out needs 1000 | siege score x1.00");
             MobileParty near = At(10f), leader = Gathering(20f, arrived: 1);
             Wait(1);
-            True(Reliefs.CallsFor(near, x, 100f, out ReliefOutlook seen) && seen.CouldCome == 200f, "300 inside, 200 with the army and he");
+            True(Reliefs.CallsFor(near, x, 100f, out ReliefOutlook seen) && seen.CouldCome == 200f, "800 inside, 200 with the army and he");
             True(Reliefs.CallsFor(leader, x, 200f, out _), "the leader comes, too");
 
             Settlement y = Fort("Y", Us);
             for (int i = 0; i < 3; i++) At(0f).CurrentSettlement = y;
             foreach (MobileParty lord in new[] { near, leader }) lord.IsActive = false;
             Besiege(y, Lord(Them));
-            Logged("with 100 | 0 could come with 0 = x3.75 of the 80 expected, 3 inside with 300 | siege score x1.00");
+            Logged("with 100 | 0 could come with 0 = x0.00 of the 80 expected, 3 inside with 300 | siege score x1.00"); // without a garrison nobody comes out
+        });
+
+        Run("help: an army that is stuck inside does not keep others away", () =>
+        {
+            // The report of a player: 900 besiege 1200 lords and 400 garrison, he is one of them, and 1100 march past.
+            Settlement x = Fort("X", Us);
+            MobileParty stuck = Big(At(0f), 1200), besieger = Big(Lord(Them), 900), single = At(10f);
+            GarrisonOf(x, 400);
+            stuck.CurrentSettlement = x;
+            Hero.MainHero.PartyBelongedTo = MobileParty.MainParty = new MobileParty { CurrentSettlement = x };
+            Besiege(x, besieger);
+            True(!Reliefs.CallsFor(single, x, 100f, out _), "with 100 he changes nothing");
+            MobileParty army = Big(At(10f), 1100);
+            Wait(1);
+            True(Reliefs.CallsFor(army, x, 1100f, out ReliefOutlook seen), "the army is called");
+            Near(768f, seen.Ready, "1600 of the 2000 it takes to come out are worth 768 outside, 936 are needed");
+            True(Reliefs.CallsFor(single, x, 100f, out _), "with the army he helps, too");
+            Set(army, AiBehavior.DefendSettlement, x, false);
+            True(!Reliefs.CallsFor(single, x, 100f, out _), "the army is on its way, that is enough");
+
+            SetMen(x.Town.GarrisonParty, 800);
+            army.IsActive = false;
+            Wait(1);
+            True(!Reliefs.CallsFor(single, x, 100f, out _), "2000 inside come out alone");
+            Campaign.Current.Models.EncounterModel.DefenseLeader = Hero.MainHero;
+            army.IsActive = true;
+            Set(army, AiBehavior.Hold, null, false);
+            Wait(1);
+            True(Reliefs.CallsFor(army, x, 1100f, out _), "the player leads the defense and decides himself, so nobody counts on it");
+            MobileParty.MainParty.CurrentSettlement = null;
+            True(!Reliefs.CallsFor(army, x, 1100f, out _), "he is gone, they come out again");
+        });
+
+        Run("help: when helpers are beaten on their way, others are called", () =>
+        {
+            Settlement x = Fort("X", Us);
+            Besiege(x, Big(Lord(Them), 500)); // 520 are needed
+            MobileParty[] six = Enumerable.Range(0, 6).Select(_ => At(15f)).ToArray(), others = Enumerable.Range(0, 5).Select(_ => At(20f)).ToArray();
+            foreach (MobileParty lord in six) Set(lord, AiBehavior.DefendSettlement, x, false);
+            Wait(1);
+            True(others.All(lord => !Reliefs.CallsFor(lord, x, 100f, out _)), "six are enough");
+            for (int i = 0; i < 5; i++) six[i].IsActive = false; // caught
+            SetMen(six[5], 40); // got away
+            True(others.All(lord => Reliefs.CallsFor(lord, x, 100f, out _)), "the others fill the gap in the same hour");
+            for (int i = 0; i < 4; i++) others[i].IsActive = false;
+            True(!Reliefs.CallsFor(others[4], x, 100f, out _), "too few are left");
         });
 
         Run("help: whoever waits at the walls gives up when the others come too late", () =>
@@ -610,6 +658,40 @@ internal static partial class Program
             Near(100f, Reliefs.HelpFor(place), "our one lord, in the same hour");
         });
 
+        Run("help: you count when you are close, never from afar", () =>
+        {
+            Settlement x = Fort("X", Us);
+            Besiege(x, ArmyOf(Lord(Them), Lord(Them))); // 200, needed 160 x 1.3 = 208
+            MobileParty lord = At(10f);
+            bool Calls() { Wait(1); return Reliefs.CallsFor(lord, x, 150f, out _); }
+            True(!Calls(), "150 are too few");
+
+            MobileParty you = MobileParty.MainParty = At(2f);
+            True(Calls(), "with you close by they are enough");
+            Near(100f, Reliefs.OutlookFor(x, lord, 150f).PlayerNear, "you");
+            Near(100f, Reliefs.OutlookFor(x, lord, 150f).UnseenByGame, "the game's score does not know it");
+
+            SetMen(you, 900);
+            Wait(1);
+            True(Reliefs.CallsFor(lord, x, 150f, out _), "you alone would be enough, but perhaps you do not know: he comes anyway");
+            SetMen(you, 100);
+            you.BesiegedSettlement = Fort("Y");
+            True(!Calls(), "you besiege another place");
+            you.BesiegedSettlement = null;
+            you.MapEvent = new MapEvent();
+            True(!Calls(), "you are in a battle");
+            you.MapEvent = null;
+            True(Calls(), "free again");
+
+            you.IsActive = false;
+            float help = Reliefs.HelpFor(Fort("Z", Us));
+            MobileParty.MainParty = At(5f);
+            MobileParty.MainParty.ActualClan = Clan.PlayerClan;
+            True(!Calls(), "5 hours away nobody counts on you");
+            Near(help, Reliefs.HelpFor(Fort("W", Us)), "attackers do not expect you either");
+            MobileParty.MainParty = null;
+        });
+
         Run("siege log: sieges against much help", () =>
         {
             Settlement x = Fort("X", Us), y = Fort("Y", Us);
@@ -690,6 +772,7 @@ internal static partial class Program
         Reliefs.Clear();
         WarPlans.Clear();
         Hero.MainHero = new Hero { Name = "You" };
+        Campaign.Current.Models.EncounterModel.DefenseLeader = null;
         Kingdom.All.Clear();
         Kingdom.All.AddRange(new[] { Us, Them, Allies });
         Us.Enemies.Clear();
@@ -715,6 +798,20 @@ internal static partial class Program
     }
 
     private const float PlaceDistance = 40f; // Settlement.Distance of the stub
+
+    // The one who can order the men out.
+    private static void GarrisonOf(Settlement place, int men)
+    {
+        place.Town.GarrisonParty = new MobileParty { IsLordParty = false, IsGarrison = true, MapFaction = place.MapFaction, CurrentSettlement = place, Aggressiveness = 0f };
+        SetMen(place.Town.GarrisonParty, men);
+        place.Parties.Add(place.Town.GarrisonParty);
+    }
+
+    private static MobileParty Big(MobileParty party, int men)
+    {
+        SetMen(party, men);
+        return party;
+    }
 
     private static ReliefOutlook Seen(Settlement place) => Reliefs.OutlookFor(place, null, 0f);
 

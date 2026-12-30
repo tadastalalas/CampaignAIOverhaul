@@ -414,6 +414,7 @@ internal static partial class Program
         RunPart16();
         RunPart17();
         RunPart18();
+        RunPart20();
         RunBandits();
     }
 
@@ -608,6 +609,7 @@ internal static partial class Program
         ResetPart16();
         ResetPart17();
         ResetPart18();
+        CampaignAIOverhaul.Diagnostics.TargetLog.Clear();
         _keeper = new GoalKeeper(_sieges);
         ModSettings.KeepGoals = true;
         ModSettings.LoggingEnabled = true;

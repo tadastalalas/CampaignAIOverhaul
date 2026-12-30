@@ -104,8 +104,8 @@ internal static class Hunts
         return strength;
     }
 
-    // Friends count when they are close to the enemy and free to join the battle, but never you: the game does not count on you either
-    // (DefaultMobilePartyAIModel). others = armies that go after the enemy already, wherever they are.
+    // Friends count when they are close to the enemy and free to join the battle, you like every other.
+    // others = armies that go after the enemy already, wherever they are.
     private static float StrengthAgainst(MobileParty army, MobileParty enemy, out float others)
     {
         others = 0f;
@@ -116,7 +116,6 @@ internal static class Hunts
             MobileParty party = parties[i].MobileParty;
             if (party == army || !party.IsActive || party.AttachedTo == army) continue;
             if (IsAfter(party, enemy)) others += LordParties.StrengthOf(party);
-            if (party.IsMainParty || party.AttachedTo is { IsMainParty: true }) continue;
             if (party.BesiegedSettlement != null || party.CurrentSettlement is { IsUnderSiege: true } || (party.MapEvent != null && party.MapEvent != enemy.MapEvent)) continue;
             if (party.Position.Distance(enemy.Position) <= radius) strength += party.Party.EstimatedStrength;
         }

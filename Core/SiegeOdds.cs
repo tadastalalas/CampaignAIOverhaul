@@ -40,11 +40,8 @@ internal static class SiegeOdds
             if (party.Aggressiveness > Balance.BreakIn.MinAggressiveness || party.IsMilitia || party.IsGarrison) strength += party.Party.CalculateCurrentStrength();
         }
 
-        return strength * InsideFactor(place);
+        return strength;
     }
-
-    // The game's own handicap for the player's battles.
-    internal static float InsideFactor(Settlement place) => MobileParty.MainParty?.CurrentSettlement == place ? Balance.BreakIn.PlayerInsideFactor : 1f;
 
     internal static float StrengthOfBesiegers(SiegeEvent siege)
     {

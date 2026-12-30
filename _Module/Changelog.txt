@@ -1,3 +1,25 @@
+CAI v1.5.7.6 :
+
+- Changed: enemies treat your places like those of every other lord.
+   In the unmodded game, besiegers count all defenders only half while you are inside, so they storm sooner. Not any more.
+   Your men and your army now count fully when enemies choose what to besiege.
+- Changed: in the open field, lords treat you like every other lord, too.
+   A lord no longer holds back from a fight only because you are close by with more men than he has.
+   Lords of your realm now count on you when you are near, and join fights they would have avoided.
+   Enemies who are on their way to help against you now count, and enemy lords no longer chase you more eagerly than others.
+   Caravans and villagers fear you as much as any other enemy, not more.
+   Nobody runs from you while your men have no morale left, and whoever chases you or runs from you no longer reacts faster.
+- Changed: when you besiege a place, enemy helpers join in as soon as the strongest of them attacks, as at every other siege.
+- Changed: when a town or castle of your realm is besieged and you are close by, about 3 hours of march, the lords count on you.
+   Nobody counts on you from afar.
+- Changed: besiegers no longer storm a town or castle with far more men inside only because the siege has lasted for days.
+- Fixed: armies turned back shortly before a siege, again and again, each time a few more enemies entered the place.
+   To set out, a lord still needs about twice the strength of the defenders. Once he is on his way or has called an army for it, 1.5 times is enough.
+   This belongs to the setting "Lords finish what they start".
+- Fixed: lords did not come to help a besieged town or castle when a big army was stuck inside.
+   Now they come until there are enough to beat the besiegers.
+   Lords who are too few to change anything stay away.
+
 CAI v1.5.7.5 :
 
 - Added the setting "Bandits run away properly" in the group "Goals" (on by default).

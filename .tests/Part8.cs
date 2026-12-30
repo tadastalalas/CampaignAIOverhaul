@@ -101,6 +101,8 @@ internal static partial class Program
             Near(2f / 1.57f, BreakInRules.WallAdvantage(1, true, default), "walls down");
             Near(0.8f, BreakInRules.WallPower(96f), "four days");
             Near(0.6f, BreakInRules.WallPower(106f), "ten hours more");
+            Near(0f, BreakInRules.WallPower(137f), "from hour 136 on walls count for nothing");
+            Near(0f, BreakInRules.WallPowerToday(200f, default), "but never against the defenders");
             Near(1.25f, BreakInRules.WallPowerToday(10f, default), "no ram, no tower");
             Near(1f, BreakInRules.WallPowerToday(10f, new SiegeWorks { HasRam = true }), "no tower");
             True(BreakInRules.Odds(100f, 3f, 0.8f, 0f) > 1000f, "nobody outside");
@@ -559,7 +561,7 @@ internal static partial class Program
             Equal(2, BreakIns.CaseOf(lord, place, BreakInTie.Owner).LordsAhead, "after loading");
         });
 
-        Run("break-in: the odds count the garrison, half of it with the player inside", () =>
+        Run("break-in: the odds count the garrison, with the player inside, too", () =>
         {
             Settlement place = Fort("Home", Us);
             Garrisoned(place, 100);
@@ -571,7 +573,7 @@ internal static partial class Program
             Near(400f, SiegeOdds.StrengthOfBesiegers(place.SiegeEvent), "besiegers");
             Logged("Home at the start: odds 0.63 with finished engines");
             MobileParty.MainParty = new MobileParty { CurrentSettlement = place };
-            Near(50f, SiegeOdds.StrengthInside(place), "with the player inside");
+            Near(100f, SiegeOdds.StrengthInside(place), "the same with the player inside");
             Near(3.18f, SiegeOdds.WallAdvantage(place), "walls");
             place.SiegeEvent.GetSiegeEventSide(BattleSideEnum.Attacker).SiegeEngines.Engines.AddRange(new[]
             {

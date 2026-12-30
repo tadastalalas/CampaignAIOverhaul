@@ -7,6 +7,7 @@ using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Party.PartyComponents;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.CampaignSystem.Siege;
+using TaleWorlds.Core;
 using TaleWorlds.Library;
 
 namespace CampaignAIOverhaul.Core;
@@ -39,9 +40,10 @@ internal static class Reliefs
     internal static ReliefOutlook OutlookFor(Settlement place, MobileParty? lord, float ownStrength, bool isGlance = false)
     {
         float hoursLeft = HoursLeft(place.SiegeEvent, isGlance), hoursOnTheWay = hoursLeft + Balance.Relief.SlackHours;
-        float inside = 0f, insideUnseen = 0f, onTheirWay = 0f, tooLate = 0f, couldCome = 0f;
+        float inside = 0f, unseen = 0f, onTheirWay = 0f, tooLate = 0f, couldCome = 0f, playerNear = 0f;
         int lordsInside = 0, lordsOnTheirWay = 0, lordsTooLate = 0, lordsWhoCouldCome = 0;
-        bool isInTime = false;
+        bool isInTime = false, comesOut = ComesOut(place);
+        float garrison = place.Town?.GarrisonParty?.Party.EstimatedStrength ?? 0f;
         Hopes.Clear();
         List<(MobileParty Party, float Hours)> ways = WaysTo(place, isGlance ? Glances : Musters);
         for (int i = 0; i < ways.Count; i++)
@@ -61,8 +63,12 @@ internal static class Reliefs
                 // The game's score counts him only when he still has the order that brought him.
                 float strength = LordParties.StrengthOf(party);
                 inside += strength;
-                if (!IsHeadingTo(party, place)) insideUnseen += strength;
+                if (!IsHeadingTo(party, place)) unseen += strength;
                 lordsInside++;
+            }
+            else if (party.IsMainParty)
+            {
+                if (hours <= Balance.Relief.NearHours && IsFreeToFight(party)) playerNear = LordParties.StrengthOf(party);
             }
             else if (BreakIns.IsOnHisWay(party, place))
             {
@@ -90,12 +96,17 @@ internal static class Reliefs
             }
         }
 
+        // The game's own score leaves you out: you have no order to defend the place.
+        onTheirWay += playerNear;
+        unseen += playerNear;
+
         // The leader of an army that still gathers only comes when he is called, never by the game's own choice. If he wants to see more
         // men than there are, nobody can count on him.
         float besiegers = StrengthOfBesiegers(place.SiegeEvent), expected = ReliefRules.ExpectedBesiegers(besiegers);
         for (int i = 0; i < Hopes.Count; i++)
         {
-            if (ownStrength + inside + onTheirWay + couldCome >= expected * NeededRatio(Hopes[i].Leader, place)) continue;
+            float together = ReliefRules.WorthOf(ownStrength + onTheirWay + couldCome, comesOut ? inside + garrison : 0f, besiegers, expected);
+            if (together >= expected * NeededRatio(Hopes[i].Leader, place)) continue;
             couldCome -= Hopes[i].Strength;
             lordsWhoCouldCome--;
         }
@@ -107,9 +118,12 @@ internal static class Reliefs
             Own = ownStrength,
             Inside = inside,
             LordsInside = lordsInside,
-            UnseenByGame = insideUnseen + couldCome,
+            Garrison = garrison,
+            ComesOut = comesOut,
+            UnseenByGame = unseen + couldCome,
             OnTheirWay = onTheirWay,
             LordsOnTheirWay = lordsOnTheirWay,
+            PlayerNear = playerNear,
             TooLate = tooLate,
             LordsTooLate = lordsTooLate,
             CouldCome = couldCome,
@@ -117,6 +131,11 @@ internal static class Reliefs
             IsInTime = isInTime,
         };
     }
+
+    // The game leaves the decision to the player when he leads the defense, and nobody comes out without a garrison (SallyOutsCampaignBehavior).
+    private static bool ComesOut(Settlement place) =>
+        place.Town?.GarrisonParty != null
+        && (Hero.MainHero.CurrentSettlement != place || Campaign.Current.Models.EncounterModel.GetLeaderOfSiegeEvent(place.SiegeEvent, BattleSideEnum.Defender) != Hero.MainHero);
 
     // Does this lord go there, because all together can save the place? Only for places under siege. isGlance: for the tooltip.
     internal static bool CallsFor(MobileParty lord, Settlement place, float ownStrength, out ReliefOutlook outlook, bool isGlance = false)
@@ -234,6 +253,10 @@ internal static class Reliefs
         while (siege.BesiegerCamp.GetNextInvolvedPartyForEventType(ref index) is { } party) strength += party.EstimatedStrength;
         return strength;
     }
+
+    // Not behind the walls of another siege, not at his own, not in a battle.
+    private static bool IsFreeToFight(MobileParty party) =>
+        party.MapEvent == null && party.BesiegedSettlement == null && party.CurrentSettlement is not { IsUnderSiege: true } && !party.ShouldBeIgnored;
 
     // Free to go there now, and willing to.
     private static bool CanLeaveFor(MobileParty party, Settlement place) =>

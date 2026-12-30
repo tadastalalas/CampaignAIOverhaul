@@ -563,6 +563,10 @@ namespace TaleWorlds.CampaignSystem.ComponentInterfaces
     public class EncounterModel
     {
         public float GetEncounterJoiningRadius => 3f;
+
+        // Only for the test: who leads the defense.
+        public Hero DefenseLeader;
+        public Hero GetLeaderOfSiegeEvent(Siege.SiegeEvent siegeEvent, Core.BattleSideEnum side) => DefenseLeader;
         public float NeededMaximumLandDistanceForEncounteringMobileParty = 0.5f, NeededMaximumNavalDistanceForEncounteringMobileParty = 0f;
     }
 

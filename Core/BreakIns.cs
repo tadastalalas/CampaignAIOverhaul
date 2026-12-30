@@ -79,9 +79,9 @@ internal static class BreakIns
         SiegeEvent siege = place.SiegeEvent;
         Hero hero = lord.LeaderHero;
         int losses = LossesOf(lord, siege);
-        float factor = SiegeOdds.InsideFactor(place), besiegers = SiegeOdds.StrengthOfBesiegers(siege);
-        float without = SiegeOdds.StrengthInside(place) + factor * StrengthAhead(lord, place, tie, out int ahead);
-        float with = without + factor * StrengthInside(lord, losses);
+        float besiegers = SiegeOdds.StrengthOfBesiegers(siege);
+        float without = SiegeOdds.StrengthInside(place) + StrengthAhead(lord, place, tie, out int ahead);
+        float with = without + StrengthInside(lord, losses);
         float age = siege.SiegeStartTime.ElapsedHoursUntilNow, ride = Reliefs.HoursTo(lord, place), arrival = age + ride;
         return new BreakInCase
         {

@@ -38,7 +38,7 @@ internal sealed class SiegeLog
         Settlement place = siege.BesiegedSettlement;
         MobileParty? leader = siege.BesiegerCamp.LeaderParty;
         _sieges[place] = new Record { StartHour = hour };
-        float factor = ReliefRules.SiegeScoreFactor(outlook.Together - outlook.Inside, outlook.Besiegers); // attackers count those inside as defenders
+        float factor = ReliefRules.SiegeScoreFactor(outlook.Outside - outlook.PlayerNear, outlook.Besiegers); // as the attackers see it: those inside are defenders, and nobody knows what you will do
         _started++;
         if (factor <= MuchHelpFactor) _startedAgainstMuchHelp++;
         CaiLog.Debug($"[siege] {place.Name} ({place.MapFaction?.Name}) besieged by {leader?.LeaderHero?.Name} ({leader?.MapFaction?.Name}) with {outlook.Besiegers:0} | {outlook.LordsWhoCouldCome} could come with {outlook.CouldCome:0} = x{outlook.Ratio:0.00} of the {outlook.ExpectedBesiegers:0} expected{InsideText(outlook)} | siege score x{factor:0.00}{BellumLog.FactorText(leader, place, isSiege: true)}");
@@ -103,7 +103,12 @@ internal sealed class SiegeLog
         CaiLog.Debug($"[siege] {lord.LeaderHero?.Name} sets out to help {place.Name} with {outlook.Own:0}, {hoursAway:0} h away, {after:0} h after its start | {outlook.LordsOnTheirWay} on their way with {outlook.OnTheirWay:0}, {outlook.LordsWhoCouldCome} could come with {outlook.CouldCome:0}, besiegers {outlook.Besiegers:0} = x{outlook.Ratio:0.00} of the {outlook.ExpectedBesiegers:0} expected{InsideText(outlook)}{(outlook.LordsTooLate > 0 ? $", {outlook.LordsTooLate} too late with {outlook.TooLate:0}" : "")}");
     }
 
-    private static string InsideText(in ReliefOutlook outlook) => outlook.LordsInside > 0 ? $", {outlook.LordsInside} inside with {outlook.Inside:0}" : "";
+    // Who is inside counts only when everybody together is strong enough to come out.
+    private static string InsideText(in ReliefOutlook outlook) =>
+        (outlook.PlayerNear > 0f ? $", you are close by with {outlook.PlayerNear:0}" : "")
+        + (outlook.LordsInside > 0 ? $", {outlook.LordsInside} inside with {outlook.Inside:0}" : "")
+        + (outlook.Garrison > 0f ? $", garrison {outlook.Garrison:0}" : "")
+        + (outlook.Sally > 0f ? $", coming out needs {outlook.Besiegers * Balance.Relief.SallyRatio:0}" : "");
 
     internal void AddTurnBack(MobileParty leader, Settlement target, Settlement place)
     {

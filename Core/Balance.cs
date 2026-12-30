@@ -26,6 +26,13 @@ internal static class Balance
         // The kept option gets the best score * factor, at least the best score + margin, so the game picks it.
         internal const float WinningScoreFactor = 1.01f;
         internal const float WinningScoreMargin = 0.01f;
+
+        // The game's own limit for a new siege (DefaultTargetScoreCalculatingModel): this many times the defenders with walls and reserve.
+        internal const float SetOutRatio = 2f;
+
+        // Who has already set out goes on with this many times. Lords ride in and out of a castle all the time, and he would turn back
+        // at every visitor. Once a siege has begun, the game does not ask any more.
+        internal const float KeepGoingRatio = 1.5f;
     }
 
     // Securing a new town or castle.
@@ -90,6 +97,9 @@ internal static class Balance
         // slower than an average lord. Nobody sets out who would be late.
         internal const float SlackHours = 12f;
 
+        // Nobody knows where you are going. So you count only when you are this close to the besieged place, in hours of march.
+        internal const float NearHours = 3f;
+
         // After a capture the game switches the AI of the leader off for this long (KingdomManager.SiegeCompleted).
         internal const float RestHours = 10f;
 
@@ -102,6 +112,10 @@ internal static class Balance
 
         // The game lets those who arrive attack only with this many times the strength (MobilePartyAi).
         internal const float AttackRatio = 1.2f;
+
+        // The men inside come out by themselves only when they and those outside have this many times the besiegers' strength
+        // (SallyOutsCampaignBehavior).
+        internal const float SallyRatio = 2f;
 
         // An army at the walls stays when the place it besieges is worth more than this many times the one that needs help
         // (changed by the leader's character).
@@ -184,8 +198,7 @@ internal static class Balance
         internal const float MaxLossShare = 0.24f;
         internal const float LossPower = 0.25f;
 
-        // The game counts all defenders half while the player is inside, and leaves out parties that do not fight.
-        internal const float PlayerInsideFactor = 0.5f;
+        // The game leaves out parties that do not fight.
         internal const float MinAggressiveness = 0.01f;
 
         // The advantage of the walls counts with this power, and after the first days a little less every hour (game).

@@ -1,4 +1,5 @@
 ﻿using System;
+using CampaignAIOverhaul.Behaviors;
 using CampaignAIOverhaul.Core;
 using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
@@ -8,6 +9,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 
 namespace CampaignAIOverhaul.Models;
 
+// CAI-FEATURE: Lords finish what they start: no turning back from a siege when a few more men enter the place | gate: setting:KeepGoals | Wrapper: the game's own siege score, asked again with a lower limit
 // CAI-FEATURE: Lords secure what they capture: fewer sieges of places they could not hold | gate: setting:SecureCastles | Wrapper: lowers the siege score by the garrison the attackers could leave behind
 // CAI-FEATURE: Lords help besieged places: they go when all together are enough | gate: setting:HelpBesieged | Wrapper: the game's own defense score, asked again with the men of everybody who could come
 // CAI-FEATURE: Lords help besieged places: attackers expect that help | gate: setting:HelpBesieged | Wrapper: lowers the siege score by the men who could come to help
@@ -62,9 +64,17 @@ internal sealed class CaiTargetScoreCalculatingModel : TargetScoreCalculatingMod
     public override float GetTargetScoreForFaction(Settlement targetSettlement, Army.ArmyTypes missionType, MobileParty mobileParty, float ourStrength)
     {
         float score = BaseModel.GetTargetScoreForFaction(targetSettlement, missionType, mobileParty, ourStrength);
-        if (score <= 0f || _isBroken || LordParties.IsOfPlayerClan(mobileParty)) return score;
+        if (_isBroken || LordParties.IsOfPlayerClan(mobileParty)) return score;
+
         try
         {
+            if (score <= 0f && missionType == Army.ArmyTypes.Besieger) score = KeepGoingScore(targetSettlement, mobileParty, ourStrength);
+            if (score <= 0f)
+            {
+                if (missionType == Army.ArmyTypes.Besieger && ModSettings.LoggingEnabled) NoteTooStrong(targetSettlement, mobileParty, ourStrength);
+                return score;
+            }
+
             return missionType switch
             {
                 Army.ArmyTypes.Besieger => SiegeScore(targetSettlement, mobileParty, ourStrength, score),
@@ -86,19 +96,45 @@ internal sealed class CaiTargetScoreCalculatingModel : TargetScoreCalculatingMod
         CaiLog.Error("The scores of sieges, raids and help are no longer changed in this session.", ex);
     }
 
+    // The game says no. If only his strength is in the way and he has set out for this place already, a lower limit counts.
+    // Still 0 = even that is too much, or the game has another reason.
+    private float KeepGoingScore(Settlement place, MobileParty attackers, float strength)
+    {
+        if (!ModSettings.KeepGoals || place.SiegeEvent != null || GoalKeeper.Current?.HasSetOutToBesiege(attackers, place) != true) return 0f;
+
+        const float Allowance = Balance.Goals.SetOutRatio / Balance.Goals.KeepGoingRatio;
+        float score = BaseModel.GetTargetScoreForFaction(place, Army.ArmyTypes.Besieger, attackers, strength * Allowance) / Allowance;
+        if (score > 0f && ModSettings.LoggingEnabled) TargetLog.AddKept(attackers, place, strength);
+        return score;
+    }
+
     private static float SiegeScore(Settlement place, MobileParty attackers, float strength, float score)
     {
         // A siege that is already going on is finished or helped as before.
         if (place.Town == null || place.SiegeEvent != null) return score;
-        score *= PoliticalAims.ScoreFactor(attackers, place, isSiege: true);
-        if (attackers.MapFaction.Fiefs.Count == 0) return score; // apart from its politics, a realm without land takes what it can get
-        if (ModSettings.OneWarAtATime) score *= WarPlans.ScoreFactor(attackers, place, isSiege: true);
-        score *= Motives.SiegeFactor(attackers, place);
+        SiegeScoreParts parts = PartsOf(place, attackers, strength, score);
+        if (ModSettings.LoggingEnabled) TargetLog.AddLook(attackers, place, strength, parts);
 
-        // The worse reason counts, not both.
-        float factor = ModSettings.SecureCastles ? Garrisons.OutlookFor(attackers, strength, place).SiegeScoreFactor : 1f;
-        if (ModSettings.HelpBesieged) factor = Math.Min(factor, ReliefRules.SiegeScoreFactor(Reliefs.HelpFor(place), strength));
-        return score * factor;
+        // Garrison and help: the worse reason counts, not both.
+        return parts.Game * parts.Politics * parts.War * parts.Motives * Math.Min(parts.Garrison, parts.Help);
+    }
+
+    private static SiegeScoreParts PartsOf(Settlement place, MobileParty attackers, float strength, float score)
+    {
+        SiegeScoreParts parts = new(score) { Politics = PoliticalAims.ScoreFactor(attackers, place, isSiege: true) };
+        if (attackers.MapFaction.Fiefs.Count == 0) return parts; // apart from its politics, a realm without land takes what it can get
+        return parts with
+        {
+            War = ModSettings.OneWarAtATime ? WarPlans.ScoreFactor(attackers, place, isSiege: true) : 1f,
+            Motives = Motives.SiegeFactor(attackers, place),
+            Garrison = ModSettings.SecureCastles ? Garrisons.OutlookFor(attackers, strength, place).SiegeScoreFactor : 1f,
+            Help = ModSettings.HelpBesieged ? ReliefRules.SiegeScoreFactor(Reliefs.HelpFor(place), strength) : 1f,
+        };
+    }
+
+    private static void NoteTooStrong(Settlement place, MobileParty attackers, float strength)
+    {
+        if (place.Town != null && place.SiegeEvent == null) TargetLog.AddLook(attackers, place, strength, new SiegeScoreParts(0f));
     }
 
     // War plan and politics do not stop a raid that is already going on.

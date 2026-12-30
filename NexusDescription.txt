@@ -33,14 +33,15 @@
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also change where lords go on the campaign map [color=#e06666]may pull them in another direction[/color]. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.7.5 (since v1.5.7.4)[/size][/color]
-[color=#ffd966]   In calm times, lords patrol unsafe land longer and more often, and fight more bandits there.[/color]
-[color=#93c47d]   Lords whose towns and castles have high security stay at home more.[/color]
-[color=#93c47d]   Thanks to budmao for this idea.[/color]
-[color=#ffd966]   New setting "Bandits run away properly": no more bandits who run back and forth in front of a town.[/color]
+[color=#ffff00][size=4]What's new in v1.5.7.6 (since v1.5.7.5)[/size][/color]
+[color=#ffd966]   Enemies treat your towns and castles like those of every other lord. You no longer count as half as strong when you defend one.[/color]
+[color=#93c47d]   In the open field, lords treat you like every other lord, too: friends count on you, and nobody holds back only because you are near.[/color]
+[color=#ffd966]   Besiegers no longer storm a place with far more men inside only because they have waited for days.[/color]
+[color=#93c47d]   Lords come to help a besieged town or castle, too, when a big army is stuck inside.[/color]
+[color=#ffd966]   Armies no longer turn back shortly before a siege each time a few more enemies enter the place.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
-   Every feature has its own setting and is [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
+   Every feature has its own setting and is [color=#6aa84f]on[/color] by default, so you can turn off what you don't like. Only the equal rules for you and everybody else are always on.
    All of this is about parties led by the game. The mod never gives orders to the parties of your own clan.
    Lines in [color=#f6b26b]orange[/color] are about you.
 
@@ -51,6 +52,15 @@
 [color=#93c47d]   Attackers know that help would come, so they are less eager to besiege a place with many enemy lords nearby.[/color]
 [color=#ffd966]   The same rules apply to everybody: [/color][color=#f6b26b]enemy lords also come against your sieges.[/color]
 [color=#93c47d]   Rebels who hold a town of their own defend it, too.[/color]
+[color=#ffd966]   An army that is stuck inside does not keep others away: they come until there are enough to beat the besiegers.[/color]
+
+[color=#6fa8dc][size=3]The same rules for you and everybody else[/size][/color]
+[color=#ffd966]   The unmodded game has special rules for the player. In sieges and in the open field, this mod removes them.[/color]
+[color=#f6b26b]   Enemies who besiege count you, your army and everybody inside with you as strong as they are, not half as strong.[/color]
+[color=#93c47d]   However long a siege lasts, besiegers storm only when they are stronger than those inside.[/color]
+[color=#f6b26b]   Lords of your realm count on you when you are near, and join fights they would have avoided.[/color]
+[color=#ffd966]   Enemy lords fight and chase others while you are close by, and do not chase you more than anybody else.[/color]
+[color=#f6b26b]   When a town or castle of your realm is besieged, the lords count on you only when you are close by.[/color]
 
 [color=#6fa8dc][size=3]Armies fight enemy armies[/size][/color]
 [color=#ffd966]   An army goes for an enemy army up to half a day away when it can win and catch it. Then it returns to its target.[/color]
@@ -84,7 +94,8 @@
 [color=#ffd966]   A lord keeps his target until he reaches it, it becomes impossible, or he has taken far too long.[/color]
 [color=#93c47d]   He drops it earlier only for something clearly more important, for example when a castle of his own clan is besieged or he runs out of food.[/color]
 [color=#ffd966]   Armies go to the target they were gathered for.[/color]
-[color=#93c47d]   Character matters: calculating lords stick to their plan longer, brave lords chase enemies sooner.[/color]
+[color=#93c47d]   An army on its way to a siege no longer turns back each time a few more enemies enter the place.[/color]
+[color=#ffd966]   Character matters: calculating lords stick to their plan longer, brave lords chase enemies sooner.[/color]
 
 [color=#6fa8dc][size=3]Realms fight one war at a time[/size][/color]
 [color=#ffd966]   A ruler with several enemies at his borders picks one main enemy. His armies attack this enemy first and the others less often.[/color]

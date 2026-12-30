@@ -1,5 +1,6 @@
 ﻿using CampaignAIOverhaul.Core;
 using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.CampaignSystem.Settlements;
 
 namespace CampaignAIOverhaul.Behaviors;
 
@@ -49,6 +50,15 @@ internal sealed partial class GoalKeeper
         if (plan.Goal is { } goal && !IsDone(lord, goal.Order)) return goal.Order;
         LordOrder order = LordOrder.Of(lord);
         return order.Kind == GoalKind.Chase || (order.IsGoal && !IsDone(lord, order)) ? order : default;
+    }
+
+    // For the score model: he is on his way to besiege this place, on an errand on the way there, or called his army for it.
+    // The game asks for the scores before he gets a plan. So right after loading, the order in the save counts.
+    internal bool HasSetOutToBesiege(MobileParty lord, Settlement place)
+    {
+        if (_isBroken) return false;
+        LordOrder goal = _plans.ContainsKey(lord) ? GoalOf(lord) : LordParties.DecidesForHimself(lord) ? LordOrder.Of(lord) : default;
+        return goal.Kind == GoalKind.Siege && goal.Target == place;
     }
 
     // Null: he has not decided yet, or somebody else decides for him.

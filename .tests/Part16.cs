@@ -111,8 +111,8 @@ internal static partial class Program
             GoesAs(false, army => { SetMen(army, 50); At(new CampaignVec2(5f, 0f)); }, "a friend near him comes too late");
             GoesAs(true, army => { SetMen(army, 50); At(new CampaignVec2(25f, 0f)); }, "with a friend near the enemy");
             GoesAs(false, army => { SetMen(army, 50); At(new CampaignVec2(25f, 0f)).BesiegedSettlement = Fort("Castle"); }, "the friend is busy");
-            GoesAs(false, army => { SetMen(army, 50); MobileParty.MainParty = At(new CampaignVec2(25f, 0f)); }, "the friend is you");
-            GoesAs(false, army =>
+            GoesAs(true, army => { SetMen(army, 50); MobileParty.MainParty = At(new CampaignVec2(25f, 0f)); }, "the friend is you: you count like everybody");
+            GoesAs(true, army =>
             {
                 SetMen(army, 50);
                 MobileParty.MainParty = ArmyOf(At(new CampaignVec2(25f, 0f)), At(new CampaignVec2(25f, 0f)));
