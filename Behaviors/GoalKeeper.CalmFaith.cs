@@ -32,7 +32,7 @@ internal sealed partial class GoalKeeper
     }
 
     // The nearest holy town of his faith that is far enough from his home. After loading a pilgrim is like every other lord on his way: he finishes it.
-    private static CalmPlan? PlanPilgrimage(MobileParty party, MBReadOnlyList<(AIBehaviorData, float)> list)
+    private CalmPlan? PlanPilgrimage(MobileParty party, MBReadOnlyList<(AIBehaviorData, float)> list)
     {
         Hero lord = party.LeaderHero;
         Settlement? nearest = null;
@@ -47,7 +47,7 @@ internal sealed partial class GoalKeeper
             shortest = way;
         }
 
-        return nearest == null ? null : new CalmPlan(CalmStep.Pilgrimage, nearest, DaysFor(lord, CalmStep.Pilgrimage));
+        return nearest == null ? null : new CalmPlan(CalmStep.Pilgrimage, nearest, DaysFor(party, CalmStep.Pilgrimage));
     }
 
     // They count from the moment they decide.

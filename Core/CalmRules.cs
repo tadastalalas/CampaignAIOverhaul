@@ -12,11 +12,41 @@ internal static class CalmRules
         _ => CalmStep.Home,
     };
 
-    // luck: 0 to 1. Brave lords ride longer and rest less, cautious ones the other way round.
-    internal static float DaysFor(CalmStep step, float luck, int valor) => step switch
+    // From 1 (the land needs him) over 0 (nothing special) to -1 (all is well). security: of the least safe place of his clan, null = no land.
+    internal static float UnrestOf(float? security)
     {
-        CalmStep.Home => Between(Balance.Calm.HomeMinDays, Balance.Calm.HomeMaxDays, luck) * (1f - GoalRules.TraitShift(valor)),
-        CalmStep.Patrol => Between(Balance.Calm.PatrolMinDays, Balance.Calm.PatrolMaxDays, luck) * (1f + GoalRules.TraitShift(valor)),
+        if (security is not { } value) return 0f;
+        float unrest = value < Balance.Calm.NormalSecurity
+            ? (Balance.Calm.NormalSecurity - value) / (Balance.Calm.NormalSecurity - Balance.Calm.LawlessSecurity)
+            : (Balance.Calm.NormalSecurity - value) / (Balance.Calm.SafeSecurity - Balance.Calm.NormalSecurity);
+        return Math.Max(-1f, Math.Min(1f, unrest));
+    }
+
+    internal static float PatrolWeight(float security) => security switch
+    {
+        < Balance.Calm.AnarchyBelow => Balance.Calm.AnarchyWeight,
+        < Balance.Calm.LawlessBelow => Balance.Calm.LawlessWeight,
+        < Balance.Calm.WeakBelow => Balance.Calm.WeakWeight,
+        < Balance.Calm.VulnerableBelow => Balance.Calm.VulnerableWeight,
+        < Balance.Calm.GuardedBelow => Balance.Calm.GuardedWeight,
+        _ => Balance.Calm.WellDefendedWeight,
+    };
+
+    // Unsafe land: straight home from a patrol, without a visit. Safe land: from home to a visit, without a patrol. Null: the usual rhythm.
+    // He is always at home between two patrols. luck: 0 to 1.
+    internal static CalmStep? ShortcutAfter(CalmStep step, float unrest, float luck) => step switch
+    {
+        CalmStep.Patrol when luck < unrest * Balance.Calm.SkipChance => CalmStep.Home,
+        CalmStep.Home when luck < -unrest * Balance.Calm.SkipChance => CalmStep.Visit,
+        _ => null,
+    };
+
+    // luck: 0 to 1. Brave lords ride longer and rest less, cautious ones the other way round. So do lords whose land is not safe.
+    internal static float DaysFor(CalmStep step, float luck, int valor, float unrest) => step switch
+    {
+        CalmStep.Home => Between(Balance.Calm.HomeMinDays, Balance.Calm.HomeMaxDays, luck) * (1f - GoalRules.TraitShift(valor)) * (1f - Balance.Calm.SecurityShift * unrest),
+        CalmStep.Patrol => Math.Min(Balance.Calm.LongestPatrolDays,
+            Between(Balance.Calm.PatrolMinDays, Balance.Calm.PatrolMaxDays, luck) * (1f + GoalRules.TraitShift(valor)) * (1f + Balance.Calm.SecurityShift * unrest)),
         _ => Between(Balance.Calm.OutingMinDays, Balance.Calm.OutingMaxDays, luck),
     };
 

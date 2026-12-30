@@ -129,5 +129,7 @@
 		<string id="CAI_k1DyQj4" text="Neden: Kutsal gün, yer: {PLACE}." />
 		<string id="CAI_Rn8HbZ7" text="Hac yolculuğundayım. İnancımın kutsal yeri: {PLACE}." />
 		<string id="CAI_e4LgUw9" text="Kutsal günü geçirmek istediğim yer: {PLACE}." />
+		<string id="CAI_pZ3kVw8" text="Haydutlar gerçekten kaçar" />
+		<string id="CAI_H6yTc1M" text="Modsuz oyunda bir şehrin yakınında yaşayan haydutlar garnizondan korktuklarında şehrin önünde bir ileri bir geri koşar ya da öylece dururlar. Bu ayarla, başka her yerde yaptıkları gibi bir süre dosdoğru kaçarlar. Korktukları bir şehir yalnızca yollarının üzerindeyse, etrafından dolaşırlar. [Varsayılan: etkin]" />
 	</strings>
 </base>

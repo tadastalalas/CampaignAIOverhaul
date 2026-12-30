@@ -129,5 +129,7 @@
 		<string id="CAI_k1DyQj4" text="Reason: the holy day in {PLACE}." />
 		<string id="CAI_Rn8HbZ7" text="I am on a pilgrimage. {PLACE} is holy to my faith." />
 		<string id="CAI_e4LgUw9" text="I want to spend the holy day in {PLACE}." />
+		<string id="CAI_pZ3kVw8" text="Bandits run away properly" />
+		<string id="CAI_H6yTc1M" text="In the unmodded game, bandits who live near a town run back and forth in front of it when they are afraid of its garrison, or simply stand still. With this setting they run straight away for a while, as they do everywhere else. When a town they fear is only on their way, they walk around it. [Default: enabled]" />
 	</strings>
 </base>

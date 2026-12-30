@@ -129,5 +129,7 @@
 		<string id="CAI_k1DyQj4" text="Raison : le jour saint à {PLACE}." />
 		<string id="CAI_Rn8HbZ7" text="Je suis en pèlerinage. {PLACE} est un lieu saint de ma foi." />
 		<string id="CAI_e4LgUw9" text="Je veux passer le jour saint à {PLACE}." />
+		<string id="CAI_pZ3kVw8" text="Les bandits s'enfuient vraiment" />
+		<string id="CAI_H6yTc1M" text="Dans le jeu sans mods, les bandits qui vivent près d'une ville courent dans tous les sens devant elle quand ils ont peur de sa garnison, ou restent simplement sur place. Avec cette option, ils s'enfuient tout droit pendant un moment, comme partout ailleurs. Quand une ville qu'ils craignent est seulement sur leur chemin, ils la contournent. [Par défaut : activé]" />
 	</strings>
 </base>

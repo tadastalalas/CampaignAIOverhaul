@@ -129,5 +129,7 @@
 		<string id="CAI_k1DyQj4" text="原因：{PLACE}的聖日。" />
 		<string id="CAI_Rn8HbZ7" text="我正在朝聖。{PLACE}是我信仰的聖地。" />
 		<string id="CAI_e4LgUw9" text="我想在{PLACE}度過聖日。" />
+		<string id="CAI_pZ3kVw8" text="匪徒會真正逃跑" />
+		<string id="CAI_H6yTc1M" text="在未安裝模組的遊戲中，盤踞在城鎮附近的匪徒害怕駐軍時，會在城鎮前來回亂跑，或者乾脆站著不動。啟用此選項後，他們會像在其他地方一樣，徑直逃開一段時間。如果他們害怕的城鎮只是在途中，他們會繞過去。[ 預設：啟用 ]" />
 	</strings>
 </base>

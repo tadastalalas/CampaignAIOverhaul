@@ -18,7 +18,7 @@ internal sealed partial class GoalKeeper
     private CalmPlan? PlanHome(MobileParty party, MBReadOnlyList<(AIBehaviorData, float)> list)
     {
         Hero lord = party.LeaderHero;
-        float days = DaysFor(lord, CalmStep.Home);
+        float days = DaysFor(party, CalmStep.Home);
         if (CalmTimes.HomeOf(lord) is { } home) return CanVisit(list, home) ? new CalmPlan(CalmStep.Home, home, days) : null;
 
         // His clan has no land.
@@ -33,7 +33,7 @@ internal sealed partial class GoalKeeper
     {
         Hero lord = party.LeaderHero;
         if (lord.Clan.Fiefs.Count == 0) return null;
-        float days = DaysFor(lord, CalmStep.Patrol);
+        float days = DaysFor(party, CalmStep.Patrol);
         if (Politics.VillageOf(lord) is { } village && CanPatrol(list, village) && !IsPatrolled(village, except: party)) return new CalmPlan(CalmStep.Patrol, village, days) { LooksInFirst = true };
         return OwnPlaceToPatrol(party, list, except: null) is { } place ? new CalmPlan(CalmStep.Patrol, place, days) : null;
     }
@@ -49,22 +49,58 @@ internal sealed partial class GoalKeeper
             return new CalmPlan(CalmStep.Tournament, arena, 0f) { TournamentHour = start };
 
         place ??= FindFriendlyTown(party, list, except: here, isNearest: false);
-        return place == null ? null : new CalmPlan(CalmStep.Visit, place, DaysFor(lord, CalmStep.Visit), host);
+        return place == null ? null : new CalmPlan(CalmStep.Visit, place, DaysFor(party, CalmStep.Visit), host);
     }
 
-    // One of the towns and villages of his clan where nobody else rides around, at random. The game offers no patrols around castles.
+    // One of the towns and villages of his clan where nobody else rides around, at random, unsafe ones more often. The game offers no
+    // patrols around castles, but their villages count with the security of the castle.
     private Settlement? OwnPlaceToPatrol(MobileParty party, MBReadOnlyList<(AIBehaviorData, float)> list, Settlement? except)
     {
         Settlement? chosen = null;
-        int found = 0;
+        float sum = 0f;
         for (int i = 0; i < list.Count; i++)
         {
             LordOrder order = LordOrder.Of(list[i].Item1);
             if (list[i].Item2 <= 0f || order.Kind != GoalKind.Patrol || order.ByPort || order.Target is not { } place) continue;
-            if (place.OwnerClan == party.LeaderHero.Clan && place != except && !IsPatrolled(place, party) && MBRandom.RandomInt(++found) == 0) chosen = place;
+            if (place.OwnerClan != party.LeaderHero.Clan || place == except || IsPatrolled(place, party)) continue;
+            float weight = CalmRules.PatrolWeight(SecurityFor(party, CalmTimes.FiefOf(place)));
+            sum += weight;
+            if (chosen == null || MBRandom.RandomFloat * sum < weight) chosen = place;
         }
 
         return chosen;
+    }
+
+    // Security of the least safe town or castle of his clan. Null = no land.
+    private float? LandSecurityOf(MobileParty party)
+    {
+        MBReadOnlyList<Town> fiefs = party.LeaderHero.Clan.Fiefs;
+        float? lowest = null;
+        for (int i = 0; i < fiefs.Count; i++)
+        {
+            float security = SecurityFor(party, fiefs[i]);
+            if (lowest == null || security < lowest) lowest = security;
+        }
+
+        return lowest;
+    }
+
+    // Where another lord rides around already it does not count as unsafe: one is enough.
+    private float SecurityFor(MobileParty party, Town? fief)
+    {
+        if (fief == null) return Balance.Calm.NormalSecurity;
+        return fief.Security < Balance.Calm.NormalSecurity && IsLookedAfter(fief, except: party) ? Balance.Calm.NormalSecurity : fief.Security;
+    }
+
+    private bool IsLookedAfter(Town fief, MobileParty except)
+    {
+        if (IsPatrolled(fief.Settlement, except)) return true;
+        foreach (Village village in fief.Villages)
+        {
+            if (IsPatrolled(village.Settlement, except)) return true;
+        }
+
+        return false;
     }
 
     // One lord is enough for a place. Calm lords count from the moment they decide, the others by their order.

@@ -11,7 +11,7 @@ internal sealed class CalmLog
     private const float PercentScale = 100f;
 
     private readonly int[] _stops = new int[Enum.GetValues(typeof(ChangeReason)).Length];
-    private int _steps;
+    private int _steps, _visitsSkipped, _patrolsSkipped;
     private string _shape = "";
 
     internal void AddStep(MobileParty party, CalmPlan calm)
@@ -31,7 +31,17 @@ internal sealed class CalmLog
         };
         string host = calm.Host == null ? "" : $" | guest of {calm.Host.Name}";
         string supplies = calm.Supplies == null ? "" : $" | buys food in {calm.Supplies.Name} first";
-        CaiLog.Debug($"[calm] {party.LeaderHero.Name} | {what}{host}{supplies}");
+        string place = calm.Step == CalmStep.Patrol ? $" | security there {CalmTimes.SecurityOf(calm.Place):0}" : "";
+        string land = calm.LandSecurity is { } security ? $" | least safe land {security:0}" : "";
+        string next = calm.Shortcut is { } shortcut ? $" | then {shortcut.ToString().ToLowerInvariant()} at once" : "";
+        CaiLog.Debug($"[calm] {party.LeaderHero.Name} | {what}{host}{supplies}{place}{land}{next}");
+    }
+
+    // After this step he left out what usually follows.
+    internal void NoteShortcut(CalmStep done)
+    {
+        if (done == CalmStep.Patrol) _visitsSkipped++;
+        else _patrolsSkipped++;
     }
 
     // Why he breaks off now. Call it before AddStop.
@@ -48,9 +58,9 @@ internal sealed class CalmLog
     {
         CaiLog.Debug($"[calm times] {CampaignTime.Now} | {(isOn ? "on" : "off")} | lords {count.Lords}, calm {count.Calm}: home {Both(count, CalmStep.Home)}, patrol {count.In(CalmStep.Patrol)}, tournament {Both(count, CalmStep.Tournament)}, visit {Both(count, CalmStep.Visit)}, pilgrimage {Both(count, CalmStep.Pilgrimage)}, holy day {Both(count, CalmStep.HolyDay)}"
             + $" | not calm: war {count.Without(CalmBar.War)}, army {count.Without(CalmBar.Army)}, mercenary {count.Without(CalmBar.Service)}, busy or not ready {count.Without(CalmBar.Busy)}"
-            + $" | today: new steps {_steps}, ended by war or army {Stops(ChangeReason.CalmIsOver)}, by a place to help or attack {Stops(ChangeReason.WarDuty) + Stops(ChangeReason.OwnFortBesieged) + Stops(ChangeReason.CalledForHelp)}, by food or wounded {Stops(ChangeReason.UrgentNeed)}, step done but not ready for the next {Stops(ChangeReason.Finished)}, nothing possible {Stops(ChangeReason.NotOffered)}");
+            + $" | today: new steps {_steps}, ended by war or army {Stops(ChangeReason.CalmIsOver)}, by a place to help or attack {Stops(ChangeReason.WarDuty) + Stops(ChangeReason.OwnFortBesieged) + Stops(ChangeReason.CalledForHelp)}, by food or wounded {Stops(ChangeReason.UrgentNeed)}, step done but not ready for the next {Stops(ChangeReason.Finished)}, nothing possible {Stops(ChangeReason.NotOffered)}, visits left out {_visitsSkipped}, patrols left out {_patrolsSkipped}");
         Array.Clear(_stops, 0, _stops.Length);
-        _steps = 0;
+        _steps = _visitsSkipped = _patrolsSkipped = 0;
     }
 
     // All of them, and those who are there already.

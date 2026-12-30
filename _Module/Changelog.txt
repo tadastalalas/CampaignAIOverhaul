@@ -1,3 +1,16 @@
+CAI v1.5.7.5 :
+
+- Added the setting "Bandits run away properly" in the group "Goals" (on by default).
+   Bandits who live near a town no longer run back and forth in front of it or stand still when they are afraid. They run away.
+   When a town or castle they fear is only on their way, they walk around it.
+   For two days after a scare, they patrol farther away from that town or castle.
+- In calm times, lords now look at the security of their towns and castles.
+   When it is low, they patrol longer and more often, mostly around the unsafe places, and fight more bandits there.
+   When it is high, they stay at home more and patrol less.
+   A village counts with the security of its town or castle.
+   This belongs to the setting "Lords enjoy calm times".
+   Thanks to budmao for the idea.
+
 CAI v1.5.7.4 :
 
 - Fixed: the game stopped at launch when Mod Configuration Menu was not installed. The mod works without it again, with the settings in ModConfiguration.xml.

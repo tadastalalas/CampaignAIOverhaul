@@ -12,6 +12,7 @@ using TaleWorlds.Library;
 namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Calm times: lords with nothing urgent stay at home, ride around their land and go out, one after the other | gate: setting:CalmTimes
+// CAI-FEATURE: Calm times: unsafe land is patrolled more often and longer, lords of safe land stay at home more | gate: setting:CalmTimes
 // CAI-FEATURE: Calm log: what every lord does in calm times and why they end | gate: setting:LoggingEnabled
 // Only the game's own options again: "visit" for a stay (the place he is in is always one of them) and "patrol" for everything outside.
 // Not a goal (LordGoal): that is given up for a better score, and a place at home often has a very low one.
@@ -70,7 +71,7 @@ internal sealed partial class GoalKeeper
             // Nobody leaves a tournament because he has lost some men since he set out.
             bool isReady = RecoveryRules.IsFit(shape) || (resumed is { Step: CalmStep.Tournament } && !CalmRules.HasToStop(shape, isBehindWalls, isForTown: true));
             if (!isReady) return false;
-            if (resumed != null) Begin(party, plan, resumed);
+            if (resumed != null) Begin(party, plan, list, resumed);
             else if (!BeginCalm(party, plan, list, shape, now)) return false;
             plan.Reason = ChangeReason.Finished;
         }
@@ -148,12 +149,12 @@ internal sealed partial class GoalKeeper
             if ((!isVillageOfHis && place.OwnerClan != lord.Clan) || !CanPatrol(list, place)) return null;
             CalmStep step = lord.Clan.Fiefs.Count == 0 ? CalmStep.Home : CalmStep.Patrol;
             if (step == CalmStep.Patrol && IsPatrolled(place, except: party)) return PlanPatrol(party, list) is { } other && HasFoodFor(party, list, shape, other) ? other : null;
-            calm = new CalmPlan(step, place, CalmRules.DaysLeft(DaysFor(lord, step), MBRandom.RandomFloat));
+            calm = new CalmPlan(step, place, CalmRules.DaysLeft(DaysFor(party, step), MBRandom.RandomFloat));
         }
         else if (place != CalmTimes.HomeOf(lord) && IsGoodForVisit(party, list, place))
         {
             CalmStep step = lord.Clan.Fiefs.Count == 0 ? CalmStep.Home : CalmStep.Visit;
-            float days = DaysFor(lord, step);
+            float days = DaysFor(party, step);
             if (party.CurrentSettlement == place)
             {
                 days = CalmRules.DaysLeft(days, MBRandom.RandomFloat);
@@ -174,12 +175,12 @@ internal sealed partial class GoalKeeper
         if (plan.NextCalmStep != null || party.CurrentSettlement is not { } here || here != CalmTimes.HomeOf(lord))
             return BeginStep(party, plan, list, shape, plan.NextCalmStep ?? RandomStep());
 
-        CalmPlan calm = new(CalmStep.Home, here, DaysFor(lord, CalmStep.Home));
+        CalmPlan calm = new(CalmStep.Home, here, DaysFor(party, CalmStep.Home));
         // Not Hero.PassedTimeAtHomeSettlement: whoever lives there has more than nine days on it, however long he is back.
         float days = CalmRules.DaysLeft(calm.Days, MBRandom.RandomFloat);
         if (!here.IsTown) days = CalmRules.AffordableDays(shape.FoodDays, 0f, days, CampaignTime.HoursInDay);
         calm.EndHour = now + days * CampaignTime.HoursInDay;
-        Begin(party, plan, calm);
+        Begin(party, plan, list, calm);
         return true;
     }
 
@@ -201,16 +202,43 @@ internal sealed partial class GoalKeeper
                 CalmStep.Patrol => PlanPatrol(party, list),
                 _ => PlanOuting(party, list),
             };
-            if (calm == null || !HasFoodFor(party, list, shape, calm)) continue;
-            Begin(party, plan, calm);
-            return true;
+            if (TryBegin(party, plan, list, shape, calm)) return true;
         }
 
         return false;
     }
 
-    private void Begin(MobileParty party, LordPlan plan, CalmPlan calm)
+    // When his shortcut is not possible now, the usual rhythm.
+    private bool BeginNext(MobileParty party, LordPlan plan, MBReadOnlyList<(AIBehaviorData, float)> list, in PartyShape shape, CalmStep done, CalmStep next)
     {
+        CalmStep usual = CalmRules.NextOf(done);
+        if (next != usual && TryBegin(party, plan, list, shape, next == CalmStep.Home ? PlanHome(party, list) : PlanOuting(party, list)))
+        {
+            if (ModSettings.LoggingEnabled) _calm.NoteShortcut(done);
+            return true;
+        }
+
+        return BeginStep(party, plan, list, shape, usual);
+    }
+
+    // Unsafe or safe land lets him leave something out, but nobody misses a holy day or a pilgrimage (Faiths of Calradia), and whoever holds
+    // a village of his own (Bellum Civile) looks after it on every patrol.
+    private bool MayLeaveOut(MobileParty party, MBReadOnlyList<(AIBehaviorData, float)> list, CalmStep step) => step == CalmStep.Patrol
+        ? PlanHolyDay(party, list) == null && PlanPilgrimage(party, list) == null
+        : Politics.VillageOf(party.LeaderHero) == null;
+
+    private bool TryBegin(MobileParty party, LordPlan plan, MBReadOnlyList<(AIBehaviorData, float)> list, in PartyShape shape, CalmPlan? calm)
+    {
+        if (calm == null || !HasFoodFor(party, list, shape, calm)) return false;
+        Begin(party, plan, list, calm);
+        return true;
+    }
+
+    private void Begin(MobileParty party, LordPlan plan, MBReadOnlyList<(AIBehaviorData, float)> list, CalmPlan calm)
+    {
+        calm.LandSecurity = LandSecurityOf(party);
+        calm.Shortcut = CalmRules.ShortcutAfter(calm.Step, CalmRules.UnrestOf(calm.LandSecurity), MBRandom.RandomFloat);
+        if (calm.Shortcut != null && !MayLeaveOut(party, list, calm.Step)) calm.Shortcut = null;
         plan.Calm = calm;
         plan.NextCalmStep = null;
         if (ModSettings.LoggingEnabled) _calm.AddStep(party, calm);
@@ -242,14 +270,15 @@ internal sealed partial class GoalKeeper
                 return option;
             }
 
-            CalmStep next = CalmRules.NextOf(calm.Step);
+            // A holy day may have come up since he began.
+            CalmStep next = calm.Shortcut != null && MayLeaveOut(party, list, calm.Step) ? calm.Next : CalmRules.NextOf(calm.Step);
             if (!RecoveryRules.IsFit(shape))
             {
                 StopCalm(party, plan, isOver ? ChangeReason.Finished : ChangeReason.NotOffered, next);
                 return -1;
             }
 
-            if (!BeginStep(party, plan, list, shape, next)) break;
+            if (!BeginNext(party, plan, list, shape, calm.Step, next)) break;
             plan.Reason = isOver ? ChangeReason.Finished : ChangeReason.NotOffered;
         }
 
@@ -329,7 +358,11 @@ internal sealed partial class GoalKeeper
         return IndexOf(list, LordOrder.Patrol(calm.Place));
     }
 
-    private static float DaysFor(Hero lord, CalmStep step) => CalmRules.DaysFor(step, MBRandom.RandomFloat, lord.GetTraitLevel(DefaultTraits.Valor));
+    private float DaysFor(MobileParty party, CalmStep step)
+    {
+        float unrest = step is CalmStep.Home or CalmStep.Patrol ? CalmRules.UnrestOf(LandSecurityOf(party)) : 0f;
+        return CalmRules.DaysFor(step, MBRandom.RandomFloat, party.LeaderHero.GetTraitLevel(DefaultTraits.Valor), unrest);
+    }
 
     private void EndCalmDay()
     {

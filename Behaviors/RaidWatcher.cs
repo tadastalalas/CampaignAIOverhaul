@@ -100,6 +100,7 @@ internal sealed class RaidWatcher : CampaignEventReceiver
         if (_isBroken || !ModSettings.LoggingEnabled) return;
         try
         {
+            BanditLog.EndDay();
             _log.EndDay();
         }
         catch (Exception ex)

@@ -129,5 +129,7 @@
 		<string id="CAI_k1DyQj4" text="Motivo: il giorno sacro a {PLACE}." />
 		<string id="CAI_Rn8HbZ7" text="Sono in pellegrinaggio. {PLACE} è un luogo sacro della mia fede." />
 		<string id="CAI_e4LgUw9" text="Voglio passare il giorno sacro a {PLACE}." />
+		<string id="CAI_pZ3kVw8" text="I banditi fuggono davvero" />
+		<string id="CAI_H6yTc1M" text="Nel gioco senza mod, i banditi che vivono vicino a una città corrono avanti e indietro davanti ad essa quando hanno paura della guarnigione, o restano semplicemente fermi. Con questa opzione scappano dritti per un po', come fanno ovunque. Quando una città che temono è solo sulla loro strada, la aggirano. [Predefinito: abilitato]" />
 	</strings>
 </base>

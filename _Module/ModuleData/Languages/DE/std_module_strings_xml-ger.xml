@@ -129,5 +129,7 @@
 		<string id="CAI_k1DyQj4" text="Grund: der Feiertag in {PLACE}." />
 		<string id="CAI_Rn8HbZ7" text="Ich bin auf Pilgerreise. {PLACE} ist meinem Glauben heilig." />
 		<string id="CAI_e4LgUw9" text="Ich will den Feiertag in {PLACE} verbringen." />
+		<string id="CAI_pZ3kVw8" text="Banditen fliehen richtig" />
+		<string id="CAI_H6yTc1M" text="Im Spiel ohne Mods laufen Banditen, die in der Nähe einer Stadt leben, vor ihr hin und her, wenn sie Angst vor der Garnison haben, oder bleiben einfach stehen. Mit dieser Einstellung laufen sie eine Weile geradewegs davon, wie überall sonst auch. Liegt eine Stadt, die sie fürchten, nur auf ihrem Weg, gehen sie um sie herum. [Standard: aktiviert]" />
 	</strings>
 </base>

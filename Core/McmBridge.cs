@@ -56,6 +56,8 @@ internal abstract class McmBridge
 
     internal abstract bool OtherModsInfluence();
 
+    internal abstract bool BanditsRunAway();
+
     internal abstract bool FollowWarAims();
 
     internal abstract bool FeudsAndRebellions();

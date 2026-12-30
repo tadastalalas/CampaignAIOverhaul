@@ -37,6 +37,7 @@ public class SubModule : MBSubModuleBase
         CalmTimes.Clear();
         Devotions.Clear();
         Returns.Clear();
+        BanditFlight.Clear();
         Influences.ForgetErrors();
         BellumApi.Connect();
         HarvestApi.Connect();
@@ -75,7 +76,7 @@ public class SubModule : MBSubModuleBase
         }
         catch (Exception ex)
         {
-            CaiLog.Error("The Harmony patches could not be applied. Lords do not show their reasons, beaten lords return as in the game and nothing limits your own break-ins. Everything else works.", ex);
+            CaiLog.Error("The Harmony patches could not be applied. Lords do not show their reasons, beaten lords return as in the game and nothing limits your own break-ins, and bandits near towns run back and forth. Everything else works.", ex);
         }
     }
 }

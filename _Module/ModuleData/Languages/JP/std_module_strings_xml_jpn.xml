@@ -129,5 +129,7 @@
 		<string id="CAI_k1DyQj4" text="理由: {PLACE}での聖日。" />
 		<string id="CAI_Rn8HbZ7" text="巡礼の途中だ。{PLACE}は我が信仰の聖地だ。" />
 		<string id="CAI_e4LgUw9" text="聖日は{PLACE}で過ごしたい。" />
+		<string id="CAI_pZ3kVw8" text="賊がきちんと逃げる" />
+		<string id="CAI_H6yTc1M" text="MODなしのゲームでは、町の近くに住み着いた賊は守備隊を恐れると、町の前を行ったり来たりするか、その場に立ち尽くします。この設定を有効にすると、他の場所と同じように、しばらくまっすぐ逃げます。恐れている町が通り道にあるだけの場合は、迂回します。[デフォルト: 有効]" />
 	</strings>
 </base>

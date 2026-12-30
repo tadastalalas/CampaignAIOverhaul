@@ -129,5 +129,7 @@
 		<string id="CAI_k1DyQj4" text="Powód: dzień święty, miejsce: {PLACE}." />
 		<string id="CAI_Rn8HbZ7" text="Jestem na pielgrzymce. {PLACE} to święte miejsce mojej wiary." />
 		<string id="CAI_e4LgUw9" text="{PLACE} – tam chcę spędzić dzień święty." />
+		<string id="CAI_pZ3kVw8" text="Bandyci naprawdę uciekają" />
+		<string id="CAI_H6yTc1M" text="W grze bez modów bandyci żyjący w pobliżu miasta biegają przed nim tam i z powrotem, gdy boją się garnizonu, albo po prostu stoją w miejscu. Z tym ustawieniem przez jakiś czas uciekają prosto przed siebie, tak jak wszędzie indziej. Gdy miasto, którego się boją, leży tylko na ich drodze, omijają je. [Domyślnie: włączone]" />
 	</strings>
 </base>

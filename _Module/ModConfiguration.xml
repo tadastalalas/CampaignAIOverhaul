@@ -18,6 +18,7 @@
         <AskLords>true</AskLords>
         <ShowReasons>true</ShowReasons>
         <OtherModsInfluence>true</OtherModsInfluence>
+        <BanditsRunAway>true</BanditsRunAway>
     </Goals>
     <BellumCivile>
         <FollowWarAims>true</FollowWarAims>

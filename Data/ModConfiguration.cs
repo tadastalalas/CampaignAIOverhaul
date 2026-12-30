@@ -22,6 +22,7 @@ public class ModConfiguration
     public const bool AskLordsDefault = true;
     public const bool ShowReasonsDefault = true;
     public const bool OtherModsInfluenceDefault = true;
+    public const bool BanditsRunAwayDefault = true;
     public const bool FollowWarAimsDefault = true;
     public const bool FeudsAndRebellionsDefault = true;
     public const bool WarWillDefault = true;
@@ -59,6 +60,7 @@ public class ModConfiguration
         public bool AskLords { get; set; } = AskLordsDefault;
         public bool ShowReasons { get; set; } = ShowReasonsDefault;
         public bool OtherModsInfluence { get; set; } = OtherModsInfluenceDefault;
+        public bool BanditsRunAway { get; set; } = BanditsRunAwayDefault;
     }
 
     // Only works with the mod Bellum Civile.

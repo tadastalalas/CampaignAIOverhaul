@@ -291,6 +291,7 @@ internal static class Balance
         internal const float HomeMaxDays = 5f;
         internal const float PatrolMinDays = 3f;
         internal const float PatrolMaxDays = 5f;
+        internal const float LongestPatrolDays = 7f;
         internal const float OutingMinDays = 2f;
         internal const float OutingMaxDays = 4f;
 
@@ -328,6 +329,22 @@ internal static class Balance
 
         // Until this long before its end he rides around the town.
         internal const float TournamentArriveHours = 24f;
+
+        // The security of his clan's land (0 to 100). At LawlessSecurity it counts in full, at NormalSecurity not at all, at SafeSecurity in
+        // full the other way round. SecurityShift: longer patrols and shorter rest. SkipChance: no visit after a patrol, or no patrol after his rest.
+        internal const float LawlessSecurity = 20f;
+        internal const float NormalSecurity = 50f;
+        internal const float SafeSecurity = 80f;
+        internal const float SecurityShift = 0.35f;
+        internal const float SkipChance = 0.5f;
+
+        // How often he picks a place for his patrol, by its security. The same steps as the bandits of Harvest and Production.
+        internal const float AnarchyBelow = 5f, AnarchyWeight = 6f;
+        internal const float LawlessBelow = 20f, LawlessWeight = 4f;
+        internal const float WeakBelow = 40f, WeakWeight = 2f;
+        internal const float VulnerableBelow = 60f, VulnerableWeight = 1f;
+        internal const float GuardedBelow = 80f, GuardedWeight = 0.5f;
+        internal const float WellDefendedWeight = 0.25f;
 
         // Every lord decides within this time after loading. Who is new to us later has just set out.
         internal const float LoadedHours = 6f;
@@ -578,6 +595,43 @@ internal static class Balance
     {
         // A lord with this relation to his ruler or a worse one looks after his own land first.
         internal const int UnhappyRelation = -20;
+    }
+
+    // Bandits who walk around a town or castle they are afraid of. The game's fear begins 9 units away.
+    internal static class Bandits
+    {
+        // They pass a place at this distance, or with a wide berth when the ground there is closed.
+        internal const float KeepAway = 5f;
+        internal const float WideBerth = 8f;
+
+        // Nobody goes on patrol closer than this to a place he is afraid of. A bit more than the game's fear.
+        internal const float FearZone = 10f;
+
+        // Who was scared away by a place patrols this far from it for this time, on his own side of it (radians to the left or right).
+        internal const float PatrolMinDistance = 12f;
+        internal const float PatrolMaxDistance = 22f;
+        internal const float PatrolAngle = 1.2f;
+        internal const float FearHours = 48f;
+        internal const int PatrolTries = 6;
+        internal const float SearchAgainHours = 1f;
+
+        // One piece of the way, in hours of their march. A bit longer than the game's pause for fleeing bandits (1.1 to 1.3 hours), so nobody stops.
+        internal const float StepHours = 1.5f;
+
+        // When the whole piece is not possible, this share of it.
+        internal const float ShortStep = 0.6f;
+
+        // The real way to the next point may be this much longer than the straight one.
+        internal const float LongestDetour = 1.4f;
+
+        // So long they remember their side, or that there is no way around.
+        internal const float MemoryHours = 6f;
+
+        // Points closer than this are the same place.
+        internal const float SamePlace = 1f;
+
+        // A party that runs so often on one day gets its own line in the log.
+        internal const int ManyFlights = 5;
     }
 
     // How much a trait shifts a choice, by level (up or down).

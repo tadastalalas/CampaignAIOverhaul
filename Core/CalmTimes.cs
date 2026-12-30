@@ -58,6 +58,12 @@ internal static class CalmTimes
         return false;
     }
 
+    // The town or castle itself, or the one a village belongs to: a village has no security of its own.
+    internal static Town? FiefOf(Settlement place) => (place.IsVillage ? place.Village?.Bound : place)?.Town;
+
+    // From 0 to 100.
+    internal static float SecurityOf(Settlement place) => FiefOf(place)?.Security ?? Balance.Calm.NormalSecurity;
+
     // Always the same place, so you can learn where to find him: the clan's main seat for its leader, a place of their own for the others
     // while there are enough. Null = his clan has no land.
     internal static Settlement? HomeOf(Hero lord)

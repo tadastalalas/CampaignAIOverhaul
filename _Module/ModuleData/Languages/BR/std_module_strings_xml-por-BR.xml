@@ -129,5 +129,7 @@
 		<string id="CAI_k1DyQj4" text="Motivo: o dia sagrado em {PLACE}." />
 		<string id="CAI_Rn8HbZ7" text="Estou em peregrinação. {PLACE} é um lugar sagrado para a minha fé." />
 		<string id="CAI_e4LgUw9" text="Quero passar o dia sagrado em {PLACE}." />
+		<string id="CAI_pZ3kVw8" text="Bandidos fogem de verdade" />
+		<string id="CAI_H6yTc1M" text="No jogo sem mods, os bandidos que vivem perto de uma cidade correm de um lado para o outro diante dela quando têm medo da guarnição, ou simplesmente ficam parados. Com esta opção, eles fogem em linha reta por algum tempo, como fazem em qualquer outro lugar. Quando uma cidade que temem está apenas no caminho, eles a contornam. [Padrão: habilitado]" />
 	</strings>
 </base>

@@ -80,7 +80,7 @@ internal static class LordTalk
         };
 
         Settlement? home = CalmTimes.HomeOf(lord);
-        TalkNext next = CalmRules.NextOf(calm.Step) switch
+        TalkNext next = calm.Next switch
         {
             CalmStep.Patrol when home != null => TalkNext.Patrol,
             CalmStep.Home => home != null ? TalkNext.Home : TalkNext.None,

@@ -50,6 +50,8 @@ internal static class ModSettings
 
     internal static bool OtherModsInfluence => _mcm != null ? _mcm.OtherModsInfluence() : _xml.Goals.OtherModsInfluence;
 
+    internal static bool BanditsRunAway => _mcm != null ? _mcm.BanditsRunAway() : _xml.Goals.BanditsRunAway;
+
     internal static bool FollowWarAims => _mcm != null ? _mcm.FollowWarAims() : _xml.BellumCivile.FollowWarAims;
 
     internal static bool FeudsAndRebellions => _mcm != null ? _mcm.FeudsAndRebellions() : _xml.BellumCivile.FeudsAndRebellions;

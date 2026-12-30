@@ -25,6 +25,14 @@ internal sealed class CalmPlan
     // How long he stays there, or how long the whole patrol lasts. Not used for a tournament and a holy day.
     internal float Days { get; set; }
 
+    // Security of the least safe land of his clan when he began. Null = his clan has none.
+    internal float? LandSecurity { get; set; }
+
+    // He leaves out what usually comes next and does this instead. Decided when he begins, so that he can tell you.
+    internal CalmStep? Shortcut { get; set; }
+
+    internal CalmStep Next => Shortcut ?? CalmRules.NextOf(Step);
+
     // He buys his food where he goes or stays.
     internal bool IsForTown => Supplies != null || (Step != CalmStep.Patrol && Place.IsTown);
 

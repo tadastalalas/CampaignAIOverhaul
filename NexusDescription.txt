@@ -33,16 +33,15 @@
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also change where lords go on the campaign map [color=#e06666]may pull them in another direction[/color]. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.7.4 (since v1.5.7.2)[/size][/color]
-[color=#93c47d]   Fixed: the game stopped at launch when Mod Configuration Menu was not installed. It is optional again.[/color]
-[color=#ffd966]   New: works with Faiths of Calradia. Lords want their lost holy towns back and chase whoever carries a relic of their faith.[/color]
-[color=#93c47d]   They raid villages of their own faith less and those of a hostile faith more.[/color]
-[color=#ffd966]   In calm times they go on pilgrimages and spend holy days in a holy town.[/color]
-[color=#93c47d]   New setting "Lords follow their faith" in the group "Faith (Faiths of Calradia)".[/color]
+[color=#ffff00][size=4]What's new in v1.5.7.5 (since v1.5.7.4)[/size][/color]
+[color=#ffd966]   In calm times, lords patrol unsafe land longer and more often, and fight more bandits there.[/color]
+[color=#93c47d]   Lords whose towns and castles have high security stay at home more.[/color]
+[color=#93c47d]   Thanks to budmao for this idea.[/color]
+[color=#ffd966]   New setting "Bandits run away properly": no more bandits who run back and forth in front of a town.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Every feature has its own setting and is [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
-   All of this is about lords led by the game. The mod never gives orders to the parties of your own clan.
+   All of this is about parties led by the game. The mod never gives orders to the parties of your own clan.
    Lines in [color=#f6b26b]orange[/color] are about you.
 
 [color=#6fa8dc][size=3]Lords help besieged places[/size][/color]
@@ -103,7 +102,8 @@
 [color=#ffd966]   Now a lord in peace, or far away from the war, takes his time once his party is strong enough.[/color]
 [color=#93c47d]   He stays at home for some days, then rides around his land, then goes to a tournament or visits a friend.[/color]
 [color=#ffd966]   His home is always the same town or castle, [/color][color=#f6b26b]so you can learn where to find him.[/color]
-[color=#93c47d]   It ends at once when a place needs help, an army calls or war comes close.[/color]
+[color=#93c47d]   When the security of his land is low, he patrols more, above all around the unsafe places. When it is high, he rests more.[/color]
+[color=#ffd966]   It ends at once when a place needs help, an army calls or war comes close.[/color]
 
 [color=#6fa8dc][size=3]Ask lords what they are doing[/size][/color]
 [color=#f6b26b]   Talk to a lord who leads a party and ask him what he is doing at the moment.[/color]
@@ -133,6 +133,13 @@
 [color=#6fa8dc][size=3]Mercenaries hire their own troops[/size][/color]
 [color=#e06666]   In the unmodded game mercenaries get troops of their own kind only while they serve nobody.[/color]
 [color=#ffd966]   Now a mercenary lord in the service of a realm can also hire a few of them when he enters a town, for the normal price.[/color]
+
+[color=#6fa8dc][size=3]Bandits run away properly[/size][/color]
+[color=#e06666]   In the unmodded game, bandits who live near a town run back and forth in front of it when they are afraid of its garrison, or simply stand still.[/color]
+[color=#ffd966]   Now they run straight away for a while, as they do everywhere else.[/color]
+[color=#ffd966]   When a town or castle they fear is only on their way, they walk around it.[/color]
+[color=#ffd966]   For two days after a scare, they patrol farther away from that place.[/color]
+[color=#93c47d]   Weak parties close to a town are still in danger, [/color][color=#f6b26b]yours too.[/color]
 
 [color=#6fa8dc][size=3]Other mods may influence lords[/size][/color]
 [color=#ffd966]   A mod that uses the API of this one can make a place more or less attractive to lords, or forbid a new siege or raid there.[/color]

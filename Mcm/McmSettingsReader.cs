@@ -42,6 +42,8 @@ internal sealed class McmSettingsReader : McmBridge
 
     internal override bool OtherModsInfluence() => MCMSettings.Instance?.OtherModsInfluence ?? ModConfiguration.OtherModsInfluenceDefault;
 
+    internal override bool BanditsRunAway() => MCMSettings.Instance?.BanditsRunAway ?? ModConfiguration.BanditsRunAwayDefault;
+
     internal override bool FollowWarAims() => MCMSettings.Instance?.FollowWarAims ?? ModConfiguration.FollowWarAimsDefault;
 
     internal override bool FeudsAndRebellions() => MCMSettings.Instance?.FeudsAndRebellions ?? ModConfiguration.FeudsAndRebellionsDefault;

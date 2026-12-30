@@ -340,6 +340,24 @@ internal static partial class Program
             Logged("pilgrimages 1 wanted and 0 by chance");
         });
 
+        Run("faith: unsafe land is no reason to miss a pilgrimage, and he tells you so", () =>
+        {
+            WithFaiths();
+            TaleWorlds.Core.MBRandom.Fixed = 0.4f;
+            MobileParty p = Believes(Idle(), Sun, "practising");
+            Settlement home = Own(p, "Home"), v = OwnVillage(p, "V", home), far = Holy(Place("Far", _vale), Sun);
+            p.LeaderHero.HomeSettlement = home;
+            far.Position = new CampaignVec2(120f, 0f);
+            home.Town.Security = 10f;
+            RidesOut(p, Patrol(v, 1.5f), Visit(home, 0.1f), Visit(far, 0.1f));
+            True(PlanOf(p).Calm is { Step: CalmStep.Patrol, Shortcut: null }, "he will not go straight home");
+            RidesOut(p, Patrol(v, 1.5f), Visit(home, 0.1f)); // nothing holy within reach
+            True(PlanOf(p).Calm is { Step: CalmStep.Patrol, Shortcut: CalmStep.Home }, "without it he would");
+            Wait(24 * 7);
+            Think(p, Patrol(v, 1.5f), Visit(home, 0.1f), Visit(far, 0.1f));
+            True(PlanOf(p).Calm.Step == CalmStep.Pilgrimage, "it came up while he was riding");
+        });
+
         Run("faith: where nobody goes on a pilgrimage", () =>
         {
             WithFaiths();

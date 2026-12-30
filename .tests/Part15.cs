@@ -151,7 +151,7 @@ internal static partial class Program
                 (CalmStep.Home, 0, 3f, 5f), (CalmStep.Patrol, 0, 3f, 5f), (CalmStep.Visit, 0, 2f, 4f), (CalmStep.Visit, 2, 2f, 4f),
                 (CalmStep.Home, 2, 1.95f, 3.25f), (CalmStep.Patrol, 2, 4.05f, 6.75f), (CalmStep.Home, -1, 3.45f, 5.75f), (CalmStep.Patrol, -1, 2.55f, 4.25f),
             })
-                True(Math.Abs(CalmRules.DaysFor(step, 0f, valor) - low) < 0.01f && Math.Abs(CalmRules.DaysFor(step, 1f, valor) - high) < 0.01f, $"{step}, valor {valor}");
+                True(Math.Abs(CalmRules.DaysFor(step, 0f, valor, 0f) - low) < 0.01f && Math.Abs(CalmRules.DaysFor(step, 1f, valor, 0f) - high) < 0.01f, $"{step}, valor {valor}");
             True(CalmRules.TournamentChance(2, 0) > CalmRules.TournamentChance(0, 0) && CalmRules.TournamentChance(0, 1) < CalmRules.TournamentChance(0, 0), "brave: tournaments, generous: visits");
         });
 
@@ -449,6 +449,168 @@ internal static partial class Program
             }
 
             True(seen.Count is >= 2 and <= 3 && !seen.Contains(other), $"{seen.Count} places in 3 days: {string.Join(", ", seen)}");
+        });
+
+        Run("calm times: security changes the days, the places and the rhythm", () =>
+        {
+            foreach ((float? security, float unrest) in new (float?, float)[] { (null, 0f), (0f, 1f), (20f, 1f), (35f, 0.5f), (50f, 0f), (65f, -0.5f), (80f, -1f), (100f, -1f) })
+                True(Math.Abs(CalmRules.UnrestOf(security) - unrest) < 0.01f, $"security {security}: {CalmRules.UnrestOf(security)}");
+            foreach ((float security, float weight) in new[] { (0f, 6f), (5f, 4f), (19f, 4f), (20f, 2f), (40f, 1f), (59f, 1f), (60f, 0.5f), (80f, 0.25f), (100f, 0.25f) })
+                Near(weight, CalmRules.PatrolWeight(security), $"weight at {security}");
+            True(CalmRules.DaysFor(CalmStep.Patrol, 0.5f, 0, 1f) is > 5.3f and < 5.5f && CalmRules.DaysFor(CalmStep.Home, 0.5f, 0, 1f) is > 2.5f and < 2.7f, "unsafe land");
+            True(CalmRules.DaysFor(CalmStep.Patrol, 0.5f, 0, -1f) is > 2.5f and < 2.7f && CalmRules.DaysFor(CalmStep.Home, 0.5f, 0, -1f) is > 5.3f and < 5.5f, "safe land");
+            Near(7f, CalmRules.DaysFor(CalmStep.Patrol, 1f, 2, 1f), "never longer than this");
+            Near(CalmRules.DaysFor(CalmStep.Visit, 0.5f, 0, 1f), CalmRules.DaysFor(CalmStep.Visit, 0.5f, 0, -1f), "a visit is a visit");
+            True(CalmRules.ShortcutAfter(CalmStep.Patrol, 1f, 0.4f) == CalmStep.Home && CalmRules.ShortcutAfter(CalmStep.Patrol, 1f, 0.6f) == null, "unsafe: sometimes no visit");
+            True(CalmRules.ShortcutAfter(CalmStep.Home, -1f, 0.4f) == CalmStep.Visit && CalmRules.ShortcutAfter(CalmStep.Home, -1f, 0.6f) == null, "safe: sometimes no patrol");
+            foreach (CalmStep step in Enum.GetValues<CalmStep>()) True(CalmRules.ShortcutAfter(step, 0f, 0f) == null, $"normal: always {step}");
+            True(CalmRules.ShortcutAfter(CalmStep.Home, 1f, 0f) == null && CalmRules.ShortcutAfter(CalmStep.Patrol, -1f, 0f) == null, "never the wrong way round");
+        });
+
+        Run("calm times: he picks unsafe places for his patrol, a village counts with its castle", () =>
+        {
+            MBRandom.Fixed = null;
+            MobileParty p = Idle();
+            Settlement bad = Own(p, "Bad", isCastle: true), good = Own(p, "Good");
+            Settlement unsafeVillage = OwnVillage(p, "Unsafe", bad), safeVillage = OwnVillage(p, "Safe", good);
+            bad.Town.Security = 10f;
+            good.Town.Security = 90f;
+            True(CalmTimes.SecurityOf(unsafeVillage) == 10f && CalmTimes.SecurityOf(good) == 90f && CalmTimes.SecurityOf(Village("Nobody's", _vale)) == 50f, "security of a place");
+            int unsafeFirst = 0, rounds = 600;
+            for (int i = 0; i < rounds; i++)
+            {
+                RidesOut(p, Patrol(safeVillage, 1.9f), Patrol(good, 1.9f), Patrol(unsafeVillage, 1.5f));
+                if (p.TargetSettlement == unsafeVillage) unsafeFirst++;
+            }
+
+            True(unsafeFirst > rounds * 0.83f && unsafeFirst < rounds * 0.95f, $"4 : 0.25 : 0.25 = 89%, was {100f * unsafeFirst / rounds:0}%");
+        });
+
+        Run("calm times: one lord on patrol is enough, his relatives can rest", () =>
+        {
+            MBRandom.Fixed = 0.4f;
+            MobileParty one = Idle(), two = Idle(one);
+            Settlement bad = Own(one, "Bad", isCastle: true), town = Place("Town", _vale), a = OwnVillage(one, "A", bad), b = OwnVillage(one, "B", bad);
+            bad.Town.Security = 20f;
+            (AIBehaviorData, float)[] options = [Patrol(a, 1.5f), Patrol(b, 1.5f), Visit(bad, 0.1f), Visit(town, 0.1f)];
+            RidesOut(one, options);
+            RidesOut(two, options);
+            True(PlanOf(one).Calm is { LandSecurity: 20f, Shortcut: CalmStep.Home, Days: > 5f }, "the first one takes care of it");
+            True(PlanOf(two).Calm is { LandSecurity: 50f, Shortcut: null, Days: < 4f }, "for the second one it is ordinary land");
+        });
+
+        Run("calm times: a shortcut never costs a visit home, and he tells you about it", () =>
+        {
+            MBRandom.Fixed = 0.4f;
+            MobileParty p = Idle();
+            Settlement home = Own(p, "Home", isCastle: true), town = Place("Town", _vale), v = OwnVillage(p, "V", home);
+            (AIBehaviorData, float)[] options = [Patrol(v, 1.5f), Visit(home, 0.1f), Visit(town, 0.1f)];
+            home.Town.Security = 10f;
+            RidesOut(p, options);
+            Answers(p, TalkTopic.Patrol, v, 6, TalkNext.Home, home); // with the way there
+            Logged("security there 10 | least safe land 10 | then home at once");
+            Wait(24 * 7);
+            Think(p, options);
+            True(PlanOf(p).Calm is { Step: CalmStep.Home, Shortcut: null }, "home, and the next one is a patrol again");
+
+            // The shortcut is not possible: the usual rhythm, not another patrol.
+            RidesOut(p, options);
+            Wait(24 * 7);
+            Think(p, Patrol(v, 1.5f), Visit(town, 0.1f));
+            True(PlanOf(p).Calm.Step == CalmStep.Visit, "no way home now: a visit");
+
+            home.Town.Security = 90f;
+            PlanOf(p).ForgetCalm();
+            PlanOf(p).NextCalmStep = CalmStep.Home;
+            Think(p, options);
+            Stay(p, home);
+            Think(p, options);
+            True(PlanOf(p).Calm.Shortcut == CalmStep.Visit, "safe land");
+            Wait(24 * 7);
+            Think(p, options);
+            True(PlanOf(p).Calm.Step == CalmStep.Visit, "from home to a visit");
+            _keeper.DailyTick();
+            Logged("visits left out 1, patrols left out 1");
+        });
+
+        Run("calm times: he keeps his word when he has to recruit after the patrol", () =>
+        {
+            MBRandom.Fixed = 0.4f;
+            MobileParty p = Idle();
+            Settlement home = Own(p, "Home", isCastle: true), town = Place("Town", _vale), v = OwnVillage(p, "V", home);
+            (AIBehaviorData, float)[] options = [Patrol(v, 1.5f), Visit(home, 0.1f), Visit(town, 0.1f)];
+            home.Town.Security = 10f;
+            RidesOut(p, options);
+            int limit = p.Party.PartySizeLimit;
+            p.Party.PartySizeLimit = 150; // 100 men = 67%
+            Wait(24 * 7);
+            Think(p, options);
+            True(PlanOf(p) is { Calm: null, NextCalmStep: CalmStep.Home }, "men first, then home as he said");
+            p.Party.PartySizeLimit = limit;
+            PlanOf(p).DropGoals();
+            Think(p, options);
+            True(PlanOf(p).Calm.Step == CalmStep.Home, "home");
+        });
+
+        Run("calm times: where a relative patrols already, the land is no longer preferred", () =>
+        {
+            MBRandom.Fixed = null;
+            MobileParty one = Idle(), two = Idle(one);
+            Settlement bad = Own(one, "Bad", isCastle: true), other = Own(one, "Other", isCastle: true);
+            Settlement a = OwnVillage(one, "A", bad), b = OwnVillage(one, "B", bad), c = OwnVillage(one, "C", other);
+            bad.Town.Security = 10f;
+            RidesOut(one, Patrol(a, 1.5f));
+            int unsafeLand = 0, rounds = 600;
+            for (int i = 0; i < rounds; i++)
+            {
+                RidesOut(two, Patrol(b, 1.5f), Patrol(c, 1.5f));
+                if (two.TargetSettlement == b) unsafeLand++;
+            }
+
+            True(unsafeLand > rounds * 0.4f && unsafeLand < rounds * 0.6f, $"half and half, was {100f * unsafeLand / rounds:0}%");
+        });
+
+        Run("calm times: whoever holds a village of his own looks after it, also in safe land", () =>
+        {
+            UseBellum();
+            MBRandom.Fixed = 0.4f;
+            MobileParty p = Idle();
+            Settlement home = Own(p, "Home", isCastle: true), mine = OwnVillage(p, "Mine", home);
+            home.Town.Security = 100f;
+            BellumLordships.Villages[p.LeaderHero] = mine;
+            Stay(p, home);
+            Think(p, Visit(home, 0.5f), Visit(mine, 0.2f), Patrol(mine, 1.5f));
+            True(PlanOf(p).Calm is { Step: CalmStep.Home, Shortcut: null }, "he will ride there");
+        });
+
+        Run("calm times: share of the time on patrol, never two patrols in a row", () =>
+        {
+            foreach ((float security, float low, float high) in new[] { (10f, 0.47f, 0.65f), (50f, 0.28f, 0.44f), (90f, 0.08f, 0.22f) })
+            {
+                MBRandom.Fixed = null;
+                MobileParty p = Idle();
+                Settlement home = Own(p, "Home"), town = Place("Town", _vale), a = OwnVillage(p, "A", home), b = OwnVillage(p, "B", home);
+                home.Town.Security = security;
+                Stay(p, home);
+                (AIBehaviorData, float)[] options = [Patrol(a, 1.5f), Patrol(b, 1.5f), Visit(home, 0.1f), Visit(town, 0.1f)];
+                int patrol = 0, hours = 4 * 2000;
+                CalmPlan last = null;
+                for (int i = 0; i < hours; i++)
+                {
+                    Think(p, options);
+                    CalmPlan calm = PlanOf(p).Calm;
+                    if (calm?.Step == CalmStep.Patrol) patrol++;
+                    if (last != null && calm != last && calm?.Step == CalmStep.Patrol) True(last.Step != CalmStep.Patrol, "two patrols in a row");
+                    last = calm;
+                    if (p.DefaultBehavior == AiBehavior.GoToSettlement && p.CurrentSettlement != p.TargetSettlement) Stay(p, p.TargetSettlement);
+                    else if (p.DefaultBehavior == AiBehavior.PatrolAroundPoint) Leave(p);
+                    Wait(6);
+                }
+
+                float share = (float)patrol / hours;
+                Console.WriteLine($"      security {security}: {100f * share:0}% of the time on patrol");
+                True(share > low && share < high, $"security {security}: {100f * share:0}% on patrol");
+            }
         });
 
         Run("calm times: never two patrols around the same place", () =>
@@ -941,9 +1103,22 @@ internal static partial class Program
         return place;
     }
 
-    private static Settlement OwnVillage(MobileParty lord, string name)
+    // His next step is a patrol.
+    private static void RidesOut(MobileParty party, params (AIBehaviorData, float)[] options)
+    {
+        _keeper.AiHourlyTick(party, new PartyThinkParams());
+        PlanOf(party).ForgetCalm();
+        PlanOf(party).DropGoals();
+        PlanOf(party).NextCalmStep = CalmStep.Patrol;
+        Think(party, options);
+    }
+
+    private static Settlement OwnVillage(MobileParty lord, string name, Settlement bound = null)
     {
         Settlement village = Village(name, (Kingdom)lord.MapFaction);
+        village.Village.Settlement = village;
+        village.Village.Bound = bound;
+        bound?.Town.Villages.Add(village.Village);
         village.OwnerClan = lord.LeaderHero.Clan;
         ((MBList<Settlement>)lord.MapFaction.Settlements).Add(village);
         return village;

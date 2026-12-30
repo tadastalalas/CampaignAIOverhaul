@@ -11,6 +11,35 @@ namespace TaleWorlds.Library
 
     public class MBList<T> : MBReadOnlyList<T> { }
 
+    public struct Vec2
+    {
+        public float x, y;
+        public Vec2(float a, float b) => (x, y) = (a, b);
+        public float LengthSquared => x * x + y * y;
+        public float Length => MathF.Sqrt(LengthSquared);
+        public float Distance(Vec2 v) => (this - v).Length;
+        public float DotProduct(Vec2 v) => x * v.x + y * v.y;
+        public Vec2 RightVec() => new(y, -x);
+        public Vec2 LeftVec() => new(-y, x);
+        public float Normalize()
+        {
+            float length = Length;
+            (x, y) = length > 1E-05f ? (x / length, y / length) : (0f, 1f);
+            return length;
+        }
+
+        public Vec2 Normalized()
+        {
+            Vec2 copy = this;
+            copy.Normalize();
+            return copy;
+        }
+
+        public static Vec2 operator +(Vec2 a, Vec2 b) => new(a.x + b.x, a.y + b.y);
+        public static Vec2 operator -(Vec2 a, Vec2 b) => new(a.x - b.x, a.y - b.y);
+        public static Vec2 operator *(Vec2 a, float f) => new(a.x * f, a.y * f);
+    }
+
     public static class MBMath
     {
         public static float Map(float input, float inputMinimum, float inputMaximum, float outputMinimum, float outputMaximum) =>
@@ -241,7 +270,7 @@ namespace TaleWorlds.CampaignSystem.Settlements
         public static MBReadOnlyList<Village> All = new MBList<Village>();
         public enum VillageStates { Normal, BeingRaided, ForcedForVolunteers, ForcedForSupplies, Looted }
         public VillageStates VillageState;
-        public Settlement Settlement;
+        public Settlement Settlement, Bound;
         public float Hearth = 300f;
         public int GetHearthLevel() => Hearth < 200f ? 0 : Hearth < 600f ? 1 : 2;
     }
@@ -249,7 +278,7 @@ namespace TaleWorlds.CampaignSystem.Settlements
     public class Town
     {
         public Settlement Settlement;
-        public float Prosperity = 1000f, FoodStocks = 100f, FoodChange, SoldFood;
+        public float Prosperity = 1000f, Security = 50f, FoodStocks = 100f, FoodChange, SoldFood;
         public float FoodChangeWithoutMarketStocks => FoodChange - SoldFood;
         public int WallLevel = 1;
         public int GetWallLevel() => WallLevel;
@@ -381,7 +410,7 @@ namespace TaleWorlds.CampaignSystem.Party
         public static bool IsFleeBehavior(AiBehavior behavior) => behavior is AiBehavior.FleeToPoint or AiBehavior.FleeToGate or AiBehavior.FleeToParty;
         public Settlement TargetSettlement, CurrentSettlement;
         public MobileParty TargetParty;
-        public CampaignVec2 Position;
+        public CampaignVec2 Position, AiBehaviorTarget, TargetPosition;
         private Settlement _besieged;
         private Siege.BesiegerCamp _camp;
 
@@ -753,6 +782,10 @@ namespace TaleWorlds.CampaignSystem
     {
         private readonly float _x, _y;
         public CampaignVec2(float x, float y) => (_x, _y) = (x, y);
+        public CampaignVec2(TaleWorlds.Library.Vec2 position, bool isOnLand) => (_x, _y) = (position.x, position.y);
+        public float X => _x;
+        public float Y => _y;
+        public TaleWorlds.Library.Vec2 ToVec2() => new(_x, _y);
         public float Distance(CampaignVec2 other) => MathF.Sqrt((_x - other._x) * (_x - other._x) + (_y - other._y) * (_y - other._y));
     }
 
@@ -1030,6 +1063,7 @@ namespace CampaignAIOverhaul.Core
         internal static bool AskLords = true;
         internal static bool ShowReasons = true;
         internal static bool OtherModsInfluence = true;
+        internal static bool BanditsRunAway = true;
         internal static bool FollowWarAims = true;
         internal static bool FeudsAndRebellions = true;
         internal static bool WarWill = true;

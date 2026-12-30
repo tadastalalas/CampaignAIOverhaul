@@ -129,5 +129,7 @@
 		<string id="CAI_k1DyQj4" text="이유: 성일을 보낼 곳: {PLACE}." />
 		<string id="CAI_Rn8HbZ7" text="순례 중이오. 내 신앙의 성지는 {PLACE}." />
 		<string id="CAI_e4LgUw9" text="{PLACE}에서 성일을 보내고 싶소." />
+		<string id="CAI_pZ3kVw8" text="도적이 제대로 도망침" />
+		<string id="CAI_H6yTc1M" text="모드가 없는 게임에서는 도시 근처에 사는 도적이 수비대를 두려워하면 도시 앞에서 이리저리 뛰어다니거나 그냥 멈춰 서 있습니다. 이 설정을 켜면 다른 곳에서처럼 한동안 곧장 도망칩니다. 두려워하는 도시가 단지 지나가는 길에 있을 때는 돌아서 갑니다. [기본값: 활성화]" />
 	</strings>
 </base>

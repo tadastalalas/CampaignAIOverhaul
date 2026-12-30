@@ -414,6 +414,7 @@ internal static partial class Program
         RunPart16();
         RunPart17();
         RunPart18();
+        RunBandits();
     }
 
     // Random worlds: nothing may throw, he may only follow options with a score, and fewer orders must stay unfinished.

@@ -129,5 +129,7 @@
 		<string id="CAI_k1DyQj4" text="Motivo: el día santo en {PLACE}." />
 		<string id="CAI_Rn8HbZ7" text="Estoy de peregrinación. {PLACE} es un lugar santo de mi fe." />
 		<string id="CAI_e4LgUw9" text="Quiero pasar el día santo en {PLACE}." />
+		<string id="CAI_pZ3kVw8" text="Los bandidos huyen de verdad" />
+		<string id="CAI_H6yTc1M" text="En el juego sin mods, los bandidos que viven cerca de una ciudad corren de un lado a otro delante de ella cuando temen a su guarnición, o simplemente se quedan quietos. Con esta opción huyen en línea recta durante un rato, como hacen en cualquier otro lugar. Cuando una ciudad que temen solo está en su camino, la rodean. [Predeterminado: activado]" />
 	</strings>
 </base>
