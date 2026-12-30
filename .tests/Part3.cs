@@ -345,7 +345,23 @@ internal static partial class Program
 
     private static void RunAttacker()
     {
-        Run("attacker: when the battle ends the siege, the game's own attacker is back", () =>
+        Run("attacker: a save of 1.5.7 where a helper is the attacker, put right only with the setting and only during a siege", () =>
+        {
+            foreach ((bool help, bool besieged) in new[] { (true, true), (false, true), (true, false) })
+            {
+                Reset();
+                ModSettings.HelpBesieged = help;
+                Settlement x = Fort("X", Us);
+                MobileParty besieger = Lord(Them), helper = At(5f);
+                Besiege(x, besieger);
+                x.LastAttackerParty = helper;
+                if (!besieged) EndSiege(x);
+                _keeper.HourlyTickSettlement(x);
+                True(x.LastAttackerParty == (help && besieged ? besieger : helper), $"help {help}, besieged {besieged}");
+            }
+        });
+
+        Run("attacker: the besieger stays the attacker, also when the battle ends the siege", () =>
         {
             foreach (string end in new[] { "relieved", "stormed", "left", "off" })
             {
@@ -359,19 +375,19 @@ internal static partial class Program
                 if (end == "left") besieger.MapEvent = null;
                 if (end == "off") ModSettings.HelpBesieged = false;
                 EndSiege(x);
-                True(x.LastAttackerParty == (end == "relieved" ? helper : besieger), end);
+                True(x.LastAttackerParty == besieger, end);
             }
         });
     }
 
-    // MapEvent.Initialize: whoever starts a battle at a place becomes its attacker. A strong fleet breaks the blockade at once, that battle
-    // is over before anybody hears of it (BlockadeBattleEventComponent.CheckLiftingBlockade).
+    // MapEvent.Initialize (1.5.8): only who attacks the place itself becomes its attacker, here one of the besiegers. A strong fleet breaks
+    // the blockade at once, that battle is over before anybody hears of it (BlockadeBattleEventComponent.CheckLiftingBlockade).
     private static void Fight(Settlement place, MobileParty attacker, MobileParty defender, MapEvent battle)
     {
         battle.MapEventSettlement = place;
         battle.AttackerSide = new MapEventSide { LeaderParty = attacker.Party };
         if (!battle.IsFinalized) attacker.MapEvent = defender.MapEvent = battle;
-        place.LastAttackerParty = attacker;
+        if (attacker.BesiegedSettlement == place) place.LastAttackerParty = attacker;
         _keeper.OnMapEventStarted(battle, attacker.Party, defender.Party);
         _watcher.OnMapEventStarted(battle, attacker.Party, defender.Party);
     }

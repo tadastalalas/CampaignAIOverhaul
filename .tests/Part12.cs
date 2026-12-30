@@ -31,26 +31,30 @@ internal static partial class Program
             True(DramalordApi.ResentmentOf(one, other) == 70 && DramalordApi.ResentmentOf(other, one) == 0, "one-sided");
             True(DramalordApi.BondOf(other, one) == BondKind.FriendWithBenefits, "the bond");
 
-            DramaQueries.Fails = true;
+            Dramalord.DramalordApi.BondFails = true;
             True(DramalordApi.BondOf(one, other) == BondKind.None && DramalordApi.BondOf(one, other) == BondKind.None, "the bond fails");
             Equal(1, CaiLog.Errors.Count, "logged once");
             Equal(70, DramalordApi.ResentmentOf(one, other), "the other call goes on");
-            DramaWorld.Fails = true;
+            Dramalord.DramalordApi.ResentmentFails = true;
             Equal(0, DramalordApi.ResentmentOf(one, other), "now this one, too");
             Equal(2, CaiLog.Errors.Count, "logged");
             CaiLog.Errors.Clear();
         });
 
-        Run("Dramalord: another version", () =>
+        Run("Dramalord: a version before 6.0.9 without the calls, and one that changed them", () =>
         {
             Hero one = Lord().LeaderHero, other = Lord().LeaderHero;
-            DramalordApi.Connect(typeof(OtherQueries), typeof(OtherWorld));
-            True(DramalordApi.IsPresent && DramalordApi.Missing.SequenceEqual(new[] { "BondOf", "Resentment" }), string.Join(", ", DramalordApi.Missing));
-            True(DramalordApi.BondOf(one, other) == BondKind.None && DramalordApi.ResentmentOf(one, other) == 0, "no answer instead of a wrong one");
+            foreach (Type api in new[] { null, typeof(Dramalord.OtherApi) })
+            {
+                DramalordApi.Connect(typeof(Program).Assembly, api);
+                True(DramalordApi.IsPresent && DramalordApi.Missing.SequenceEqual(new[] { "GetBond", "GetResentment" }), string.Join(", ", DramalordApi.Missing));
+                True(DramalordApi.BondOf(one, other) == BondKind.None && DramalordApi.ResentmentOf(one, other) == 0, "no answer instead of a wrong one");
+            }
+
             _politics.HourlyTick();
-            Logged("Missing, the mod goes on without them: BondOf, Resentment");
-            DramalordApi.Connect(typeof(DramaQueries), null);
-            True(DramalordApi.Missing.SequenceEqual(new[] { "Resentment" }), "a type is missing");
+            Logged("Missing, the mod goes on without them: GetBond, GetResentment");
+            DramalordApi.Connect(null, null);
+            True(!DramalordApi.IsPresent && DramalordApi.Missing.Count == 0, "without Dramalord nothing is missing");
         });
 
         Run("captives: love, hatred and the duty to the ruler", () =>
@@ -326,14 +330,14 @@ internal static partial class Program
     {
         ModSettings.LoveAndHatred = true;
         DramalordApi.Connect(null, null);
-        DramaQueries.Fails = DramaWorld.Fails = false;
+        Dramalord.DramalordApi.BondFails = Dramalord.DramalordApi.ResentmentFails = false;
         DramaWorld.Current = null;
         HeartsLog.Clear();
     }
 
     private static void Drama()
     {
-        DramalordApi.Connect(typeof(DramaQueries), typeof(DramaWorld));
+        DramalordApi.Connect(typeof(Program).Assembly, typeof(Dramalord.DramalordApi));
         DramaWorld.Current = new DramaWorld();
     }
 

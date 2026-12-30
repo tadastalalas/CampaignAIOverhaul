@@ -16,9 +16,9 @@ namespace CampaignAIOverhaul.Behaviors;
 // CAI-FEATURE: Lords help besieged places: rebels and other clans without a kingdom defend their own places, too | gate: setting:HelpBesieged
 internal sealed partial class GoalKeeper
 {
-    // Whoever starts a battle at a place becomes its attacker (MapEvent.Initialize). When that is one of the helpers, the game sees no
-    // enemy there any more: it offers nobody to defend the place, and those on their way go home. Lords make no decisions during a
-    // battle, so this comes in time.
+    // When the attacker of a place is one of its helpers, the game sees no enemy there any more: it offers nobody to defend the place, and
+    // those on their way go home. Up to 1.5.7 a helper who began a battle at the walls became the attacker. Since 1.5.8 only an attack on
+    // the place itself counts (MapEvent.Initialize), so this is for the cases below. Lords make no decisions during a battle: it comes in time.
     public override void OnMapEventStarted(MapEvent mapEvent, PartyBase attackerParty, PartyBase defenderParty)
     {
         if (mapEvent.MapEventSettlement is { } place) KeepAttacker(place);
@@ -33,24 +33,10 @@ internal sealed partial class GoalKeeper
         }
     }
 
-    // For a save from the middle of such a battle, and when the lord who began the siege leaves the others.
+    // For a save of 1.5.7 from the middle of such a battle, and when the lord who began the siege leaves the others.
     public override void HourlyTickSettlement(Settlement settlement) => KeepAttacker(settlement);
 
-    // When the battle ends the siege, the game's own attacker comes back: it reads him while it clears up (MobileParty.RemoveParty).
-    public override void OnSiegeEventEnded(SiegeEvent siegeEvent)
-    {
-        BreakIns.Forget(siegeEvent.BesiegedSettlement);
-        if (_isBroken || !ModSettings.HelpBesieged) return;
-        try
-        {
-            Settlement place = siegeEvent.BesiegedSettlement;
-            if (place.LastAttackerParty?.MapEvent is { } battle && battle.MapEventSettlement == place) place.LastAttackerParty = battle.AttackerSide.LeaderParty?.MobileParty;
-        }
-        catch (Exception ex)
-        {
-            TurnOff(ex);
-        }
-    }
+    public override void OnSiegeEventEnded(SiegeEvent siegeEvent) => BreakIns.Forget(siegeEvent.BesiegedSettlement);
 
     // As long as a siege lasts, the attacker of the place is one of the besiegers.
     private void KeepAttacker(Settlement place)

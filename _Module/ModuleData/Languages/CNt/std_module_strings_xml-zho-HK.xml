@@ -4,7 +4,7 @@
 		<tag language="繁體中文" />
 	</tags>
 	<strings>
-		<string id="CAI_q7RkT2z" text="戰役AI大修" />
+		<string id="CAI_q7RkT2z" text="戰役 AI 大修" />
 		<string id="CAI_Vd4mX9e" text="技術設定" />
 		<string id="CAI_bW8nJ5s" text="除錯日誌" />
 		<string id="CAI_hY3cL6p" text="除錯日誌（僅限英文）。[ 預設：停用 ]" />
@@ -18,13 +18,13 @@
 		<string id="CAI_IEIP9om" text="王國一次只專注一場戰爭" />
 		<string id="CAI_E8H23br" text="邊境上有多個敵人的統治者會選定一個主要敵人並優先進攻。敵人過多時，王國只會防守，並收復屬於自身文化的地方。家園受到威脅的領主和心懷不滿的領主不會加入他人的軍團。如果由你統治，則由王國介面中的戰爭策略決定進攻誰。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
 		<string id="CAI_HyyQ0D7" text="戰敗的領主先休整" />
-		<string id="CAI_WKnnetk" text="兵力不足其所能供養人數40%的領主會停止劫掠、圍攻、追擊和巡邏。他會招募、療傷並購買食物，直到恢復到80%，最多14天。他仍會保衛本國的地方。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_WKnnetk" text="兵力不足其所能供養人數 40% 的領主會停止掠奪、圍攻、追擊和巡邏。他會招募、療傷並購買食物，直到恢復到 80%，最多 14 天。他仍會保衛本國的地方。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
 		<string id="CAI_LkFZg6R" text="領主會解救俘虜" />
 		<string id="CAI_mikVVAP" text="當領主得知自己的統治者、親屬或朋友被俘，而俘獲者就在附近時，他追擊俘獲者的意願會加倍。軍團會優先圍攻關押著本國領主的城鎮或城堡，尤其是關押著本國統治者的地方。消息傳播需要時間。你被俘時與其他俘虜同等對待。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
 		<string id="CAI_9lw0Tgg" text="領主會復仇" />
-		<string id="CAI_rpdeUpW" text="曾經被俘的領主，或家族村莊遭到劫掠的領主，會在21天內優先追擊和圍攻肇事的家族。這對你同樣有效。與你結下血仇的家族，在血仇化解之前會一直如此。使用模組Bonds of Calradia並啟用「領主聽從愛與恨」時，領主還會向他所怨恨之人的家族復仇，例如為被殺的親人。這絕不會針對你。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
-		<string id="CAI_Yx3Rj8C" text="劫掠取決於性格與憤怒" />
-		<string id="CAI_p6KdU0h" text="殘忍的領主更常劫掠村莊，仁慈的領主很少這樣做。領主會優先劫掠富裕的村莊，以及他們憎恨或想要報復的家族的村莊，並放過非常貧窮的村莊。這對你同樣有效。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_rpdeUpW" text="曾經被俘的領主，或家族村莊遭到掠奪的領主，會在 21 天內優先追擊和圍攻肇事的家族。這對你同樣有效。與你結下血仇的家族，在血仇化解之前會一直如此。使用模組 Bonds of Calradia 並啟用「領主聽從愛與恨」時，領主還會向他所怨恨之人的家族復仇，例如為被殺的親人。這絕不會針對你。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_Yx3Rj8C" text="掠奪取決於性格與憤怒" />
+		<string id="CAI_p6KdU0h" text="殘忍的領主更常掠奪村莊，仁慈的領主很少這樣做。領主會優先掠奪富裕的村莊，以及他們憎恨或想要報復的家族的村莊，並放過非常貧窮的村莊。這對你同樣有效。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
 		<string id="CAI_Tq8Wz2F" text="領主顯示其行動原因" />
 		<string id="CAI_d4NsKx7" text="你的王國及其盟友的領主和軍團的提示框會顯示他們前往某地的原因，例如解救俘虜或復仇，或者他們的下一個目標。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
 		<string id="CAI_Zb6RgP1" text="原因：{LORD}被囚禁在那裡。" />
@@ -41,17 +41,17 @@
 		<string id="CAI_e3CgRt1" text="下一個目標：{PLACE}" />
 		<string id="CAI_eeH5dGu" text="Bellum Civile" />
 		<string id="CAI_Op0XCBA" text="領主遵循戰爭目標" />
-		<string id="CAI_XmnLUXU" text="僅在使用模組Bellum Civile時有效。領主優先選擇戰爭目標所指定的地點，軍團優先選擇其統帥家族擁有宣稱的地點。他們不太願意劫掠已經帶來戰爭分數的村莊。統治者選擇主要敵人時也會考慮戰爭目標和戰爭分數。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
-		<string id="CAI_OODUCRN" text="世仇與叛亂優先" />
-		<string id="CAI_P6rvxCJ" text="僅在使用模組Bellum Civile時有效。在私人紛爭中，雙方爭奪有爭議的地點，大多不理會其他地點。發生叛亂時，王國先對付叛軍。圍攻王國的外國勢力比兩者都優先。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_XmnLUXU" text="僅在使用模組 Bellum Civile 時有效。領主優先選擇戰爭目標所指定的地點，軍團優先選擇其統帥家族擁有宣稱的地點。他們不太願意掠奪已經帶來戰爭分數的村莊。統治者選擇主要敵人時也會考慮戰爭目標和戰爭分數。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_OODUCRN" text="紛爭與叛亂優先" />
+		<string id="CAI_P6rvxCJ" text="僅在使用模組 Bellum Civile 時有效。在私人紛爭中，雙方爭奪有爭議的地點，大多不理會其他地點。發生叛亂時，王國先對付叛軍。圍攻王國的外國勢力比兩者都優先。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
 		<string id="CAI_5TEOnEq" text="領主會厭倦戰爭" />
-		<string id="CAI_uZjVqy6" text="僅在使用模組Bellum Civile時有效。家族戰爭意願低於25的領主較少發動圍攻和劫掠。和談期間，沒有人會對該敵人發動新的圍攻或劫掠。領主仍會防守和援助。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_uZjVqy6" text="僅在使用模組 Bellum Civile 時有效。家族戰爭意願低於 25 的領主較少發動圍攻和掠奪。和談期間，沒有人會對該敵人發動新的圍攻或掠奪。領主仍會防守和援助。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
 		<string id="CAI_BwVM6PS" text="原因：這是私人紛爭中有爭議的地點。" />
 		<string id="CAI_3A62rCf" text="原因：這是戰爭目標之一。" />
 		<string id="CAI_P7Bl5DB" text="原因：他們的家族對這裡擁有宣稱。" />
 		<string id="CAI_udwagox" text="原因：先對付叛軍。" />
 		<string id="CAI_Bk3nQz7" text="領主會突入被圍攻的地方" />
-		<string id="CAI_u8RfWm2" text="當沒有人能從外面解救被圍攻的城鎮或城堡時，同一王國的領主可能會殺進去，最多兩支部隊：所有者的家族、近親和好友。當王國只剩下一兩座城鎮和城堡時，可以來兩支以上，統治者也會像守衛自己的領地一樣守衛它們。這取決於他們的關係、勇氣以及那裡是否還守得住。他們在突入時會損失士兵，並一直留到圍攻結束。被圍攻的地方會用庫存供養裡面的部隊，也包括你的部隊。僅在啟用「領主會援救被圍攻的地方」時有效。被圍攻的地方的巡邏隊可能會在夜裡溜回去，你的也一樣。你家族的領主和同伴絕不會自行殺進去。 [ 預設：啟用 ]" />
+		<string id="CAI_u8RfWm2" text="當沒有人能從外面解救被圍攻的城鎮或城堡時，同一王國的領主可能會殺開一條路突入，最多兩支部隊：所有者的家族、近親和好友。當王國只剩下一兩座城鎮和城堡時，前來的部隊可以超過兩支，統治者也會像守衛自己的領地一樣守衛它們。這取決於他們的關係、勇氣以及那裡是否還守得住。他們在突入時會損失士兵，並一直留到圍攻結束。被圍攻的地方會用庫存供養裡面的部隊，也包括你的部隊。僅在啟用「領主會援救被圍攻的地方」時有效。被圍攻的地方的巡邏隊可能會在夜裡溜回去，你的也一樣。你家族的領主和同伴絕不會自行突入。[ 預設：啟用 ]" />
 		<string id="CAI_Nx5TjL4" text="突入的最多人數" />
 		<string id="CAI_y2HsVc9" text="人數更多的領主不會突入被圍攻的地方。統治者和所有者的家族不受此限；當王國只剩下一兩座城鎮和城堡時，所有領主都不受此限。同樣的規則也適用於你，按你整支軍團的總人數計算，即使領主不突入時也一樣。 [ 預設：200 ]" />
 		<string id="CAI_Jh7wQe3" text="軍團會迎戰敵方軍團" />
@@ -60,30 +60,30 @@
 		<string id="CAI_g7ZtKo5" text="{LORD}已突入{PLACE}，途中損失了{MEN}人。" />
 		<string id="CAI_Qe4LbX8" text="你的人太多，無法突入。最多只有{MEN}人能通過。" />
 		<string id="CAI_Rw7nF2k" text="領主歸來時兵力很少" />
-		<string id="CAI_g5MzT8v" text="新的領主部隊會在其家族或王國最近的地方以7到20人起步，例如戰敗的領主歸來時。這些人來自其家族的駐軍，以及他付錢招募的志願兵。傭兵會帶來自己的兵種。戰役開始時的部隊保持不變。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_g5MzT8v" text="新的領主部隊起初只有 7 到 20 人，出現在其家族或王國最近的地方，例如戰敗的領主歸來時。這些人來自其家族的駐軍，以及他付錢招募的志願兵。傭兵會帶來自己的兵種。戰役開始時的部隊保持不變。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
 		<string id="CAI_Hj4pC9s" text="傭兵招募自己的兵種" />
 		<string id="CAI_x3QbL6d" text="為王國效力的傭兵進入城鎮時，可以按正常價格招募少量自己的兵種，每天最多一次。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
 		<string id="CAI_Lm9sYc4" text="其他模組可以影響領主" />
-		<string id="CAI_a7VrJt3" text="其他模組可以讓某個地點對領主更有或更沒有吸引力，或者阻止他們發動新的圍攻或劫掠。領主仍然自己做決定。只有在你使用具有此功能的模組時才有作用。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_a7VrJt3" text="其他模組可以讓某個地點對領主更有或更沒有吸引力，或者阻止他們發動新的圍攻或掠奪。領主仍然自己做決定。只有在你使用具有此功能的模組時才有作用。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
 		<string id="CAI_Kd2hNw8" text="原因：{TEXT}" />
 		<string id="CAI_Dr5mWq8" text="愛與恨（Dramalord、Bonds of Calradia）" />
 		<string id="CAI_Lv2xHt6" text="領主聽從愛與恨" />
-		<string id="CAI_s9EbKc3" text="僅在使用模組Dramalord或Bonds of Calradia時有效。領主把情人、未婚夫妻和祕密配偶當作自己的配偶：會去解救他們，也會為他們衝入被圍攻的地方。朋友同樣算數。對某人懷有深仇的領主不會解救他，不會援助他被圍攻的地方，也不會與他同在一支軍團。統治者、家人和自己的家族除外。憎恨你的領主不能被召入你的軍團，除非你是統治者。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_s9EbKc3" text="僅在使用模組 Dramalord 或 Bonds of Calradia 時有效。領主把情人、未婚夫妻和祕密配偶當作自己的配偶：會去解救他們，也會為他們突入被圍攻的地方。朋友同樣算數。對某人懷有深仇的領主不會解救他，不會援助他被圍攻的地方，也不會與他同在一支軍團。統治者、家人和自己的家族除外。憎恨你的領主不能被召入你的軍團，除非你是統治者。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
 		<string id="CAI_Zn7uYf4" text="{LORD}憎恨你，不願加入你的軍團。" />
 		<string id="CAI_Cw6tLm3" text="領主享受平靜時光" />
-		<string id="CAI_h2VqRz8" text="在和平時期，或戰爭遠離自己的領地時，領主在部隊足夠強大後便不再匆忙。他們先在家中停留幾天，地點始終不變，然後巡視自己的領地，之後參加錦標賽或拜訪朋友。一旦某地需要援助、軍團召集或糧食耗盡，這一切立即結束。使用模組Dramalord或Bonds of Calradia時，如果你停留在朋友或情人所屬王國的城鎮或城堡，他們也可能來拜訪你。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_h2VqRz8" text="在和平時期，或戰爭遠離自己的領地時，領主在部隊足夠強大後便不再匆忙。他們先在家中停留幾天，地點始終不變，然後巡視自己的領地，之後參加競技大賽或拜訪朋友。一旦某地需要援助、軍團召集或糧食耗盡，這一切立即結束。使用模組 Dramalord 或 Bonds of Calradia 時，如果你停留在朋友或情人所屬王國的城鎮或城堡，他們也可能來拜訪你。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
 		<string id="CAI_Wy5dKp1" text="詢問領主在做什麼" />
 		<string id="CAI_m8XsBn4" text="在與率領部隊的領主交談時，增加問題「你現在在做什麼？」。朋友和你王國的領主會告訴你一切，陌生人只會透露一點。無法詢問敵人和不喜歡你的領主。[ 預設：啟用 ]" />
 		<string id="CAI_Ut3gFx9" text="原因：時局平靜，在家休息。" />
 		<string id="CAI_e7JrMc2" text="原因：照看自己的村莊。" />
-		<string id="CAI_Ns4hQv6" text="原因：{PLACE}的錦標賽。" />
+		<string id="CAI_Ns4hQv6" text="原因：{PLACE}的競技大賽。" />
 		<string id="CAI_z1PkYw5" text="原因：拜訪{LORD}。" />
 		<string id="CAI_Ob9cTd7" text="原因：時局平靜，在友好的城鎮休息。" />
 		<string id="CAI_Eq8zUk2" text="原因：能夠戰勝這支敵方軍團。" />
 		<string id="CAI_Rt5vHj2" text="你現在在做什麼？" />
 		<string id="CAI_a4LpXc8" text="我們正向{PLACE}進軍，志在必得。" />
 		<string id="CAI_Gk9wSz3" text="我們正在圍攻{PLACE}。" />
-		<string id="CAI_n6QyDb1" text="我要去劫掠{PLACE}。" />
+		<string id="CAI_n6QyDb1" text="我要去掠奪{PLACE}。" />
 		<string id="CAI_Vf2mTe7" text="{PLACE}遭到攻擊，我正趕去救援。" />
 		<string id="CAI_u3BxRk5" text="我們剛剛拿下{PLACE}，我留下來確保它不會丟掉。" />
 		<string id="CAI_Jd8nWq4" text="我的部隊狀況不佳。我在尋找兵員、食物，也想休整一下。" />
@@ -95,7 +95,7 @@
 		<string id="CAI_Pc6hJx1" text="我正在回家的路上，前往{PLACE}。" />
 		<string id="CAI_q2TzGm5" text="我在照看{PLACE}。那裡的人應該不時見到自己的領主。" />
 		<string id="CAI_Lh8bEs7" text="我在{PLACE}周邊巡邏，保障道路安全。" />
-		<string id="CAI_w3NkCy4" text="{PLACE}有一場錦標賽，我不想錯過。" />
+		<string id="CAI_w3NkCy4" text="{PLACE}有一場競技大賽，我不想錯過。" />
 		<string id="CAI_Dz5pUr9" text="我來{PLACE}看望你。" />
 		<string id="CAI_f1XvQa6" text="我在{PLACE}拜訪{LORD}。" />
 		<string id="CAI_Sj7gMt2" text="我在{PLACE}清靜幾天。" />
@@ -108,9 +108,9 @@
 		<string id="CAI_r8DcPw2" text="這大約還要花我{DAYS}天。" />
 		<string id="CAI_Fu1kXs9" text="之後我要回家，回{PLACE}。" />
 		<string id="CAI_v5HzRb6" text="之後我會巡視自己的領地。" />
-		<string id="CAI_Qm7eGj4" text="之後我會找一場錦標賽，或者拜訪朋友。" />
+		<string id="CAI_Qm7eGj4" text="之後我會找一場競技大賽，或者拜訪朋友。" />
 		<string id="CAI_c2NtLy8" text="之後我要去{PLACE}。" />
-		<string id="CAI_Zx6wKf3" text="正在打仗。別的你休想從我這裡聽到。" />
+		<string id="CAI_Zx6wKf3" text="正在打仗。別的我就不多說了。" />
 		<string id="CAI_j9PbUd1" text="我在趕路。去哪裡是我自己的事。" />
 		<string id="CAI_Hs4vCq7" text="我在休息，僅此而已。" />
 		<string id="CAI_l3TgMr5" text="我在維護道路安全。" />
@@ -120,7 +120,7 @@
 		<string id="CAI_Vq3nRb7" text="原因：為被殺的親人向{CLAN}家族復仇。" />
 		<string id="CAI_Fv8tRq3" text="信仰（Faiths of Calradia）" />
 		<string id="CAI_h6WzLk9" text="領主遵從自己的信仰" />
-		<string id="CAI_Ps2nXd7" text="僅在使用模組Faiths of Calradia時有效。遵行信仰和虔誠的領主想奪回自己信仰失去的聖城，他們的統治者在選擇主要敵人時也會考慮這些聖城。他們會追擊攜帶其信仰聖物的敵人，你也不例外。他們較少劫掠同信仰的村莊，更多劫掠敵對信仰的村莊，並且即使不喜歡自己的統治者，也會援助被圍攻的聖城。平靜時期，他們每季朝聖一次，並在聖城度過聖日。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
+		<string id="CAI_Ps2nXd7" text="僅在使用模組 Faiths of Calradia 時有效。遵行信仰和虔誠的領主想奪回自己信仰失去的聖城，他們的統治者在選擇主要敵人時也會考慮這些聖城。他們會追擊攜帶其信仰聖物的敵人，你也不例外。他們較少掠奪同信仰的村莊，更多掠奪敵對信仰的村莊，並且即使不喜歡自己的統治者，也會援助被圍攻的聖城。平靜時期，他們每季朝聖一次，並在聖城度過聖日。你自己家族的部隊不受影響。[ 預設：啟用 ]" />
 		<string id="CAI_Yb4JmG1" text="原因：{PLACE}是其信仰的聖地。" />
 		<string id="CAI_q9KcTv5" text="原因：{LORD}攜帶著其信仰的聖物。" />
 		<string id="CAI_Hx3RfW8" text="原因：{PLACE}的聖物。" />
@@ -129,7 +129,7 @@
 		<string id="CAI_k1DyQj4" text="原因：{PLACE}的聖日。" />
 		<string id="CAI_Rn8HbZ7" text="我正在朝聖。{PLACE}是我信仰的聖地。" />
 		<string id="CAI_e4LgUw9" text="我想在{PLACE}度過聖日。" />
-		<string id="CAI_pZ3kVw8" text="匪徒會真正逃跑" />
-		<string id="CAI_H6yTc1M" text="在未安裝模組的遊戲中，盤踞在城鎮附近的匪徒害怕駐軍時，會在城鎮前來回亂跑，或者乾脆站著不動。啟用此選項後，他們會像在其他地方一樣，徑直逃開一段時間。如果他們害怕的城鎮只是在途中，他們會繞過去。[ 預設：啟用 ]" />
+		<string id="CAI_pZ3kVw8" text="強盜會真正逃跑" />
+		<string id="CAI_H6yTc1M" text="在原版遊戲中，盤踞在城鎮附近的強盜害怕駐軍時，會在城鎮前來回亂跑，或者乾脆站著不動。啟用此選項後，他們會像在其他地方一樣，徑直逃開一段時間。如果他們害怕的城鎮只是在途中，他們會繞過去。[ 預設：啟用 ]" />
 	</strings>
 </base>

@@ -5,7 +5,7 @@ A mod for Mount & Blade II: Bannerlord. Lords decide once and stick to it: they 
 They also react to what other mods change. Bellum Civile, Harvest And Production, Dramalord, Bonds of Calradia and Faiths of Calradia are connected directly. The mod saves nothing and never gives orders to parties of your own clan.
 
 - **Download:** [Nexus Mods](https://www.nexusmods.com/mountandblade2bannerlord/mods/15930)
-- **Game version:** 1.5.7
+- **Game version:** 1.5.8
 - **Required:** [Harmony](https://www.nexusmods.com/mountandblade2bannerlord/mods/2006)
 - **Optional:** [Mod Configuration Menu](https://www.nexusmods.com/mountandblade2bannerlord/mods/612), for changing the settings in game
 - **For other mods:** [API](Docs/Api.md)

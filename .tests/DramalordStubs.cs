@@ -1,17 +1,32 @@
-// Stand-ins for the parts of the mod Dramalord (6.0.7) that DramalordApi looks up by name: internal like there, same names.
+// Stand-ins for the mod Dramalord (6.0.9): the public class our DramalordApi looks up by name, and the world behind it.
 using System;
 using System.Collections.Generic;
 using TaleWorlds.CampaignSystem;
 
+namespace Dramalord
+{
+    using Dramalord.World;
+
+    public static class DramalordApi
+    {
+        internal static bool BondFails;
+        internal static bool ResentmentFails;
+
+        public static int GetBond(Hero a, Hero b) => BondFails ? throw new InvalidOperationException("bond") : (int)(DramaWorld.Current?.FindBond(a, b)?.Type ?? BondType.None);
+
+        public static int GetResentment(Hero from, Hero to) => ResentmentFails ? throw new InvalidOperationException("feelings") : DramaWorld.Current?.FindBond(from, to)?.From(from)?.Resentment ?? 0;
+    }
+
+    // Another version: one call is gone, the other one answers something else.
+    public static class OtherApi
+    {
+        public static string GetBond(Hero a, Hero b) => "Lover";
+    }
+}
+
 namespace Dramalord.World
 {
     internal enum BondType { None, Friend, Lover, Betrothed, Spouse, ExLover, Rival, Enemy, FriendWithBenefits }
-
-    internal static class DramaQueries
-    {
-        internal static bool Fails;
-        internal static BondType BondOf(Hero a, Hero b) => Fails ? throw new InvalidOperationException("bond") : DramaWorld.Current?.FindBond(a, b)?.Type ?? BondType.None;
-    }
 
     internal sealed class Feelings
     {
@@ -27,11 +42,10 @@ namespace Dramalord.World
 
     internal sealed class DramaWorld
     {
-        internal static bool Fails;
         internal static DramaWorld Current { get; set; }
         internal readonly Dictionary<(Hero, Hero), Bond> Bonds = new();
 
-        internal Bond FindBond(Hero a, Hero b) => Fails ? throw new InvalidOperationException("feelings") : Bonds.GetValueOrDefault((a, b)) ?? Bonds.GetValueOrDefault((b, a));
+        internal Bond FindBond(Hero a, Hero b) => Bonds.GetValueOrDefault((a, b)) ?? Bonds.GetValueOrDefault((b, a));
 
         // Only for the test.
         internal Bond Between(Hero a, Hero b)
@@ -39,17 +53,5 @@ namespace Dramalord.World
             if (FindBond(a, b) is { } known) return known;
             return Bonds[(a, b)] = new Bond();
         }
-    }
-
-    // Another version: the enum was sorted anew, and nobody finds a bond any more.
-    internal static class OtherQueries
-    {
-        internal enum BondType { None, Lover, Friend, Betrothed, Spouse, ExLover, Rival, Enemy, FriendWithBenefits }
-        internal static BondType BondOf(Hero a, Hero b) => BondType.Lover;
-    }
-
-    internal sealed class OtherWorld
-    {
-        internal static OtherWorld Current => new();
     }
 }

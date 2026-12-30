@@ -1,6 +1,6 @@
 ﻿namespace CampaignAIOverhaul.Core;
 
-// What two heroes are to each other in the mod Dramalord (its BondType). Same names and numbers, only those we use.
+// What two heroes are to each other in the mod Dramalord (the numbers of its call GetBond, there called BondType). Only those we use.
 internal enum BondKind
 {
     None = 0,
