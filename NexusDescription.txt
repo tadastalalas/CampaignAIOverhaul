@@ -184,7 +184,7 @@
 [color=#93c47d]   Nobody starts a siege or raid against an enemy while peace with him is being negotiated.[/color]
 
 [color=#ffff00][size=4]With Harvest And Production[/size][/color]
-   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], both mods work together. Up to date with [color=#93c47d]v1.7.11[/color]. The load order between them does not matter.
+   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], both mods work together. Up to date with [color=#93c47d]v1.7.14[/color]. The load order between them does not matter.
 
 [color=#6fa8dc][size=3]Longer sieges[/size][/color]
 [color=#ffd966]   In that mod AI besiegers often wait until the food runs out or the next wall falls.[/color]
