@@ -207,7 +207,7 @@
    That mod makes garrisons shrink when a place has too little food. So the garrison a lord leaves in a captured castle [color=#e06666]can get smaller until food arrives[/color].
 
 [color=#ffff00][size=4]With Dramalord or Bonds of Calradia[/size][/color]
-   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url] or [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13882]Bonds of Calradia[/url], [color=#93c47d]love and hatred between lords matter in war and in peace[/color]. Dramalord: up to date with [color=#93c47d]v6.0.9[/color], older versions do not work. Without them nothing changes.
+   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6682]Dramalord[/url] or [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13882]Bonds of Calradia[/url], [color=#93c47d]love and hatred between lords matter in war and in peace[/color]. Dramalord: up to date with [color=#93c47d]v6.0.9[/color], older versions do not work. Bonds of Calradia: up to date with [color=#93c47d]v2.1.241[/color]. Without them nothing changes.
 
 [color=#6fa8dc][size=3]Lords follow love and hatred[/size][/color]
 [color=#ffd966]   A lover, a betrothed or a secret spouse counts like a wife or husband. When one of them is captured, the other chases the captor, even if their clans hate each other.[/color]
@@ -231,7 +231,7 @@
 [color=#93c47d]   This belongs to the setting "Lords enjoy calm times".[/color]
 
 [color=#ffff00][size=4]With Faiths of Calradia[/size][/color]
-   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/14418]Faiths of Calradia[/url], [color=#93c47d]lords act on their faith in war and in peace[/color]. Up to date with [color=#93c47d]v1.0.166[/color]. Without it nothing changes.
+   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/14418]Faiths of Calradia[/url], [color=#93c47d]lords act on their faith in war and in peace[/color]. Up to date with [color=#93c47d]v1.0.168[/color]. Without it nothing changes.
    Only practising and devout lords do this. The others go on as before.
 
 [color=#6fa8dc][size=3]Lords follow their faith[/size][/color]
