@@ -1,4 +1,4 @@
-// Stand-ins for the public class of the mod Faiths of Calradia (1.0.166) that FaithsApi looks up by name: same names and answers.
+// Stand-ins for the public class of the mod Faiths of Calradia (1.0.168) that FaithsApi looks up by name: same names and answers.
 using System;
 using System.Collections.Generic;
 using System.Linq;

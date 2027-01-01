@@ -1,4 +1,4 @@
-﻿// Stand-ins for the public class of the mod Bonds of Calradia (2.1.90) that BondsApi looks up by name: same names and answers.
+﻿// Stand-ins for the public class of the mod Bonds of Calradia (2.1.241, API 33) that BondsApi looks up by name: same names and answers.
 using System;
 using System.Collections.Generic;
 using System.Linq;

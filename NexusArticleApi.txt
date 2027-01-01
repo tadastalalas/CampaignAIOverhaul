@@ -1,0 +1,197 @@
+[center][size=4]Let your mod [color=#93c47d]talk to the lords[/color] of Calradia.[/size]
+[size=3]Ask them where they go and why. Give them a reason to go somewhere else.[/size]
+
+[color=#93c47d][size=3]For modders. API version 1.[/size][/color][/center]
+
+[color=#ffff00][size=4]What this is[/size][/color]
+   With [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/15930]Campaign AI Overhaul[/url] every lord has a goal and a reason for it. This API opens both to your mod.
+   You can read what a lord is up to, and you can make a place more or less attractive to him. He still decides for himself: there are no direct orders.
+
+[color=#ffff00][size=4]Why it is easy to use[/size][/color]
+[color=#ffd966]   You don't need my DLL. You find the calls by name, with the small class below.[/color]
+[color=#93c47d]   Your mod keeps working without mine. The calls are simply not there then.[/color]
+[color=#ffd966]   Calls may be added, but none is ever changed or removed.[/color]
+[color=#93c47d]   No call throws an error into your mod. When there is no answer, you get null.[/color]
+
+[color=#ffff00][size=4]What you could do with it[/size][/color]
+[color=#ffd966]   A feast mod draws lords to the town where the feast is held.[/color]
+[color=#93c47d]   A religion mod keeps raiders away from a holy village.[/color]
+[color=#ffd966]   A spy tells the player which castle an enemy lord wants to besiege, and why.[/color]
+[color=#93c47d]   A diplomacy mod looks up which enemy a realm fights first.[/color]
+
+[color=#ffff00][size=4]Step 1: copy this class[/size][/color]
+   Put it into your mod as it is. It needs C# 8 or newer (LangVersion in your csproj) and Nullable set to enable.
+
+[code]using System;
+using System.Linq;
+using System.Reflection;
+using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.CampaignSystem.Settlements;
+
+// The calls of Campaign AI Overhaul, found by name.
+// Each one is null when that mod is not there or does not have it.
+// Use it for the first time in OnGameStart or later, then all mods are loaded.
+internal static class CampaignAi
+{
+    private static readonly Type? Api = AppDomain.CurrentDomain.GetAssemblies()
+        .FirstOrDefault(assembly => assembly.GetName().Name == "CampaignAIOverhaul")
+        ?.GetType("CampaignAIOverhaul.CampaignAIIntegration");
+
+    internal static readonly int? Version = Api?.GetField("ApiVersion")?.GetValue(null) as int?;
+
+    internal static readonly Func<MobileParty, string?>? GetGoalKind =
+        Find<Func<MobileParty, string?>>("GetGoalKind");
+
+    internal static readonly Func<MobileParty, Settlement?>? GetGoalTarget =
+        Find<Func<MobileParty, Settlement?>>("GetGoalTarget");
+
+    internal static readonly Func<MobileParty, string?>? GetReasonKind =
+        Find<Func<MobileParty, string?>>("GetReasonKind");
+
+    internal static readonly Func<MobileParty, string?>? GetReasonText =
+        Find<Func<MobileParty, string?>>("GetReasonText");
+
+    internal static readonly Func<Kingdom, IFaction?>? GetMainEnemy =
+        Find<Func<Kingdom, IFaction?>>("GetMainEnemy");
+
+    internal static readonly Func<string, Func<MobileParty, Settlement, string, float>, Func<MobileParty, Settlement, string, string?>?, bool>? RegisterInfluence =
+        Find<Func<string, Func<MobileParty, Settlement, string, float>, Func<MobileParty, Settlement, string, string?>?, bool>>("RegisterInfluence");
+
+    internal static readonly Func<string, bool>? RemoveInfluence =
+        Find<Func<string, bool>>("RemoveInfluence");
+
+    private static T? Find<T>(string name) where T : Delegate =>
+        Api?.GetMethod(name, BindingFlags.Public | BindingFlags.Static) is { } method
+            ? Delegate.CreateDelegate(typeof(T), method, throwOnBindFailure: false) as T
+            : null;
+}[/code]
+
+[color=#ffff00][size=4]Step 2: ask a lord[/size][/color]
+   All of these calls only read. You can use them for lords of every realm.
+
+[color=#6fa8dc][size=3]GetGoalKind(party)[/size][/color]
+[color=#ffd966]   What the lord is after, as a fixed name:[/color]
+[color=#b6d7a8]   Siege[/color], [color=#b6d7a8]Raid[/color], [color=#b6d7a8]Defend[/color], [color=#b6d7a8]Visit[/color], [color=#b6d7a8]Patrol[/color], [color=#b6d7a8]Secure[/color] (stays in a place he has just taken) or [color=#b6d7a8]Chase[/color].
+
+[color=#6fa8dc][size=3]GetGoalTarget(party)[/size][/color]
+[color=#ffd966]   The town, castle or village he has in mind. It is null for a chase.[/color]
+
+[color=#6fa8dc][size=3]GetReasonKind(party)[/size][/color]
+[color=#ffd966]   Why he does what he does right now, as a fixed name for your code. All names are listed further down.[/color]
+
+[color=#6fa8dc][size=3]GetReasonText(party)[/size][/color]
+[color=#ffd966]   The same reason as a finished sentence in the player's language, as in the tooltip of my mod.[/color]
+
+[color=#6fa8dc][size=3]GetMainEnemy(realm)[/size][/color]
+[color=#ffd966]   The enemy this realm fights first. It is null when the realm has no choice to make, or when the player turned that feature off.[/color]
+
+[color=#6fa8dc][size=3]Example: a spy report[/size][/color]
+[code]private static void Report(MobileParty enemy)
+{
+    string? goal = CampaignAi.GetGoalKind?.Invoke(enemy);
+    Settlement? place = CampaignAi.GetGoalTarget?.Invoke(enemy);
+    if (goal != "Siege" || place == null) return;
+    InformationManager.DisplayMessage(new InformationMessage($"{enemy.LeaderHero?.Name} wants to besiege {place.Name}."));
+}[/code]
+
+[color=#6fa8dc][size=3]Goal and reason can differ[/size][/color]
+[color=#ffd966]   A lord on his way to a siege may buy food first. His goal is still the siege, and his reason is NextGoal.[/color]
+[color=#93c47d]   For members of an army you get the answer of the army's leader.[/color]
+[color=#ffd966]   No goal (null) means: he has nothing to finish, he belongs to the player's clan, somebody else leads the party, or he has not decided yet since the game was loaded.[/color]
+
+[color=#ffff00][size=4]Step 3: influence a lord[/size][/color]
+   Register two functions of yours. Whenever a lord decides, the first one is asked about every place he could go to. It gets three things: the lord (or the leader of the army), the place, and the kind, which is Siege, Raid, Defend, Visit or Patrol.
+
+[color=#6fa8dc][size=3]What your answer does[/size][/color]
+[color=#b6d7a8]   1[/color] - no opinion.
+[color=#b6d7a8]   More than 1[/color] - he wants to go there more. Counts up to 2.
+[color=#b6d7a8]   Less than 1[/color] - he wants to go there less. Counts down to 0.5.
+[color=#b6d7a8]   0[/color] - forbids a new siege or raid there. For everything else it counts as 0.5.
+
+[color=#6fa8dc][size=3]Your reason in the tooltip[/size][/color]
+[color=#ffd966]   The second function returns a sentence for the tooltip, for example "a feast in this town." The word "Reason:" is put in front of it. You can pass null instead of the function.[/color]
+[color=#93c47d]   It shows when your answer for his target is 1.1 or more and none of my mod's own reasons fits.[/color]
+[color=#ffd966]   Translate it yourself. Text with curly brackets in it is not shown.[/color]
+
+[color=#6fa8dc][size=3]Example: lords like to visit a feast[/size][/color]
+   This goes into your SubModule class. Feasts.Town stands for the town your own mod has picked.
+
+[code]protected override void OnGameStart(Game game, IGameStarter starter)
+{
+    base.OnGameStart(game, starter);
+    if (game.GameType is Campaign) CampaignAi.RegisterInfluence?.Invoke("MyFeastMod", FeastFactor, FeastReason);
+}
+
+private static bool IsFeast(Settlement place, string kind) => kind == "Visit" && place == Feasts.Town;
+
+private static float FeastFactor(MobileParty lord, Settlement place, string kind) =>
+    IsFeast(place, kind) ? 1.8f : 1f;
+
+private static string? FeastReason(MobileParty lord, Settlement place, string kind) =>
+    IsFeast(place, kind) ? new TextObject("{=MyId}a feast in this town.").ToString() : null;[/code]
+
+   To stop it again, call RemoveInfluence with the same name, here "MyFeastMod".
+
+[color=#ffff00][size=4]What lords don't let you talk them out of[/size][/color]
+[color=#ffd966]   Saving a besieged place of their own clan.[/color]
+[color=#93c47d]   Food and rest, when they are beaten, hungry or have many wounded.[/color]
+[color=#ffd966]   A siege, raid or battle that has already begun.[/color]
+[color=#93c47d]   Calls for help and break-ins into besieged places. These go first, whatever you answer.[/color]
+[color=#ffd966]   Parties of the player's clan, quest parties and armies that are still gathering are not influenced at all.[/color]
+
+[color=#ffff00][size=4]Good to know[/size][/color]
+[color=#ffd966]   Register in OnGameStart. In OnSubModuleLoad my DLL may not be loaded yet. Registering again with the same name replaces the first one, so doing it at every game start is fine.[/color]
+[color=#93c47d]   Be fast. Your functions are asked for many places at every decision of every lord. Look up what you have worked out before, and don't search the map in them.[/color]
+[color=#ffd966]   Only read in them. Don't change parties, wars or settlements while you are asked.[/color]
+[color=#93c47d]   Call everything from the thread the campaign runs on.[/color]
+[color=#ffd966]   Several mods are multiplied, together from 0.25 to 3. One "no" is enough.[/color]
+[color=#93c47d]   A lord doesn't leave his goal for something a little better. Your answer matters most when he looks for something new.[/color]
+[color=#ffd966]   You are only asked about what is possible. What the game or my mod has ruled out can't be brought back.[/color]
+[color=#93c47d]   The player can turn the influence off with the setting "Other mods may influence lords". Reading always works.[/color]
+
+[color=#ffff00][size=4]Testing your mod[/size][/color]
+[color=#ffd966]   Turn on "Logging for debugging" in the settings of my mod. Once a day the log has a line marked "influence" for every mod: how often it was asked, and how often it raised, lowered or forbade something.[/color]
+[color=#93c47d]   When your function fails, or answers something that is not a usable number, the log gets one line about it. Your mod is then not asked again until the next campaign start.[/color]
+
+[color=#ffff00][size=4]All reasons[/size][/color]
+   New ones may come, so treat a name you don't know like "some reason".
+
+[color=#6fa8dc][size=3]People[/size][/color]
+[color=#b6d7a8]   CaptiveThere[/color] - somebody he cares about is held in that place.
+[color=#b6d7a8]   CaptiveWithThem[/color] - the party he chases has somebody he cares about as a captive.
+[color=#b6d7a8]   Revenge[/color] - that clan captured him or looted a village of his clan.
+[color=#b6d7a8]   RevengeForRelative[/color] - somebody of that clan killed a relative of his (only with Bonds of Calradia).
+[color=#b6d7a8]   BadRelations[/color] - he can't stand the owner.
+[color=#b6d7a8]   CruelCharacter[/color] - he is cruel and likes to raid.
+
+[color=#6fa8dc][size=3]War[/size][/color]
+[color=#b6d7a8]   MainEnemy[/color] - the place belongs to the enemy his realm fights first.
+[color=#b6d7a8]   OwnPlaceInDanger[/color] - a place of his own clan is in danger.
+[color=#b6d7a8]   EnoughHelp[/color] - enough lords can be there in time to save the place.
+[color=#b6d7a8]   BreaksIn[/color] - nobody can save the place from outside, so he fights his way in.
+[color=#b6d7a8]   Securing[/color] - the place was just taken and needs protection.
+[color=#b6d7a8]   RichVillage[/color] - the village is worth a raid.
+[color=#b6d7a8]   Recovering[/color] - his party is weak and recovers first.
+[color=#b6d7a8]   BeatsArmy[/color] - his army goes for an enemy army close by.
+
+[color=#6fa8dc][size=3]Calm times[/size][/color]
+[color=#b6d7a8]   AtHome[/color] - he stays at home for some days.
+[color=#b6d7a8]   OwnVillage[/color] - he looks after his village.
+[color=#b6d7a8]   Tournament[/color] - he goes to a tournament.
+[color=#b6d7a8]   Visiting[/color] - he visits somebody.
+[color=#b6d7a8]   Resting[/color] - he rests in a friendly town or castle.
+
+[color=#6fa8dc][size=3]Politics, only with Bellum Civile[/size][/color]
+[color=#b6d7a8]   DisputedPlace[/color] - the place is disputed in a private feud.
+[color=#b6d7a8]   WarAim[/color] - the place is an aim of the war.
+[color=#b6d7a8]   ClanClaim[/color] - his clan has a claim to the place.
+[color=#b6d7a8]   AgainstRebels[/color] - the rebels are fought first.
+
+[color=#6fa8dc][size=3]Other[/size][/color]
+[color=#b6d7a8]   OtherMod[/color] - a mod that uses this API sends him there. That can be yours.
+[color=#b6d7a8]   NextGoal[/color] - he does something else first, and this is where he goes after it.
+
+[color=#ffff00][size=4]Something missing?[/size][/color]
+   Tell me what your mod needs and we'll find a way together. You find me on [url=https://discord.gg/NwS7yQgxvu]Discord[/url], or leave a comment here.
+   This guide is also [url=https://github.com/tadastalalas/CampaignAIOverhaul/blob/main/Docs/Api.md]on GitHub[/url].

@@ -8,7 +8,7 @@ using TaleWorlds.CampaignSystem;
 namespace CampaignAIOverhaul.Core;
 
 // What we ask the mod Bonds of Calradia (module RegardStanding), when it is there: its public class for other mods. The findings about it are
-// in Docs\BondsOfCalradia.md of the workspace. A call that is missing or fails switches off only itself, and its answer is "nothing".
+// in the notes: BondsOfCalradia. A call that is missing or fails switches off only itself, and its answer is "nothing".
 // We only read. Never call one of its Add or Lose methods.
 internal static class BondsApi
 {

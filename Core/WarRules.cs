@@ -2,7 +2,7 @@
 
 namespace CampaignAIOverhaul.Core;
 
-// Which enemy a ruler fights first, and when there are too many. The plan is in Docs\GoalsSpec.md, section 8. No game types.
+// Which enemy a ruler fights first, and when there are too many. No game types.
 internal static class WarRules
 {
     // How important this enemy is. Trait levels are the ruler's.

@@ -8,7 +8,7 @@ namespace CampaignAIOverhaul.Core;
 
 // The official calls of the mod Dramalord (its class DramalordApi, since 6.0.9). They are looked up by name, because the mod may not be there.
 // A call that is missing or fails switches off only itself, and its answer is "none" or 0. The findings about Dramalord are in
-// Docs\Dramalord.md of the workspace.
+// the notes: Dramalord.
 internal static class DramalordApi
 {
     private const string ModAssembly = "Dramalord";

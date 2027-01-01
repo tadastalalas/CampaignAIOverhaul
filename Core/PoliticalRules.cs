@@ -1,6 +1,6 @@
 ﻿namespace CampaignAIOverhaul.Core;
 
-// What the politics of Bellum Civile do to the scores. The plan is in Docs\GoalsSpec.md, section 12. No game types.
+// What the politics of Bellum Civile do to the scores. No game types.
 internal static class PoliticalRules
 {
     internal static float ScoreFactor(PoliticalKind kind, bool isTired) => FactorOf(kind) * (isTired ? Balance.Politics.TiredFactor : 1f);

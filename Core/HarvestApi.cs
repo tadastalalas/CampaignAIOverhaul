@@ -9,7 +9,7 @@ using TaleWorlds.CampaignSystem.Siege;
 namespace CampaignAIOverhaul.Core;
 
 // What we ask the mod Harvest and Production, when it is there. It has no API for this, so its methods are looked up by name.
-// The findings about it are in Docs\HarvestAndProduction.md of the workspace. Without it everything here says no or 0.
+// The findings about it are in the notes: HarvestAndProduction. Without it everything here says no or 0.
 internal static class HarvestApi
 {
     private const string RationsType = "HarvestAndProduction.Behaviors.LordCastleResupplyBehavior";

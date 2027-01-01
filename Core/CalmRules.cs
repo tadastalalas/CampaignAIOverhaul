@@ -2,7 +2,7 @@
 
 namespace CampaignAIOverhaul.Core;
 
-// The rhythm of calm times. The plan is in Docs\GoalsSpec.md, section 22. No game types.
+// The rhythm of calm times. No game types.
 internal static class CalmRules
 {
     internal static CalmStep NextOf(CalmStep step) => step switch

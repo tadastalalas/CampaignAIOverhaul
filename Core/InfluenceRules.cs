@@ -2,7 +2,7 @@ using System;
 
 namespace CampaignAIOverhaul.Core;
 
-// How far other mods may shift what a lord wants. The plan is in Docs\GoalsSpec.md, section 17. No game types.
+// How far other mods may shift what a lord wants. No game types.
 internal static class InfluenceRules
 {
     // Everything a mod may have an opinion about. Not: chases, staying in a new castle.

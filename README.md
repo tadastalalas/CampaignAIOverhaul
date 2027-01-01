@@ -12,7 +12,7 @@ They also react to what other mods change. Bellum Civile, Harvest And Production
 
 ## Features
 
-All features, with their settings and source files, are listed in [FEATURES.md](FEATURES.md).
+All features are described on the [Nexus page](https://www.nexusmods.com/mountandblade2bannerlord/mods/15930).
 
 ## Building
 

@@ -1,6 +1,6 @@
 ﻿namespace CampaignAIOverhaul.Core;
 
-// Decides when a lord may leave his goal. The table is in Docs\GoalsSpec.md, "When a lord changes his mind".
+// Decides when a lord may leave his goal.
 internal static class GoalRules
 {
     internal static bool CanBeGoal(GoalKind kind) => kind is >= GoalKind.Visit and <= GoalKind.Defend;

@@ -6,7 +6,7 @@ using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 
-// Bandits run away properly. The patch itself needs the real game: see DevChangelog.md, v1.5.7.5.
+// Bandits run away properly. The patch itself needs the real game: see the notes of v1.5.7.5.
 internal static partial class Program
 {
     private static void RunBandits()

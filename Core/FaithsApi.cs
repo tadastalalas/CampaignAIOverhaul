@@ -6,7 +6,7 @@ using CampaignAIOverhaul.Diagnostics;
 namespace CampaignAIOverhaul.Core;
 
 // What we ask the mod Faiths of Calradia, when it is there: its public class for other mods. The findings about it are in
-// Docs\FaithsOfCalradia.md of the workspace. A call that is missing or fails switches off only itself, and its answer is "nothing".
+// the notes: FaithsOfCalradia. A call that is missing or fails switches off only itself, and its answer is "nothing".
 // We only read. Never call one of its Try, Add or Steal methods. The answers are kept in Devotions, so nobody else should ask here.
 internal static class FaithsApi
 {

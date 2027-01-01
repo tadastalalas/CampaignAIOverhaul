@@ -1,6 +1,6 @@
 ﻿namespace CampaignAIOverhaul.Core;
 
-// When a beaten lord looks after his party first. The plan is in Docs\GoalsSpec.md, section 8. No game types.
+// When a beaten lord looks after his party first. No game types.
 internal static class RecoveryRules
 {
     internal static bool IsBeaten(in PartyShape party) => party.MenShare < Balance.Recovery.StartMenShare;

@@ -2,7 +2,7 @@
 
 namespace CampaignAIOverhaul.Core;
 
-// Who helps a besieged town or castle. The plan is in Docs\GoalsSpec.md, section 8. No game types.
+// Who helps a besieged town or castle. No game types.
 internal static class ReliefRules
 {
     // A place is saved in one of two ways, and the better one counts. Those outside attack: the game counts only them, whoever is inside. Or

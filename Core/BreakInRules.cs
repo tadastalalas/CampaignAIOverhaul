@@ -2,7 +2,7 @@
 
 namespace CampaignAIOverhaul.Core;
 
-// Who breaks into a besieged town or castle. The plan is in Docs\GoalsSpec.md, section 13. No game types.
+// Who breaks into a besieged town or castle. No game types.
 internal static class BreakInRules
 {
     private const uint HashStart = 2166136261;
