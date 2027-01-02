@@ -166,6 +166,15 @@ namespace TaleWorlds.CampaignSystem.Siege
             ++partyIndex < Parties.Count ? Parties[partyIndex].Party : null;
     }
 
+    public class SiegeStrategy { public string StringId; }
+
+    public static class DefaultSiegeStrategies
+    {
+        public static readonly SiegeStrategy Custom = new() { StringId = "custom" }, PreserveStrength = new() { StringId = "preserve" },
+            PrepareAgainstAssault = new() { StringId = "assault" }, CounterBombardment = new() { StringId = "bombardment" };
+        public static IEnumerable<SiegeStrategy> AllDefenderStrategies => [PrepareAgainstAssault, CounterBombardment, PreserveStrength, Custom];
+    }
+
     public class SiegeEvent
     {
         public BesiegerCamp BesiegerCamp = new();
@@ -314,6 +323,8 @@ namespace TaleWorlds.CampaignSystem.Settlements
         public CultureObject Culture;
         public IFaction MapFaction;
         public MobileParty LastAttackerParty;
+        public Siege.SiegeStrategy SiegeStrategy;
+        public void SetSiegeStrategy(Siege.SiegeStrategy strategy) => SiegeStrategy = strategy;
         public Siege.SiegeEvent SiegeEvent;
         public MBReadOnlyList<MobileParty> Parties = new MBList<MobileParty>();
         public float Distance = 40f, Worth = 100f;
@@ -558,6 +569,13 @@ namespace TaleWorlds.CampaignSystem.ComponentInterfaces
         public bool IsAttackAllowed = true;
         public float SettlementDefendingWaitingPositionRadius => 2.4f;
         public bool ShouldConsiderAttacking(MobileParty party, MobileParty targetParty) => IsAttackAllowed;
+    }
+
+    public class SiegeEventModel
+    {
+        // DefaultSiegeEventModel 334: preserving strength and custom never win, the others by chance.
+        public float GetSiegeStrategyScore(Siege.SiegeEvent siege, Core.BattleSideEnum side, Siege.SiegeStrategy strategy) =>
+            strategy == Siege.DefaultSiegeStrategies.PreserveStrength ? -9000f : strategy == Siege.DefaultSiegeStrategies.Custom ? -100f : Core.MBRandom.RandomFloat;
     }
 
     public class EncounterModel
@@ -929,6 +947,7 @@ namespace TaleWorlds.CampaignSystem
         public MilitaryPowerModel MilitaryPowerModel = new();
         public EncounterModel EncounterModel = new();
         public MobilePartyAIModel MobilePartyAIModel = new();
+        public SiegeEventModel SiegeEventModel = new();
         public CombatSimulationModel CombatSimulationModel = new();
     }
 

@@ -39,11 +39,10 @@
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also change where lords go on the campaign map [color=#e06666]may pull them in another direction[/color]. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.8.0 (since v1.5.7.6)[/size][/color]
-[color=#ffd966]   Updated for game version 1.5.8 (War Sails 1.3.8).[/color]
-[color=#93c47d]   Harmony 2.4.3 or newer is now required.[/color]
-[color=#ffd966]   If you use Dramalord, update it to 6.0.9 or newer. With older versions, lords no longer act on its love and hatred.[/color]
-[color=#93c47d]   Improved the Traditional and Simplified Chinese translations: they now use the game's own words. Thanks to Cartoonist57.[/color]
+[color=#ffff00][size=4]What's new in v1.5.8.1 (since v1.5.8.0)[/size][/color]
+[color=#ffd966]   Lords ride to a raided village only when they can beat the raider together with those who help them. They turn back when that help does not come.[/color]
+[color=#93c47d]   Lords who defend a place now run from a much stronger attacker when he leaves the siege or the raid and comes for them. In the unmodded game they never do.[/color]
+[color=#ffd966]   Fixed catapults and other siege engines no longer being built for the defense after your ruler or another lord broke into a besieged place and took command from you.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Every feature has its own setting and is [color=#6aa84f]on[/color] by default, so you can turn off what you don't like. Only the equal rules for you and everybody else are always on.
@@ -58,6 +57,7 @@
 [color=#ffd966]   The same rules apply to everybody: [/color][color=#f6b26b]enemy lords also come against your sieges.[/color]
 [color=#93c47d]   Rebels who hold a town of their own defend it, too.[/color]
 [color=#ffd966]   An army that is stuck inside does not keep others away: they come until there are enough to beat the besiegers.[/color]
+[color=#93c47d]   They ride to a raided village only when they can beat the raider together, and run when a much stronger attacker comes for them.[/color]
 
 [color=#6fa8dc][size=3]The same rules for you and everybody else[/size][/color]
 [color=#ffd966]   The unmodded game has special rules for the player. In sieges and in the open field, this mod removes them.[/color]

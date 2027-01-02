@@ -164,7 +164,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
 
         StayInNewCastle(party, plan, now);
         OfferOwnDefense(party, options);
-        if (!options.DoNotChangeBehavior) RuleOutForbidden(party, options);
+        if (!options.DoNotChangeBehavior) RuleOutForbidden(party, plan, options, now);
         Recover(party, plan, options, now);
         ApplyInfluences(party, plan, options);
         ConsiderPersonalEnemies(party, options);
@@ -223,7 +223,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
     }
 
     // What our own rules forbid has a tiny score, not 0 (see the score model). Here it leaves the choice, also with KeepGoals off.
-    private static void RuleOutForbidden(MobileParty party, PartyThinkParams options)
+    private static void RuleOutForbidden(MobileParty party, LordPlan plan, PartyThinkParams options, double now)
     {
         MBReadOnlyList<(AIBehaviorData, float)> list = options.AIBehaviorScores;
         for (int i = 0; i < list.Count; i++)
@@ -236,7 +236,7 @@ internal sealed partial class GoalKeeper : CampaignEventReceiver
             {
                 GoalKind.Siege => WarPlans.Forbids(party, place) || PoliticalAims.Forbids(party, place, isSiege: true),
                 GoalKind.Raid => Raids.Forbids(party, place) || PoliticalAims.Forbids(party, place, isSiege: false),
-                GoalKind.Defend => StaysAwayFrom(party, place),
+                GoalKind.Defend => StaysAwayFrom(party, place) || IsTooStrongFor(party, plan, place, now),
                 _ => false,
             };
             if (isForbidden) options.SetBehaviorScore(in option, 0f);

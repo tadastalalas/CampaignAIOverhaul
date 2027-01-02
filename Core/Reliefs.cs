@@ -255,11 +255,11 @@ internal static class Reliefs
     }
 
     // Not behind the walls of another siege, not at his own, not in a battle.
-    private static bool IsFreeToFight(MobileParty party) =>
+    internal static bool IsFreeToFight(MobileParty party) =>
         party.MapEvent == null && party.BesiegedSettlement == null && party.CurrentSettlement is not { IsUnderSiege: true } && !party.ShouldBeIgnored;
 
     // Free to go there now, and willing to.
-    private static bool CanLeaveFor(MobileParty party, Settlement place) =>
+    internal static bool CanLeaveFor(MobileParty party, Settlement place) =>
         LordParties.DecidesForHimself(party)
         && party.MapEvent == null
         && party.BesiegedSettlement == null

@@ -1,5 +1,6 @@
 ﻿using System;
 using CampaignAIOverhaul.Core;
+using CampaignAIOverhaul.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CampaignBehaviors.AiBehaviors;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
@@ -12,6 +13,7 @@ using TaleWorlds.Library;
 namespace CampaignAIOverhaul.Behaviors;
 
 // CAI-FEATURE: Lords help besieged places: who is called drops his goal, the army turns back from the walls or stops gathering, beaten lords help first | gate: setting:HelpBesieged
+// CAI-FEATURE: Lords who help do not let themselves be caught one by one: they go to a village only when they can beat the raider | gate: setting:HelpBesieged
 // CAI-FEATURE: Lords help besieged places: a battle at the walls sends no helper home | gate: setting:HelpBesieged
 // CAI-FEATURE: Lords help besieged places: rebels and other clans without a kingdom defend their own places, too | gate: setting:HelpBesieged
 internal sealed partial class GoalKeeper
@@ -73,6 +75,17 @@ internal sealed partial class GoalKeeper
         }
 
         return false;
+    }
+
+    // The game lowers its points for a defence against a stronger attacker, but never to 0. So a weak lord rides to a raided village, or stays
+    // close to an enemy who has just left a siege, whenever he has nothing better to do. His own goals would even keep him there.
+    private static bool IsTooStrongFor(MobileParty party, LordPlan plan, Settlement place, double now)
+    {
+        if (!Attackers.IsTooStrongFor(party, place, !plan.WasLeftAlone(now), out float ours, out float theirs)) return false;
+        if (!Reliefs.IsHeadingTo(party, place)) return true;
+        plan.NoteLeftAlone(now);
+        if (ModSettings.LoggingEnabled) CaiLog.Debug($"[raid] {party.LeaderHero.Name} gives up {place.Name}: {ours:0} against {theirs:0} of {place.LastAttackerParty.LeaderHero?.Name}");
+        return true;
     }
 
     // A besieged place of his realm that all together can save.

@@ -74,6 +74,26 @@ internal class MobilePartyAiGetLandPatrolBehaviorPatch
     }
 }
 
+// CAI-FEATURE: Lords who help do not let themselves be caught one by one: they run from the attacker when he comes for them | gate: setting:HelpBesieged | Transpiler: one condition in the middle of a long method
+// In the game whoever defends a place never runs from its attacker, also not when that one has left the siege or the raid: it remembers him
+// for a day. Here he is an enemy like every other as soon as he neither besieges nor raids the place.
+[HarmonyPatch(typeof(MobilePartyAi), "GetBehaviors")]
+internal class MobilePartyAiGetBehaviorsPatch
+{
+    private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase original)
+    {
+        // bestInitiativeTargetParty != _mobileParty.TargetSettlement.LastAttackerParty
+        MethodInfo? placeOf = AccessTools.PropertyGetter(typeof(MobileParty), nameof(MobileParty.TargetSettlement));
+        MethodInfo? attackerOf = AccessTools.PropertyGetter(typeof(Settlement), nameof(Settlement.LastAttackerParty));
+        CodeMatcher matcher = new CodeMatcher(instructions).MatchStartForward(new CodeMatch(i => i.Calls(placeOf)), new CodeMatch(i => i.Calls(attackerOf)));
+        if (matcher.ReportFailure(original, LogProblem)) return instructions;
+        matcher.Set(OpCodes.Call, AccessTools.Method(typeof(Attackers), nameof(Attackers.StoodUpToBy))).Advance(1).Set(OpCodes.Nop, null);
+        return matcher.InstructionEnumeration();
+    }
+
+    private static void LogProblem(string problem) => CaiLog.Error("Lords who defend a place never run from its attacker, as in the unmodded game: " + problem);
+}
+
 // CAI-FEATURE: Lords in the open field treat everybody the same: how often they think | gate: always | Transpiler: the factors are in the middle of the method that sets the next time
 // In the game whoever attacks the player thinks twice as often, and whoever runs from him 1.5 times as often, bandits 3 times.
 [HarmonyPatch(typeof(MobilePartyAi), "Tick")]

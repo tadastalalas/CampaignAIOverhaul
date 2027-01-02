@@ -36,6 +36,11 @@ internal static class ReliefRules
         return isOnHisWay ? Balance.Relief.AttackRatio : Math.Max(Balance.Relief.AttackRatio, ratio);
     }
 
+    // The same against the attacker of a village: with him no walls and no garrison, so nobody waits for more.
+    internal static float NeededAgainstRaider(int valor, bool isOnHisWay) => isOnHisWay
+        ? Balance.Relief.RaiderAttackRatio
+        : Math.Max(Balance.Relief.RaiderAttackRatio, Balance.Relief.RaiderEnoughRatio * (1f - GoalRules.TraitShift(valor)));
+
     // Even with everybody who could still come they would be weaker than the besiegers.
     internal static bool IsHopeless(in ReliefOutlook outlook) => outlook.Together < outlook.ExpectedBesiegers;
 

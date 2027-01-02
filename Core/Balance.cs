@@ -113,6 +113,17 @@ internal static class Balance
         // The game lets those who arrive attack only with this many times the strength (MobilePartyAi).
         internal const float AttackRatio = 1.2f;
 
+        // At a village the game lets them attack from here on (MobilePartyAi). Lords set out only with a little more, changed by their valor.
+        internal const float RaiderAttackRatio = 1.05f;
+        internal const float RaiderEnoughRatio = 1.15f;
+
+        // Who sets out to a village counts on other lords within this many hours of march.
+        internal const float RaidHelpHours = 6f;
+
+        // Who turned back from a village because the others did not come counts for this long only on those who really come. Otherwise he
+        // would ride back and forth. As long as the game remembers the attacker.
+        internal const float LeftAloneHours = 24f;
+
         // The men inside come out by themselves only when they and those outside have this many times the besiegers' strength
         // (SallyOutsCampaignBehavior).
         internal const float SallyRatio = 2f;

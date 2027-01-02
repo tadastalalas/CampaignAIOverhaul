@@ -48,6 +48,8 @@ internal sealed class SiegeWatcher : CampaignEventReceiver
         {
             if (party.Army is { } army) _wars.NoteMarch(army, CampaignTime.Now.ToHours);
             if (party.DefaultBehavior != AiBehavior.DefendSettlement) return;
+            if (MobileParty.IsFleeBehavior(party.ShortTermBehavior) && party.TargetSettlement?.LastAttackerParty is { } attacker && party.ShortTermTargetParty == attacker)
+                CaiLog.Debug($"[siege] {party.LeaderHero?.Name} waited at {party.TargetSettlement.Name} and runs from {attacker.LeaderHero?.Name}");
             if (party.TargetSettlement is not { IsFortification: true, IsUnderSiege: true } place || !LordParties.IsLedByLord(party) || !_log.IsNewHelper(party, place)) return;
             _log.AddHelper(party, place, Reliefs.OutlookFor(place, party, LordParties.StrengthOf(party)), Reliefs.HoursTo(party, place), CampaignTime.Now.ToHours);
         }

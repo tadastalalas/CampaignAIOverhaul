@@ -64,6 +64,14 @@ internal sealed class LordPlan
         NextHuntHour = nextHour;
     }
 
+    // He turned back from a village, because those he had counted on did not come. It holds for every village, or he would ride back and
+    // forth between two of them.
+    private double? _leftAloneHour;
+
+    internal void NoteLeftAlone(double hour) => _leftAloneHour = hour;
+
+    internal bool WasLeftAlone(double hour) => hour - _leftAloneHour < Balance.Relief.LeftAloneHours;
+
     // Results of his last decision.
     internal ChangeReason Reason { get; set; }
     internal bool IsPausing { get; set; }

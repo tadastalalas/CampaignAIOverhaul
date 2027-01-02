@@ -257,6 +257,7 @@ internal static partial class Program
         Run("calm times: a place to help or attack ends them at once, a poor raid does not", () =>
         {
             MobileParty p = Idle(), enemy = Lord(Them);
+            p.MemberRoster.AddToCounts(Recruit, 50); // stronger than the raider, or he stays away
             _vale.Enemies.Add(Them);
             Them.Enemies.Add(_vale);
             Settlement home = Own(p, "Home"), v = Village("V", _vale), r = Village("R", Them), far = Village("Far", _vale);
@@ -289,6 +290,7 @@ internal static partial class Program
             Settlement v = Village("V", _vale);
             v.IsUnderRaid = true;
             v.LastAttackerParty = Lord(Them); // 100 men
+            v.Distance = 10f; // close to all of them, they count on each other
             List<MobileParty> lords = Enumerable.Range(0, 8).Select(_ => Idle()).ToList();
             foreach (MobileParty lord in lords)
             {

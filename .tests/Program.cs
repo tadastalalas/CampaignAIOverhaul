@@ -415,6 +415,7 @@ internal static partial class Program
         RunPart17();
         RunPart18();
         RunPart20();
+        RunPart21();
         RunBandits();
     }
 

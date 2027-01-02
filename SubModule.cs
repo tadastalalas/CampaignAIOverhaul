@@ -54,6 +54,7 @@ public class SubModule : MBSubModuleBase
         Campaign.Current.AddCampaignEventReceiver(new CastleKeeper());
         Campaign.Current.AddCampaignEventReceiver(new SiegeWatcher(sieges));
         Campaign.Current.AddCampaignEventReceiver(new SiegeFoodKeeper());
+        Campaign.Current.AddCampaignEventReceiver(new SiegeEngineKeeper());
         Campaign.Current.AddCampaignEventReceiver(new NightRunner());
         Campaign.Current.AddCampaignEventReceiver(new PoliticsWatcher());
         Campaign.Current.AddCampaignEventReceiver(new CaptiveKeeper());
@@ -77,7 +78,7 @@ public class SubModule : MBSubModuleBase
         }
         catch (Exception ex)
         {
-            CaiLog.Error("The Harmony patches could not be applied. Lords do not show their reasons, beaten lords return as in the game and nothing limits your own break-ins, bandits near towns run back and forth, and besiegers and lords in the open field follow the special rules of the game for the player. Everything else works.", ex);
+            CaiLog.Error("The Harmony patches could not be applied. Lords do not show their reasons, beaten lords return as in the game and nothing limits your own break-ins, bandits near towns run back and forth, lords who defend a place never run from its attacker, and besiegers and lords in the open field follow the special rules of the game for the player. Everything else works.", ex);
         }
     }
 }
